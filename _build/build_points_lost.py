@@ -557,6 +557,8 @@ def build(as_of, csv_path, nat, councils) -> str:
 </script>
 <style>{CSS}</style>
 <script src="/geo-analytics.js" defer></script>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261129b">
+<script src="/site-header-v3.js?v=20261129b" defer></script>
 </head>
 <body>
 """
