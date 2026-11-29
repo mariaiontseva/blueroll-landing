@@ -333,6 +333,8 @@
    does not (templates, hygiene ratings, US pages, comparisons), a trial button and the stores; two columns on phones. */
 #br-site-footer.br-foot { background: #14161b; color: #9aa0a8; font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; line-height: 1.45; }
 #br-site-footer.br-foot * { box-sizing: border-box; }
+/* pages carry old global rules for nav, footer, p and a; keep the footer's own layout whatever they say */
+#br-site-footer.br-foot, #br-site-footer.br-foot .bf-cols, #br-site-footer.br-foot .bf-top, #br-site-footer.br-foot .bf-legal { position: static; inset: auto; transform: none; float: none; }
 #br-site-footer.br-foot .bf-wrap { max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px; }
 #br-site-footer.br-foot .bf-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.08); }
 #br-site-footer.br-foot .bf-logo { display: inline-flex; }
