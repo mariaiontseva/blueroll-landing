@@ -200,7 +200,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 .nav-right a { text-decoration: none; color: var(--mid); font-size: 13px; font-weight: 600; }
 .nav-btn { background: var(--green) !important; color: white !important; padding: 8px 18px !important; border-radius: 8px !important; font-weight: 700 !important; }
 
-#map { position: relative; margin-top: 80px; width: 100%; height: calc(100vh - 80px); z-index: 1; }
+#map { position: relative; margin-top: 0; width: 100%; height: calc(100vh - 68px); z-index: 1; }
+@media (max-width: 960px) { #map { height: calc(100vh - 64px); } }
 
 /* SEO content below the map — crawlable + readable */
 .seo-content {
@@ -379,7 +380,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 <style id="br-map-fix">
 /* полноэкранные карты: наша шапка фиксированная, карта под ней, футер и крошки скрыты */
 div[style*="position: sticky"][style*="z-index: 50"] { position: fixed !important; left: 0; right: 0; top: 0; z-index: 1200; }
-#map { top: 64px !important; }
+#map { top: 0 !important; }
 .mobile-menu { z-index: 1250 !important; }
 div[style*="margin: 22px auto 0"] { display: none !important; }
 div[style*="background: #14161b"] { display: none !important; }
@@ -484,8 +485,8 @@ div[style*="background: #14161b"] { display: none !important; }
     <a class="mm-link" href="/tools.html">See all free tools →</a>
   </div>
   <div class="mm-group" style="border-bottom: none;">
-    <a class="mm-link" href="#pricing">Pricing</a>
-    <a class="mm-link" href="#faq">FAQ</a>
+    <a class="mm-link" href="/#pricing">Pricing</a>
+    <a class="mm-link" href="/#faq">FAQ</a>
     <a class="mm-link" href="https://app.blueroll.app/login">Sign in</a>
   </div>
   <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>

@@ -41,7 +41,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 .nav-btn { background: var(--green) !important; color: white !important; padding: 8px 18px !important; border-radius: 8px !important; font-weight: 700 !important; }
 
 /* Map container */
-#map { position: fixed; top: 80px; left: 0; right: 0; bottom: 0; z-index: 1; }
+#map { position: fixed; top: 68px; left: 0; right: 0; bottom: 0; z-index: 1; }
+#map .leaflet-tile-pane { filter: grayscale(1) brightness(1.04) contrast(.92); }
 
 /* Controls overlay */
 .controls {
@@ -219,7 +220,10 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 <style id="br-map-fix">
 /* полноэкранные карты: наша шапка фиксированная, карта под ней, футер и крошки скрыты */
 div[style*="position: sticky"][style*="z-index: 50"] { position: fixed !important; left: 0; right: 0; top: 0; z-index: 1200; }
-#map { top: 64px !important; }
+#map { top: 69px !important; }
+@media (max-width: 960px) { #map { top: 65px !important; } }
+#loading { top: 69px !important; }
+@media (max-width: 960px) { #loading { top: 65px !important; } }
 .mobile-menu { z-index: 1250 !important; }
 div[style*="margin: 22px auto 0"] { display: none !important; }
 div[style*="background: #14161b"] { display: none !important; }
@@ -325,8 +329,8 @@ div[style*="background: #14161b"] { display: none !important; }
     <a class="mm-link" href="/tools.html">See all free tools →</a>
   </div>
   <div class="mm-group" style="border-bottom: none;">
-    <a class="mm-link" href="#pricing">Pricing</a>
-    <a class="mm-link" href="#faq">FAQ</a>
+    <a class="mm-link" href="/#pricing">Pricing</a>
+    <a class="mm-link" href="/#faq">FAQ</a>
     <a class="mm-link" href="https://app.blueroll.app/login">Sign in</a>
   </div>
   <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>
@@ -372,8 +376,8 @@ const map = L.map('map', {
 
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom: 19
 }).addTo(map);
 
@@ -520,7 +524,7 @@ const overlay = new CanvasOverlay();
 map.addLayer(overlay);
 
 async function loadData() {
-  const SF_API = 'https://data.sfgov.org/resource/pyih-qa8i.json';
+  const SF_API = 'https://data.sf.gov/resource/pyih-qa8i.json';
   const fields = 'business_name,business_address,business_postal_code,inspection_score,inspection_date,business_latitude,business_longitude,violation_description';
   const where = `inspection_score IS NOT NULL AND business_latitude IS NOT NULL`;
   const url = `${SF_API}?$where=${where}&$select=${fields}&$order=inspection_date DESC&$limit=50000`;

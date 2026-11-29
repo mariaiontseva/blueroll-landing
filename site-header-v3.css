@@ -9,7 +9,10 @@
 #br-site-header.br-v3 .br-logo img { display: block; height: 20px; width: auto; }
 
 /* menu */
-#br-site-header.br-v3 .nav-links { display: flex; align-items: center; gap: 30px; height: 68px; font-size: 14px; font-weight: 600; letter-spacing: -.012em; }
+#br-site-header.br-v3 .nav-links { display: flex; align-items: center; gap: 30px; height: 68px; font-size: 14px; font-weight: 600; letter-spacing: -.012em;
+  /* the menu is a <nav>: older pages style every nav as a fixed full-width bar, so undo that here */
+  position: static; inset: auto; width: auto; justify-content: flex-start; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; transform: none; z-index: auto; }
+#br-site-header.br-v3 a { text-decoration: none; }
 #br-site-header.br-v3 .navlink { display: inline-flex; align-items: center; gap: 7px; height: 100%; color: #16181d; white-space: nowrap; transition: color .15s; }
 #br-site-header.br-v3 .navlink:hover { color: #1f7a52; }
 #br-site-header.br-v3 .dd { position: static; height: 100%; display: flex; align-items: center; }
@@ -27,7 +30,7 @@
   transition: background-color .15s, transform .15s; }
 #br-site-header.br-v3 .br-cta:hover { background: #2a2d33; }
 #br-site-header.br-v3 .br-cta:active { transform: translateY(1px); }
-#br-site-header.br-v3 .nav-burger { margin-left: 0; }
+#br-site-header.br-v3 .nav-burger { margin-left: 0; display: none; }
 
 /* panel: full width, straight under the bar, the page behind dims a little */
 #br-site-header.br-v3 .dd-menu { display: block !important; position: absolute; top: 100%; left: 0; right: 0; width: auto !important;
