@@ -387,6 +387,33 @@ body.mm-lock { overflow: hidden; }
 #template .tp-split { align-items: start; }
 .tp-band .tp-head h3, .tp-band .tp-text > h3 { margin-top: 0; }
 
+/* the 14 allergens: two lists of rows with the codes used on the printed sheet */
+.am-allergen-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; margin-top: 32px; }
+.tp-band ul.am-allergens { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e6e8eb; }
+.tp-band ul.am-allergens li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 16px;
+  padding: 13px 0; margin: 0; border-bottom: 1px solid #e6e8eb; }
+.am-code { display: inline-flex; align-items: center; justify-content: center; height: 30px; border-radius: 8px;
+  background: #fbf1e1; color: #9a5b0b; font: 600 12px/1 'Geist', sans-serif; letter-spacing: .06em; }
+.tp-band .am-allergens h4 { margin: 0; font-size: 16.5px; font-weight: 600; color: #16181d; line-height: 1.3; }
+.tp-band .am-allergens p { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #6b717a; }
+/* sources: a quiet two-column block under the FAQ, one row per source */
+.am-sources { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 80px; margin-top: 88px; padding-top: 40px; border-top: 1px solid #e2e4e8; }
+.tp-band .am-sources h2 { font-size: 20px; margin: 0; }
+.tp-band .am-sources > div > p { margin-top: 10px; font-size: 14px; color: #7c828b; }
+.am-src-list { border-top: 1px solid #e6e8eb; }
+.am-src { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 13px 2px; border-bottom: 1px solid #e6e8eb;
+  text-decoration: none; transition: background-color .15s; }
+.am-src:hover b { color: #1f7a52; }
+.am-src b { font-size: 15px; font-weight: 500; line-height: 1.4; color: #16181d; transition: color .15s; }
+.am-src span { flex: none; font-size: 13px; line-height: 1.4; color: #8a9099; text-align: right; }
+@media (max-width: 960px) {
+  .am-allergen-cols { grid-template-columns: minmax(0, 1fr); }
+  .tp-band .am-allergen-cols ul + ul { border-top: 0; }
+  .am-sources { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 64px; }
+  .am-src { display: block; }
+  .am-src span { display: block; margin-top: 3px; text-align: left; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .am-in, .dv-hero.am-in, .am-vf, .am-vf::before, .am-vf b, .dv-tap, .dv-after, .am-sheet img, .am-sheet::after { animation: none !important; }
   .am-vf { opacity: 1 !important; }
@@ -759,21 +786,25 @@ body.mm-lock { overflow: hidden; }
       <h3>The 14 allergens on the template</h3>
       <p>The allergens UK food law requires you to declare, in the FSA&rsquo;s wording and order. More on each in our <a href="14-allergens-uk.html">guide to the 14 allergens</a>.</p>
     </div>
-    <div class="tp-cards tp-c4 tp-small">
-      <div class="tp-card"><h3>Celery</h3></div>
-      <div class="tp-card"><h3>Cereals containing gluten</h3><p>such as wheat, rye, barley and oats</p></div>
-      <div class="tp-card"><h3>Crustaceans</h3><p>such as prawns, crabs and lobsters</p></div>
-      <div class="tp-card"><h3>Eggs</h3></div>
-      <div class="tp-card"><h3>Fish</h3></div>
-      <div class="tp-card"><h3>Lupin</h3></div>
-      <div class="tp-card"><h3>Milk</h3></div>
-      <div class="tp-card"><h3>Molluscs</h3><p>such as mussels and oysters</p></div>
-      <div class="tp-card"><h3>Mustard</h3></div>
-      <div class="tp-card"><h3>Peanuts</h3></div>
-      <div class="tp-card"><h3>Sesame</h3></div>
-      <div class="tp-card"><h3>Soybeans</h3></div>
-      <div class="tp-card"><h3>Sulphur dioxide and sulphites</h3><p>at more than ten parts per million</p></div>
-      <div class="tp-card"><h3>Tree nuts</h3><p>such as almonds, hazelnuts, walnuts, brazil nuts, cashews, pecans, pistachios and macadamia nuts</p></div>
+    <div class="am-allergen-cols">
+      <ul class="am-allergens">
+        <li><span class="am-code" aria-hidden="true">CEL</span><div><h4>Celery</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">GLU</span><div><h4>Cereals containing gluten</h4><p>such as wheat, rye, barley and oats</p></div></li>
+        <li><span class="am-code" aria-hidden="true">CRU</span><div><h4>Crustaceans</h4><p>such as prawns, crabs and lobsters</p></div></li>
+        <li><span class="am-code" aria-hidden="true">EGG</span><div><h4>Eggs</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">FSH</span><div><h4>Fish</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">LUP</span><div><h4>Lupin</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">MLK</span><div><h4>Milk</h4></div></li>
+      </ul>
+      <ul class="am-allergens">
+        <li><span class="am-code" aria-hidden="true">MOL</span><div><h4>Molluscs</h4><p>such as mussels and oysters</p></div></li>
+        <li><span class="am-code" aria-hidden="true">MUS</span><div><h4>Mustard</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">PNT</span><div><h4>Peanuts</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">SES</span><div><h4>Sesame</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">SOY</span><div><h4>Soybeans</h4></div></li>
+        <li><span class="am-code" aria-hidden="true">SUL</span><div><h4>Sulphur dioxide and sulphites</h4><p>at more than ten parts per million</p></div></li>
+        <li><span class="am-code" aria-hidden="true">NUT</span><div><h4>Tree nuts</h4><p>such as almonds, hazelnuts, walnuts, brazil nuts, cashews, pecans, pistachios and macadamia nuts</p></div></li>
+      </ul>
     </div>
     <div class="tp-head am-gap">
       <h3>When to update the matrix</h3>
@@ -809,18 +840,20 @@ body.mm-lock { overflow: hidden; }
         <p>Yes. Open the Excel file in Excel or Google Sheets, pick a tick or M from the drop-down in each allergen column, and the last column writes a Contains line you can copy onto your menu. Print it on A4 landscape when you are done.</p>
       </div>
     </div>
-    <div class="tp-sources">
+    <div class="am-sources">
+      <div>
         <h2>Sources</h2>
-        <ul class="tp-src">
-          <li><a href="https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses">Allergen guidance for food businesses</a><span>Food Standards Agency, GOV.UK, updated 17 July 2026</span></li>
-          <li><a href="https://www.gov.uk/government/publications/allergen-information-for-non-prepacked-foods-best-practice/allergen-information-for-non-prepacked-foods-best-practice">Allergen information for non-prepacked foods: best practice</a><span>Food Standards Agency, GOV.UK, 24 February 2025</span></li>
-          <li><a href="https://www.food.gov.uk/news-alerts/news/updated-industry-guidance-issued-for-food-allergen-information-in-the-out-of-home-sector">Updated industry guidance issued for food allergen information in the out of home sector</a><span>Food Standards Agency news, 2025</span></li>
-          <li><a href="https://www.gov.uk/government/publications/allergen-checklist-for-food-businesses/allergen-checklist-for-food-businesses">Allergen checklist for food businesses</a><span>Food Standards Agency, GOV.UK, updated 23 July 2026</span></li>
-          <li><a href="https://science.food.gov.uk/article/126077-patterns-and-prevalence-of-adult-food-allergy">Patterns and prevalence of adult food allergy (PAFA)</a><span>Food Standards Agency research</span></li>
-          <li><a href="https://www.gov.uk/government/publications/guidance-on-implementation-and-operation-of-the-food-hygiene-rating-scheme-the-brand-standard-and-statutory-guidance">Food Hygiene Rating Scheme: the brand standard</a><span>Food Standards Agency, GOV.UK</span></li>
-          <li><a href="https://www.gov.uk/government/publications/introduction-to-allergen-labelling-for-ppds-food/introduction-to-allergen-labelling-for-ppds-food">Introduction to allergen labelling for PPDS food</a><span>Food Standards Agency, GOV.UK, updated 17 July 2026</span></li>
-        </ul>
-        <p class="tp-note">This page and the template are a record-keeping aid, not legal advice.</p>
+        <p>This page and the template are a record-keeping aid, not legal advice.</p>
+      </div>
+      <div class="am-src-list">
+        <a class="am-src" href="https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses" rel="noopener"><b>Allergen guidance for food businesses</b><span>FSA, updated 17 July 2026</span></a>
+        <a class="am-src" href="https://www.gov.uk/government/publications/allergen-information-for-non-prepacked-foods-best-practice/allergen-information-for-non-prepacked-foods-best-practice" rel="noopener"><b>Allergen information for non-prepacked foods: best practice</b><span>FSA, 24 February 2025</span></a>
+        <a class="am-src" href="https://www.food.gov.uk/news-alerts/news/updated-industry-guidance-issued-for-food-allergen-information-in-the-out-of-home-sector" rel="noopener"><b>Updated industry guidance issued for food allergen information in the out of home sector</b><span>FSA news, 2025</span></a>
+        <a class="am-src" href="https://www.gov.uk/government/publications/allergen-checklist-for-food-businesses/allergen-checklist-for-food-businesses" rel="noopener"><b>Allergen checklist for food businesses</b><span>FSA, updated 23 July 2026</span></a>
+        <a class="am-src" href="https://science.food.gov.uk/article/126077-patterns-and-prevalence-of-adult-food-allergy" rel="noopener"><b>Patterns and prevalence of adult food allergy (PAFA)</b><span>FSA research</span></a>
+        <a class="am-src" href="https://www.gov.uk/government/publications/guidance-on-implementation-and-operation-of-the-food-hygiene-rating-scheme-the-brand-standard-and-statutory-guidance" rel="noopener"><b>Food Hygiene Rating Scheme: the brand standard</b><span>FSA</span></a>
+        <a class="am-src" href="https://www.gov.uk/government/publications/introduction-to-allergen-labelling-for-ppds-food/introduction-to-allergen-labelling-for-ppds-food" rel="noopener"><b>Introduction to allergen labelling for PPDS food</b><span>FSA, updated 17 July 2026</span></a>
+      </div>
     </div>
   </div>
 </section>
