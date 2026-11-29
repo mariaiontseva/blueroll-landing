@@ -132,7 +132,7 @@ _NAV_END = _SRC.index('<div style="max-width: 1160px; margin: 22px auto 0;')
 CHROME_NAV = _SRC[_SRC.index("<!-- ============ NAV ============ -->"):_NAV_END].rstrip()
 CHROME_FOOTER = _SRC[_SRC.rindex("<!-- ============ FOOTER ============ -->"):_SRC.rindex("</body>")].rstrip()
 assert "nav-burger" in CHROME_NAV and "mobile-menu" in CHROME_NAV, "nav extraction broke"
-assert "footer-grid" in CHROME_FOOTER and "getElementById('nav-burger')" in CHROME_FOOTER, "footer extraction broke"
+assert "br-site-footer" in CHROME_FOOTER and "getElementById('nav-burger')" in CHROME_FOOTER, "footer extraction broke"
 
 CSS = """
   /* same system as eho-inspection-checklist.html (design pass 18.11.2026) */
@@ -557,8 +557,8 @@ def build(as_of, csv_path, nat, councils) -> str:
 </script>
 <style>{CSS}</style>
 <script src="/geo-analytics.js" defer></script>
-<link rel="stylesheet" href="/site-header-v3.css?v=20261129b">
-<script src="/site-header-v3.js?v=20261129b" defer></script>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261129c">
+<script src="/site-header-v3.js?v=20261129c" defer></script>
 </head>
 <body>
 """

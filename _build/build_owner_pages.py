@@ -24,7 +24,7 @@ _NAV_END = _SRC.index('<div style="max-width: 1160px; margin: 22px auto 0;')
 CHROME_NAV = _SRC[_SRC.index("<!-- ============ NAV ============ -->"):_NAV_END].rstrip()
 CHROME_FOOTER = _SRC[_SRC.rindex("<!-- ============ FOOTER ============ -->"):_SRC.rindex("</body>")].rstrip()
 assert "nav-burger" in CHROME_NAV and "mobile-menu" in CHROME_NAV, "nav extraction broke"
-assert "footer-grid" in CHROME_FOOTER and "getElementById('nav-burger')" in CHROME_FOOTER, "footer extraction broke"
+assert "br-site-footer" in CHROME_FOOTER and "getElementById('nav-burger')" in CHROME_FOOTER, "footer extraction broke"
 
 CSS = (SRC_DIR / "owner.css").read_text().rstrip()
 UPDATED = date.today().strftime("%B %Y")

@@ -328,3 +328,38 @@
 #br-site-header.br-v3 .dd-who .dd-item { align-content: start; }
 #br-site-header.br-v3 .ps .a4 .grid { display: block; height: 58px; margin-top: 2px; border: 1px solid #e3e6e9; border-radius: 3px;
   background: repeating-linear-gradient(0deg, transparent 0 13px, #e3e6e9 13px 14px), repeating-linear-gradient(90deg, transparent 0 28px, #e3e6e9 28px 29px); }
+
+/* Site footer v2 (Maria, 29.11.2026): one footer on every page, built from one source. Links the pages the header
+   does not (templates, hygiene ratings, US pages, comparisons), a trial button and the stores; two columns on phones. */
+#br-site-footer.br-foot { background: #14161b; color: #9aa0a8; font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; line-height: 1.45; }
+#br-site-footer.br-foot * { box-sizing: border-box; }
+#br-site-footer.br-foot .bf-wrap { max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px; }
+#br-site-footer.br-foot .bf-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.08); }
+#br-site-footer.br-foot .bf-logo { display: inline-flex; }
+#br-site-footer.br-foot .bf-logo img { display: block; height: 24px; width: auto; }
+#br-site-footer.br-foot .bf-strap { margin: 14px 0 0; max-width: 420px; font-size: 15px; line-height: 1.5; color: #c3c7cd; }
+#br-site-footer.br-foot .bf-act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#br-site-footer.br-foot .bf-trial { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; background: #fff; color: #16181d;
+  font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
+#br-site-footer.br-foot .bf-trial:hover { background: #e8f4ed; }
+#br-site-footer.br-foot .bf-stores { display: flex; gap: 10px; }
+#br-site-footer.br-foot .bf-stores a { display: inline-flex; }
+#br-site-footer.br-foot .bf-stores img { display: block; height: 36px; width: auto; }
+#br-site-footer.br-foot .bf-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding: 40px 0 8px; }
+#br-site-footer.br-foot .bf-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+#br-site-footer.br-foot .bf-h { margin: 0 0 4px; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: -.005em; }
+#br-site-footer.br-foot .bf-col a { color: #9aa0a8; text-decoration: none; transition: color .15s; overflow-wrap: anywhere; }
+#br-site-footer.br-foot .bf-col a:hover { color: #fff; }
+#br-site-footer.br-foot a:focus-visible { outline: 2px solid #6fd3a0; outline-offset: 3px; border-radius: 4px; }
+#br-site-footer.br-foot .bf-legal { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; line-height: 1.6; color: #737a83; max-width: 760px; }
+@media (max-width: 960px) {
+  #br-site-footer.br-foot .bf-top { flex-direction: column; align-items: flex-start; }
+  #br-site-footer.br-foot .bf-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
+}
+@media (max-width: 600px) {
+  #br-site-footer.br-foot .bf-wrap { padding: 48px 20px 32px; }
+  #br-site-footer.br-foot .bf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+  #br-site-footer.br-foot .bf-col a { padding: 3px 0; }
+  #br-site-footer.br-foot .bf-act { width: 100%; }
+  #br-site-footer.br-foot .bf-trial { width: 100%; justify-content: center; height: 50px; }
+}

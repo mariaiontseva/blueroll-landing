@@ -367,8 +367,8 @@ body.mm-lock { overflow: hidden; }
   div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] > div > div { white-space: normal !important; }
 }
 </style>
-<link rel="stylesheet" href="/site-header-v3.css?v=20261129b">
-<script src="/site-header-v3.js?v=20261129b" defer></script>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261129c">
+<script src="/site-header-v3.js?v=20261129c" defer></script>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -841,43 +841,68 @@ body.mm-lock { overflow: hidden; }
   </div>
 </div>
 <!-- ============ FOOTER ============ -->
-<div style="background: #14161b; color: #9aa0a8;">
-  <div class="footer-grid" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; font-size: 12.5px;">
-    <div>
-      <div style="display: flex; align-items: center; gap: 9px; color: #fff; font-weight: 700; font-size: 16px;"><img src="/assets/blueroll-wordmark-white.svg" alt="Blueroll" width="111" height="22" style="height: 22px; width: auto; display: block;"></div>
-      <p style="line-height: 1.6; margin: 12px 0 0; max-width: 260px;">Food safety management for restaurants in the UK, US &amp; Europe. One kitchen or an estate.</p>
-      <div style="display: flex; gap: 10px; margin-top: 16px;">
-        <a href="https://apps.apple.com/app/id6760937451" style="display: inline-flex;"><img src="/assets/badge-app-store.svg" alt="App Store" style="height: 32px; display: block;"></a>
-        <a href="https://play.google.com/store/apps/details?id=app.blueroll.mobile" style="display: inline-flex;"><img src="/assets/badge-google-play.svg" alt="Google Play" style="height: 32px; display: block;"></a>
+<footer id="br-site-footer" class="br-foot">
+  <div class="bf-wrap">
+    <div class="bf-top">
+      <div class="bf-brand">
+        <a href="/" class="bf-logo" aria-label="Blueroll home"><img src="/assets/blueroll-wordmark-white.svg" alt="Blueroll" width="111" height="22"></a>
+        <p class="bf-strap">Food safety app for UK and US kitchens: checks, temperatures and allergens on your team's phones.</p>
       </div>
-      <div style="margin-top: 16px; font-family: 'Geist Mono', monospace; font-size: 11px;">© 2026 Blueroll · London &amp; New York<br>Blueroll is a trading name of Cherrypicked Design Limited, registered in England and Wales, company number 12387565, registered office 38 Crouch Hill, London N4 4AU.</div>
+      <div class="bf-act">
+        <a class="bf-trial" href="https://app.blueroll.app/onboarding" data-cta-location="footer">Start 14 days free</a>
+        <div class="bf-stores">
+          <a href="https://apps.apple.com/app/id6760937451"><img src="/assets/badge-app-store.svg" alt="Download Blueroll on the App Store" width="96" height="32"></a>
+          <a href="https://play.google.com/store/apps/details?id=app.blueroll.mobile"><img src="/assets/badge-google-play.svg" alt="Get Blueroll on Google Play" width="108" height="32"></a>
+        </div>
+      </div>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 9px;">
-      <div style="color: #fff; font-weight: 700; font-size: 12px; margin-bottom: 4px;">Product</div>
-      <a href="/multi-site-food-safety.html" class="foot-link">Multisite</a>
-      <a href="/haccp-checklists.html" class="foot-link">HACCP Checklists</a>
-      <a href="/allergen-matrix.html" class="foot-link">Allergen Matrix</a>
-      <a href="/ai-recipe-import.html" class="foot-link">AI Recipe Import</a>
-      <a href="/compliance-reports.html" class="foot-link">Compliance Reports</a>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 9px;">
-      <div style="color: #fff; font-weight: 700; font-size: 12px; margin-bottom: 4px;">Free tools</div>
-      <a href="/audit/" class="foot-link">Self-audit</a>
-      <a href="/check-food-hygiene-rating.html" class="foot-link">Check a rating</a>
-      <a href="/free-food-hygiene-rating-badge.html" class="foot-link">Rating badge</a>
-      <a href="https://chatgpt.com/g/g-6a0c75c897108191956d8c9f3223abb4-blueroll-uk-food-safety-coach" class="foot-link">GPT Safety Coach</a>
-      <a href="/london-food-hygiene-map.html" class="foot-link">London hygiene map</a>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 9px;">
-      <div style="color: #fff; font-weight: 700; font-size: 12px; margin-bottom: 4px;">Company</div>
-      <a href="#pricing" class="foot-link">Pricing</a>
-      <a href="/trail-alternative.html" class="foot-link">Trail alternative</a>
-      <a href="/about.html" class="foot-link">About</a>
-      <a href="/privacy.html" class="foot-link">Privacy</a>
-      <a href="/terms.html" class="foot-link">Terms</a>
-    </div>
+    <nav class="bf-cols" aria-label="Footer">
+      <div class="bf-col">
+        <p class="bf-h">Free templates</p>
+        <a href="/free-haccp-template.html">HACCP plan template</a>
+        <a href="/allergen-matrix.html#template">Allergen matrix template</a>
+        <a href="/kitchen-cleaning-schedule-template.html">Kitchen cleaning schedule</a>
+        <a href="/fridge-temperature-log.html">Fridge temperature log</a>
+        <a href="/14-allergens-uk.html">The 14 allergens</a>
+        <a href="/sfbb-guide.html">Safer Food, Better Business guide</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">Hygiene ratings</p>
+        <a href="/how-to-get-a-5-food-hygiene-rating.html">How to get a 5 rating</a>
+        <a href="/food-hygiene-re-rating.html">Request a re-rating</a>
+        <a href="/eho-inspection-checklist.html">EHO inspection checklist</a>
+        <a href="/food-hygiene-ratings-explained.html">Food hygiene ratings explained</a>
+        <a href="/food-hygiene-ratings/">Ratings by area</a>
+        <a href="/check-food-hygiene-rating.html">Check a rating</a>
+        <a href="/free-food-hygiene-rating-badge.html">Rating badge for your website</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">For US kitchens</p>
+        <a href="/restaurant-health-inspection-checklist.html">Health inspection checklist</a>
+        <a href="/restaurant-cleaning-checklist.html">Restaurant cleaning checklist</a>
+        <a href="/food-temperature-log.html">Food temperature log</a>
+        <a href="/nyc-restaurant-map.html">NYC restaurant grades map</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">Compare</p>
+        <a href="/best-food-safety-apps-uk.html">Best food safety apps UK</a>
+        <a href="/trail-alternative.html">Trail alternative</a>
+        <a href="/fooddocs-alternative.html">FoodDocs alternative</a>
+        <a href="/sfbb-plus-vs-blueroll.html">SFBB+ vs Blueroll</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">Company</p>
+        <a href="/#pricing">Pricing</a>
+        <a href="/about.html">About</a>
+        <a href="/partners.html">For consultants</a>
+        <a href="mailto:hello@blueroll.app">hello@blueroll.app</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </nav>
+    <p class="bf-legal">© 2026 Blueroll · London &amp; New York. Blueroll is a trading name of Cherrypicked Design Limited, registered in England and Wales, company number 12387565, registered office 38 Crouch Hill, London N4 4AU.</p>
   </div>
-</div>
+</footer>
 
 
 <script>
