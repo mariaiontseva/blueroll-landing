@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from template_satellites_config import SEGMENTS, PAGES_COUNT  # noqa: E402
+from crumbs import unify  # shared breadcrumb component
 
 ROOT = Path(__file__).resolve().parent.parent
 SKELETON = (ROOT / "free-haccp-template.html").read_text()
@@ -88,7 +89,7 @@ def build(slug: str, cfg: dict) -> str:
 def main() -> None:
     for slug, cfg in SEGMENTS.items():
         out = ROOT / cfg["file"]
-        out.write_text(build(slug, cfg))
+        out.write_text(unify(build(slug, cfg)))
         print(f"built {cfg['file']}")
 
 

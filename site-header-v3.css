@@ -6,17 +6,26 @@
    clip (not hidden) keeps position: sticky working. */
 html, body { overflow-x: clip; }
 
-/* Breadcrumbs sit in one place on every page: just under the header, then room before the page starts.
-   Older heroes were padded 120-140px for a header that floated over them; with this header in the flow that pushed
-   the crumbs to the middle of the screen. */
-body:has(#br-site-header.br-v3) :is(section.hero, header.trust-hero, header.sp-hero):has(:is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb)) { padding-top: 24px !important; }
-body:has(#br-site-header.br-v3) :is(.hero, .trust-hero, .sp-hero) :is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb) { margin: 0 0 48px !important; }
-body:has(#br-site-header.br-v3) .container:has(> .seo-breadcrumb) { padding-top: 24px !important; }
-body:has(#br-site-header.br-v3) .container > .back-link:has(+ .seo-breadcrumb) { display: none !important; }
+/* Breadcrumbs: one component (#br-crumbs, built by _build/crumbs.py) on every page: a slim white bar under the header,
+   same height, same type, lined up with the logo, whatever the page below looks like. */
+#br-crumbs { box-sizing: border-box; display: block; width: auto; height: auto; max-width: none; margin: 0 !important; border: 0; border-bottom: 1px solid #eceef1;
+  padding: 10px max(24px, calc((100% - 1112px) / 2)) !important; background: #fff !important; text-align: left; letter-spacing: 0;
+  font: 500 13px/20px 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important; position: relative; z-index: 2; }
+#br-crumbs ol { list-style: none !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 0; margin: 0 !important; padding: 0 !important; font: inherit; }
+#br-crumbs li { display: inline-flex; align-items: center; margin: 0 !important; padding: 0 !important; color: #6b7178 !important; font: inherit; list-style: none; }
+#br-crumbs li + li::before { content: "›"; color: #b9bec5; margin: 0 8px; }
+#br-crumbs a { display: inline !important; min-height: 0 !important; padding: 0 !important; line-height: 20px; color: #1f7a52 !important; text-decoration: none !important; font: inherit; font-weight: 500; }
+#br-crumbs a:hover { text-decoration: underline !important; }
+#br-crumbs li { white-space: nowrap; flex: 0 0 auto; }
+#br-crumbs ol { flex-wrap: nowrap !important; }
+#br-crumbs li:last-child { flex: 0 1 auto; min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; }
+/* what follows the crumbs starts close under them: older heroes were padded 70-140px for a header that floated over them */
+body:has(#br-crumbs) :is(section.hero, header.trust-hero, header.sp-hero) { padding-top: 40px !important; }
+body:has(#br-crumbs) .container:has(> .back-link) { padding-top: 32px !important; }
+body:has(#br-crumbs) .container > .back-link { display: none !important; }
 @media (max-width: 760px) {
-  body:has(#br-site-header.br-v3) :is(section.hero, header.trust-hero, header.sp-hero):has(:is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb)) { padding-top: 16px !important; }
-  body:has(#br-site-header.br-v3) :is(.hero, .trust-hero, .sp-hero) :is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb) { margin-bottom: 28px !important; }
-  body:has(#br-site-header.br-v3) .container:has(> .seo-breadcrumb) { padding-top: 16px !important; }
+  #br-crumbs { padding: 10px 24px !important; }
+  body:has(#br-crumbs) :is(section.hero, header.trust-hero, header.sp-hero) { padding-top: 28px !important; }
 }
 
 #br-site-header.br-v3 { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);

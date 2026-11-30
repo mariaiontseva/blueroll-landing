@@ -21,6 +21,7 @@ import shutil
 import sys
 from datetime import date
 from pathlib import Path
+from crumbs import unify  # shared breadcrumb component
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "food-hygiene-ratings"
@@ -128,7 +129,7 @@ def join_and(items):
 # ---------------------------------------------------------------- chrome
 
 _SRC = (ROOT / "food-hygiene-ratings-explained.html").read_text()
-_NAV_END = _SRC.index('<div style="max-width: 1160px; margin: 22px auto 0;')
+_NAV_END = _SRC.index('<div id="br-crumbs"')
 CHROME_NAV = _SRC[_SRC.index("<!-- ============ NAV ============ -->"):_NAV_END].rstrip()
 CHROME_FOOTER = _SRC[_SRC.rindex("<!-- ============ FOOTER ============ -->"):_SRC.rindex("</body>")].rstrip()
 assert "nav-burger" in CHROME_NAV and "mobile-menu" in CHROME_NAV, "nav extraction broke"
@@ -577,7 +578,7 @@ def main(argv):
         copy_in(Path(argv[1]).expanduser())
     as_of, csv_path, nat, councils = load()
     out = build(as_of, csv_path, nat, councils)
-    (OUT_DIR / PAGE).write_text(out)
+    (OUT_DIR / PAGE).write_text(unify(out))
     print(f"built food-hygiene-ratings/{PAGE} ({len(out):,} bytes) from {csv_path.name}, as of {as_of}")
 
 

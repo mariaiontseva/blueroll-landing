@@ -46,7 +46,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 
 /* Controls overlay */
 .controls {
-  position: fixed; top: 92px; left: 12px; z-index: 900;
+  position: fixed; top: 133px; left: 12px; z-index: 900;
   display: flex; flex-direction: column; gap: 8px;
 }
 
@@ -220,10 +220,10 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 <style id="br-map-fix">
 /* полноэкранные карты: наша шапка фиксированная, карта под ней, футер и крошки скрыты */
 div[style*="position: sticky"][style*="z-index: 50"] { position: fixed !important; left: 0; right: 0; top: 0; z-index: 1200; }
-#map { top: 69px !important; }
-@media (max-width: 960px) { #map { top: 65px !important; } }
-#loading { top: 69px !important; }
-@media (max-width: 960px) { #loading { top: 65px !important; } }
+#map { top: 110px !important; }
+@media (max-width: 960px) { #map { top: 106px !important; } }
+#loading { top: 110px !important; }
+@media (max-width: 960px) { #loading { top: 106px !important; } }
 .mobile-menu { z-index: 1250 !important; }
 div[style*="margin: 22px auto 0"] { display: none !important; }
 div[style*="background: #14161b"] { display: none !important; }
@@ -335,8 +335,9 @@ div[style*="background: #14161b"] { display: none !important; }
   </div>
   <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>
 </div>
+<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li aria-current="page">Chicago Restaurant Inspection Map</li></ol></div>
 
-<div style="max-width: 1160px; margin: 22px auto 0; padding: 0 24px; font-size: 12.5px; color: #8a9099;"><a href="/">Blueroll</a> <span style="color: #c6cad0;">›</span> <span style="color: #5c626b; font-weight: 600;">Chicago Restaurant Inspection Map</span></div>
+
 
 
 

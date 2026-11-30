@@ -10,6 +10,7 @@ import re
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
+from crumbs import unify  # shared breadcrumb component
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "_build" / "owner_pages"
@@ -20,7 +21,7 @@ assert m, "anon key not found on the template page"
 ANON = m.group(1)
 
 _SRC = (ROOT / "food-hygiene-ratings-explained.html").read_text()
-_NAV_END = _SRC.index('<div style="max-width: 1160px; margin: 22px auto 0;')
+_NAV_END = _SRC.index('<div id="br-crumbs"')
 CHROME_NAV = _SRC[_SRC.index("<!-- ============ NAV ============ -->"):_NAV_END].rstrip()
 CHROME_FOOTER = _SRC[_SRC.rindex("<!-- ============ FOOTER ============ -->"):_SRC.rindex("</body>")].rstrip()
 assert "nav-burger" in CHROME_NAV and "mobile-menu" in CHROME_NAV, "nav extraction broke"
@@ -157,7 +158,7 @@ def build(name: str) -> None:
                .replace("{{UPDATED}}", UPDATED)
                .replace("{{PACK_JS}}", PACK_JS.replace("__ANON__", ANON).replace("__PLACE__", place)))
     assert "{{" not in out, f"unfilled placeholder in {name}"
-    (ROOT / name).write_text(out)
+    (ROOT / name).write_text(unify(out))
     print("built", name, len(out))
 
 

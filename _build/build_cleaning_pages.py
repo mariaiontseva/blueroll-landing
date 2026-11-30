@@ -30,6 +30,7 @@ import html
 import json
 import re
 from pathlib import Path
+from crumbs import unify  # shared breadcrumb component
 
 ROOT = Path(__file__).resolve().parent.parent
 SKELETON = (ROOT / "free-haccp-template.html").read_text()
@@ -621,7 +622,7 @@ def build(configs):
     for cfg in configs:
         page = build_head(cfg) + build_body(cfg) + "\n" + build_tail(cfg)
         title, desc = check(cfg, page)
-        (ROOT / cfg["file"]).write_text(page)
+        (ROOT / cfg["file"]).write_text(unify(page))
         print(f"built {cfg['file']}\n  title ({len(title)}): {title}\n  desc ({len(desc)}): {desc}")
 
 

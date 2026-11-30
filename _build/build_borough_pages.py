@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from borough_config import AREAS, BOROUGHS, CITIES  # noqa: E402
+from crumbs import unify  # shared breadcrumb component
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "food-hygiene-ratings"
@@ -32,7 +33,7 @@ ANON = m.group(1)
 _SRC = (ROOT / "food-hygiene-ratings-explained.html").read_text()
 # End the slice BEFORE the article's own breadcrumb strip that sits between
 # the mobile menu and the hero (it leaked onto every borough page once).
-_NAV_END = _SRC.index('<div style="max-width: 1160px; margin: 22px auto 0;')
+_NAV_END = _SRC.index('<div id="br-crumbs"')
 CHROME_NAV = _SRC[_SRC.index("<!-- ============ NAV ============ -->"):_NAV_END].rstrip()
 assert "UK Food Hygiene Rating" not in CHROME_NAV, "foreign breadcrumb leaked into nav"
 CHROME_FOOTER = _SRC[_SRC.rindex("<!-- ============ FOOTER ============ -->"):_SRC.rindex("</body>")].rstrip()
@@ -312,8 +313,8 @@ def update_llms() -> None:
 
 def main() -> None:
     for slug in AREAS:
-        (OUT / f"{slug}.html").write_text(build_page(slug))
-    (OUT / "index.html").write_text(build_hub())
+        (OUT / f"{slug}.html").write_text(unify(build_page(slug)))
+    (OUT / "index.html").write_text(unify(build_hub()))
     update_sitemap()
     update_llms()
     print(f"built {len(AREAS)} area pages ({len(BOROUGHS)} boroughs, {len(CITIES)} cities) + hub, sitemap and llms.txt updated")

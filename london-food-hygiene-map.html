@@ -200,8 +200,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 .nav-right a { text-decoration: none; color: var(--mid); font-size: 13px; font-weight: 600; }
 .nav-btn { background: var(--green) !important; color: white !important; padding: 8px 18px !important; border-radius: 8px !important; font-weight: 700 !important; }
 
-#map { position: relative; margin-top: 0; width: 100%; height: calc(100vh - 68px); z-index: 1; }
-@media (max-width: 960px) { #map { height: calc(100vh - 64px); } }
+#map { position: relative; margin-top: 0; width: 100%; height: calc(100vh - 110px); z-index: 1; }
+@media (max-width: 960px) { #map { height: calc(100vh - 106px); } }
 
 /* SEO content below the map — crawlable + readable */
 .seo-content {
@@ -283,7 +283,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 }
 
 .map-wrap { position: relative; }
-.controls { position: fixed; top: 92px; left: 12px; z-index: 900; display: flex; flex-direction: column; gap: 8px; }
+.controls { position: fixed; top: 133px; left: 12px; z-index: 900; display: flex; flex-direction: column; gap: 8px; }
 .search-box { background: white; border-radius: 12px; padding: 10px 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); width: 320px; border: 1px solid rgba(0,0,0,0.06); }
 .search-box input { width: 100%; border: none; outline: none; font-size: 15px; font-family: inherit; color: var(--ink); background: transparent; }
 .search-box input::placeholder { color: var(--light); }
@@ -491,6 +491,8 @@ div[style*="background: #14161b"] { display: none !important; }
   </div>
   <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>
 </div>
+<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li><a href="tools.html">Free Tools</a></li><li aria-current="page">London Food Hygiene Map</li></ol></div>
+
 
 <div class="map-wrap">
   <div id="map"></div>
@@ -535,11 +537,6 @@ div[style*="background: #14161b"] { display: none !important; }
 </div>
 
 <article class="seo-content">
-  <div class="seo-breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Blueroll</a><span class="sep">›</span>
-    <a href="tools.html">Free Tools</a><span class="sep">›</span>
-    <span>London Food Hygiene Map</span>
-  </div>
 
   <h1>London Food Hygiene Rating Map</h1>
   <p class="lede">The London food hygiene ratings map lets you search any restaurant, cafe, pub or takeaway by name or postcode and see its current 0–5 rating. Results come live from the official UK Food Standards Agency ratings API.</p>
