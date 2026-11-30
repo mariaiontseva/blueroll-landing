@@ -48,6 +48,7 @@
   }
   function close() { clearTimeout(timer); var e = el; el = null; if (!e) return; e.classList.remove('in'); setTimeout(function () { e.remove(); }, 600); }
   function notice() {
+    if (el || state.ok) return;   /* the settings are already open, or were just saved */
     shell('n', '<p>We use cookies to make this site better. <button type="button" class="lk">Cookie settings</button></p><button type="button" class="bt">OK</button>', 'Cookies');
     el.querySelector('.lk').onclick = panel;
     el.querySelector('.bt').onclick = function () { state.ok = Date.now(); save(); close(); };
