@@ -200,6 +200,14 @@ a:hover .feat-arrow { transform: translateX(4px); }
 .faq-a p { font-size: 14px; color: #5c626b; line-height: 1.65; margin: -6px 0 0; padding: 0 45px 20px 0; text-wrap: pretty; transition: opacity .32s; opacity: 0; }
 .faq-item.open .faq-a p { opacity: 1; }
 .hero-chip { display: inline-flex; }
+/* 961-1340px: the side stickers sat partly off screen and made the page scroll sideways; keep them inside */
+@media (min-width: 961px) and (max-width: 1340px) {
+  .hero-chips > .hero-chip:nth-child(3), .hero-chips > .hero-chip:nth-child(4) { left: 16px !important; }
+  .hero-chips > .hero-chip:nth-child(5), .hero-chips > .hero-chip:nth-child(6) { right: 16px !important; }
+}
+@media (min-width: 961px) and (max-width: 1120px) {
+  .hero-chips > .hero-chip { display: none !important; }
+}
 
 /* ============ mobile (макетов нет — адаптация по здравому смыслу) ============ */
 .nav-burger { display: none; background: none; border: none; padding: 8px; margin-left: auto; cursor: pointer; color: #16181d; }
@@ -290,8 +298,8 @@ body.mm-lock { overflow: hidden; }
 </style>
 <link rel="stylesheet" href="/site-chrome.css">
 <script src="/site-chrome.js" defer></script>
-<link rel="stylesheet" href="/site-header-v3.css?v=20261129e">
-<script src="/site-header-v3.js?v=20261129e" defer></script>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261130a">
+<script src="/site-header-v3.js?v=20261130a" defer></script>
 </head>
 <body>
 
