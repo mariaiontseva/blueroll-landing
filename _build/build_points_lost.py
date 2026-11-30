@@ -551,7 +551,7 @@ def build(as_of, csv_path, nat, councils) -> str:
 <link rel="stylesheet" href="/site-chrome.css?v=20260720-solutions-v1">
 <link rel="stylesheet" href="/site-chrome-v2.css?v=20260812">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="/cookies.js?v=1"></script>
+<script src="/cookies.js?v=2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ZFY0GPZYYQ');</script>
 <script type="application/ld+json">
 {ld}
