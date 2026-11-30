@@ -1,10 +1,10 @@
-/* Analytics and the cookie notice. Google Analytics and Hotjar (Contentsquare) load for everyone who has not turned them off;
+/* Analytics and the cookie notice. Google Analytics, Hotjar (Contentsquare) and Mixpanel work for everyone who has not turned them off;
    a service that is off is never requested and its cookies are removed. The page keeps its own gtag() calls: they only queue. */
 (function () {
   'use strict';
   var GA = 'G-ZFY0GPZYYQ', HOTJAR = 'https://t.contentsquare.net/uxa/f84aff336d942.js', KEY = 'br_cookies';
-  var state = { ok: 0, ga: 1, hj: 1 };
-  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { state.ok = saved.ok || 0; state.ga = saved.ga === 0 ? 0 : 1; state.hj = saved.hj === 0 ? 0 : 1; } } catch (e) { /* storage blocked: defaults */ }
+  var state = { ok: 0, ga: 1, hj: 1, mp: 1 };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { state.ok = saved.ok || 0; state.ga = saved.ga === 0 ? 0 : 1; state.hj = saved.hj === 0 ? 0 : 1; state.mp = saved.mp === 0 ? 0 : 1; } } catch (e) { /* storage blocked: defaults */ }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* nothing to remember */ } }
 
   function add(src) { var s = document.createElement('script'); s.src = src; s.async = true; (document.head || document.documentElement).appendChild(s); }
@@ -22,6 +22,48 @@
   /* pages that record with Hotjar say so with <meta name="br-hotjar">; the tag waits for the page, as the old deferred one did */
   function hotjar() { if (!state.hj || !document.querySelector('meta[name="br-hotjar"]')) return; add(HOTJAR); }
   function mask() { document.querySelectorAll('input, textarea, select').forEach(function (e) { e.setAttribute('data-cs-mask', ''); }); }
+
+  /* ---------------------------------------------------------------- Mixpanel: the path from a visit to a trial.
+     A few named events sent straight to its EU address, no library. The id lives in a cookie on .blueroll.app so that sign-up on
+     app.blueroll.app continues the same path (src/lib/funnel.ts there); br_mp_off tells the app that this person turned it off. */
+  var MP = 'cfdf173f8ff2dd4e11cb846b67d04b6b', mp = null;
+  var DOMAIN = /(^|\.)blueroll\.app$/.test(location.hostname) ? '; domain=.blueroll.app; secure' : '';
+  function setCookie(n, v, days) { document.cookie = n + '=' + v + '; path=/; samesite=lax; max-age=' + Math.round(days * 86400) + DOMAIN; }
+  function getCookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? m[1] : ''; }
+  function uid() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  function host(u) { try { return u ? new URL(u).hostname.replace(/^www\./, '') : ''; } catch (e) { return ''; } }
+  function mixpanel() {
+    if (!state.mp || navigator.webdriver && !window.__MP_TEST__) return;
+    var q = new URLSearchParams(location.search), from = host(document.referrer), own = /(^|\.)blueroll\.app$/.test(from);
+    var utm = {}; ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) utm[k] = v.slice(0, 80); });
+    var page = location.pathname.replace(/index\.html$/, ''), saved = null;
+    try { saved = JSON.parse(decodeURIComponent(getCookie('br_mp'))); } catch (e) { /* none yet */ }
+    if (!saved || !saved.id) saved = { id: uid(), p: page.slice(0, 80), r: own ? '' : from.slice(0, 60), s: utm.utm_source || '', c: utm.utm_campaign || '', t: Math.round(Date.now() / 1000) };
+    setCookie('br_mp', encodeURIComponent(JSON.stringify(saved)), 365);
+    mp = function (event, props) {
+      var d = { token: MP, time: Math.round(Date.now() / 1000), $insert_id: uid(), $device_id: saved.id, distinct_id: '$device:' + saved.id,
+        page: page, came_from: own ? '(our site)' : from || '(direct)', first_page: saved.p, first_came_from: saved.r || '(direct)', first_source: saved.s, first_campaign: saved.c,
+        device: matchMedia('(max-width: 760px)').matches ? 'phone' : 'computer', language: navigator.language || '' };
+      for (var k in utm) d[k] = utm[k]; for (k in props || {}) d[k] = props[k];
+      try { fetch('https://api-eu.mixpanel.com/track?ip=1', { method: 'POST', keepalive: true, body: new URLSearchParams({ data: JSON.stringify([{ event: event, properties: d }]) }) }).catch(function () { /* never in the way */ }); } catch (e) { /* never in the way */ }
+    };
+    var ss = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* counts this page only */ } } };
+    if (!ss.get('br_mp_visit')) { ss.set('br_mp_visit', '1'); mp('Site visit'); }
+    mp('Page view');
+    /* seconds on the site in this visit, only while the page is in front of the person */
+    var sec = +ss.get('br_mp_sec') || 0, tick = setInterval(function () {
+      if (document.visibilityState !== 'visible') return; ss.set('br_mp_sec', String(++sec));
+      if (sec === 10) mp('Stayed 10 seconds'); if (sec === 30) mp('Stayed 30 seconds'); if (sec >= 30) clearInterval(tick);
+    }, 1000);
+    if (sec >= 30) clearInterval(tick);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a || !/^https:\/\/app\.blueroll\.app(\/|$)/i.test(a.href)) return;
+      if (new URL(a.href).pathname === '/login' || /^\s*sign in\s*$/i.test(a.textContent || '')) return;
+      var b = a.closest('[data-cta-location],[data-cta]');
+      mp('Start free clicked', { button: (b && (b.getAttribute('data-cta-location') || b.getAttribute('data-cta'))) || (a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'page') });
+    }, true);
+  }
+  if (!state.mp) { forget(/^br_mp$/); setCookie('br_mp_off', '1', 365); }
   window.brCookies = { hotjar: !!state.hj, open: function () { panel(); } };
 
   /* ---------------------------------------------------------------- the notice */
@@ -57,21 +99,24 @@
   function panel() {
     shell('p', '<h2>Cookie settings</h2><label><span><b>Google Analytics</b><span>Which pages are visited and how people find us.</span></span><input type="checkbox" name="ga"></label>' +
       '<label><span><b>Hotjar</b><span>How pages are used, including recordings of clicks and scrolling. What you type is hidden.</span></span><input type="checkbox" name="hj"></label>' +
+      '<label><span><b>Mixpanel</b><span>The steps people take from a visit to a trial.</span></span><input type="checkbox" name="mp"></label>' +
       '<div class="ft"><a class="pv" href="/privacy.html#cookies">Privacy policy</a><button type="button" class="bt">Save</button></div>', 'Cookie settings');
-    var ga = el.querySelector('[name=ga]'), hj = el.querySelector('[name=hj]'); ga.checked = !!state.ga; hj.checked = !!state.hj;
+    var ga = el.querySelector('[name=ga]'), hj = el.querySelector('[name=hj]'), mx = el.querySelector('[name=mp]'); ga.checked = !!state.ga; hj.checked = !!state.hj; mx.checked = !!state.mp;
     el.querySelector('.bt').onclick = function () {
-      var was = state.ga + '' + state.hj; state.ga = ga.checked ? 1 : 0; state.hj = hj.checked ? 1 : 0; state.ok = Date.now(); save();
+      var key = function () { return '' + state.ga + state.hj + state.mp; }, was = key(); state.ga = ga.checked ? 1 : 0; state.hj = hj.checked ? 1 : 0; state.mp = mx.checked ? 1 : 0; state.ok = Date.now(); save();
       if (!state.ga) { window['ga-disable-' + GA] = true; forget(/^_ga/); } if (!state.hj) forget(/^_cs_/);
-      close(); if (was !== state.ga + '' + state.hj) location.reload();   /* a running script stops only with the page */
+      if (!state.mp) { forget(/^br_mp$/); setCookie('br_mp_off', '1', 365); } else forget(/^br_mp_off$/);
+      close(); if (was !== key()) location.reload();   /* a running script stops only with the page */
     };
     ga.focus({ preventScroll: true });
   }
   function ready() {
     if (state.hj) mask();
     hotjar();
+    var inside = /^\/(?:ny-)?(?:db|email|email-tracker|letter-tool|letter-tracker|fsa|pitch)\.html$/.test(location.pathname), seen = 0;
+    if (!inside) mixpanel();
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-cookies]'); if (a) { e.preventDefault(); panel(); } });
     if (location.hash === '#cookie-settings') { panel(); return; }
-    var inside = /^\/(?:ny-)?(?:db|email|email-tracker|letter-tool|letter-tracker|fsa|pitch)\.html$/.test(location.pathname), seen = 0;
     try { seen = sessionStorage.getItem(KEY); } catch (e) { /* not stored */ }
     if (!state.ok && !seen && !inside) setTimeout(notice, 1800);
   }
