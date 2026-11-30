@@ -14,9 +14,8 @@ import html as _html
 import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
-
-from bs4 import BeautifulSoup, NavigableString
 
 ROOT = Path(__file__).resolve().parent.parent
 SEP = re.compile(r"^[\s›»>/|·•›»]*$")
@@ -38,27 +37,42 @@ def _end_of_element(s, start, tag):
     raise ValueError("unbalanced <%s> at %d" % (tag, start))
 
 
+class _Reader(HTMLParser):
+    """Collects (text, href) in reading order; text inside a link belongs to that link."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.items, self._href, self._buf = [], None, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href, self._buf = dict(attrs).get("href") or "", []
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href is not None:
+            t = " ".join("".join(self._buf).split())
+            if t and not SEP.match(t):
+                self.items.append((t, self._href))
+            self._href = None
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._buf.append(data)
+            return
+        t = " ".join(data.split())
+        if t and not SEP.match(t):
+            # drop a separator that shares the text node with the name
+            t = re.sub(r"^[\s›»>/|·•]+|[\s›»>/|·•]+$", "", t).strip()
+            if t:
+                self.items.append((t, None))
+
+
 def _items(fragment):
-    """[(text, href or None)] in reading order, separators dropped."""
-    soup = BeautifulSoup(fragment, "html.parser")
-    root = soup.find(True)
-    items = []
-    for node in root.descendants:
-        if isinstance(node, NavigableString):
-            parents = [p.name for p in node.parents if p is not root]
-            if "a" in parents:
-                continue
-            t = " ".join(str(node).split())
-            if t and not SEP.match(t):
-                # strip a leading/trailing separator that shares the text node
-                t = re.sub(r"^[\s›»>/|·•]+|[\s›»>/|·•]+$", "", t).strip()
-                if t:
-                    items.append((t, None))
-        elif node.name == "a":
-            t = " ".join(node.get_text(" ", strip=True).split())
-            if t and not SEP.match(t):
-                items.append((t, node.get("href")))
-    return items
+    """[(text, href or None)] in reading order, separators dropped. Standard library only: the weekly GitHub build has no extras."""
+    r = _Reader()
+    r.feed(fragment)
+    r.close()
+    return r.items
 
 
 def _strip_markup(items):
