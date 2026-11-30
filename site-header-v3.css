@@ -6,6 +6,19 @@
    clip (not hidden) keeps position: sticky working. */
 html, body { overflow-x: clip; }
 
+/* Breadcrumbs sit in one place on every page: just under the header, then room before the page starts.
+   Older heroes were padded 120-140px for a header that floated over them; with this header in the flow that pushed
+   the crumbs to the middle of the screen. */
+body:has(#br-site-header.br-v3) :is(section.hero, header.trust-hero, header.sp-hero):has(:is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb)) { padding-top: 24px !important; }
+body:has(#br-site-header.br-v3) :is(.hero, .trust-hero, .sp-hero) :is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb) { margin: 0 0 48px !important; }
+body:has(#br-site-header.br-v3) .container:has(> .seo-breadcrumb) { padding-top: 24px !important; }
+body:has(#br-site-header.br-v3) .container > .back-link:has(+ .seo-breadcrumb) { display: none !important; }
+@media (max-width: 760px) {
+  body:has(#br-site-header.br-v3) :is(section.hero, header.trust-hero, header.sp-hero):has(:is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb)) { padding-top: 16px !important; }
+  body:has(#br-site-header.br-v3) :is(.hero, .trust-hero, .sp-hero) :is(.seo-breadcrumb, .breadcrumb, .breadcrumbs, .sp-breadcrumb) { margin-bottom: 28px !important; }
+  body:has(#br-site-header.br-v3) .container:has(> .seo-breadcrumb) { padding-top: 16px !important; }
+}
+
 #br-site-header.br-v3 { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid #eceef1; font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; }
 #br-site-header.br-v3 .br-bar { max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 68px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }

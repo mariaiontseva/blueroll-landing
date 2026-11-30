@@ -459,8 +459,8 @@ def build_head(cfg):
 {BASE_CSS}
 <link rel="stylesheet" href="/site-footer.css?v=20260813">
 {TEMPLATE_CSS}
-<link rel="stylesheet" href="/site-header-v3.css?v=20261130a">
-<script src="/site-header-v3.js?v=20261130a" defer></script>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261130b">
+<script src="/site-header-v3.js?v=20261130b" defer></script>
 </head>
 <body>
 {NAV}
