@@ -25,32 +25,38 @@
   window.brCookies = { hotjar: !!state.hj, open: function () { panel(); } };
 
   /* ---------------------------------------------------------------- the notice */
-  var CSS = '#br-ck{position:fixed;z-index:70;left:24px;bottom:0;width:304px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:19px 20px 24px;background:#fff;color:#15171b;font-family:Geist,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-align:left;box-shadow:0 0 0 .5px rgba(21,23,27,.14),0 -14px 40px -14px rgba(20,28,38,.26);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.25,1)}' +
-    '#br-ck.in{transform:none}#br-ck *{box-sizing:border-box}#br-ck::before{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;background:radial-gradient(circle at 6px 2px,transparent 0 1.6px,#fff 1.7px) 0 0/12px 4px}#br-ck::after{content:"";position:absolute;left:0;bottom:11px;width:13px;height:6px;background:#15171b}' +
-    '#br-ck p{margin:0;font-size:14.5px;line-height:1.42;color:#434952;letter-spacing:-.005em}#br-ck h2{margin:0 0 12px;padding:0;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.15;color:#15171b}' +
-    '#br-ck .lk{padding:0;border:0;background:none;color:#434952;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}#br-ck .lk:hover{color:#15171b}' +
-    '#br-ck .bt{display:block;width:100%;min-height:44px;margin-top:13px;border:0;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1.5px #15171b;color:#15171b;font:600 15px/1 Geist,Inter,-apple-system,sans-serif;letter-spacing:-.01em;cursor:pointer}#br-ck .bt:hover{background:#f1f3f5}' +
-    '#br-ck label{display:grid;grid-template-columns:1fr 44px;gap:14px;align-items:center;padding:11px 0;border-top:1px solid #e9ecef;cursor:pointer}#br-ck label b{display:block;font-size:15px;font-weight:700;letter-spacing:-.015em;color:#15171b}#br-ck label span{display:block;font-size:13.5px;line-height:1.36;color:#5c626b;margin-top:1px}' +
-    '#br-ck input{appearance:none;-webkit-appearance:none;width:44px;height:26px;margin:0;border-radius:13px;background:#c6ccd2;position:relative;cursor:pointer;transition:background-color .15s}#br-ck input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}#br-ck input:checked{background:#157f49}#br-ck input:checked::after{transform:translateX(18px)}' +
-    '#br-ck button:focus-visible,#br-ck input:focus-visible{outline:3px solid #2b7cff;outline-offset:2px}#br-ck .pv{display:inline-block;margin-top:10px;font-size:13.5px;color:#5c626b;text-decoration:underline;text-underline-offset:2px}' +
-    '@media(max-width:620px){#br-ck{left:12px;right:12px;width:auto;max-width:none;padding:15px 16px 18px}#br-ck .bt{margin-top:11px}}@media(prefers-reduced-motion:reduce){#br-ck{transition:none}}@media print{#br-ck{display:none}}';
+  var F = 'Geist,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  var CSS = '#br-ck{position:fixed;z-index:70;left:20px;bottom:20px;box-sizing:border-box;max-width:calc(100vw - 24px);color:#15171b;font-family:' + F + ';-webkit-font-smoothing:antialiased;text-align:left;background:#fff;border:1px solid rgba(21,23,27,.07);box-shadow:0 1px 2px rgba(20,28,38,.05),0 12px 32px -8px rgba(20,28,38,.20);opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.25,1)}' +
+    '#br-ck.in{opacity:1;transform:none}#br-ck *{box-sizing:border-box}#br-ck p,#br-ck h2{margin:0;padding:0;border:0}' +
+    /* the notice: one quiet line */
+    '#br-ck.n{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;border-radius:999px}#br-ck.n p{font-size:14px;line-height:1.35;color:#3d434b;letter-spacing:-.008em}' +
+    '#br-ck .lk{display:inline;padding:0;border:0;background:none;color:#15171b;font:500 14px/1.35 ' + F + ';letter-spacing:-.008em;text-decoration:underline;text-decoration-color:rgba(21,23,27,.3);text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;white-space:nowrap}#br-ck .lk:hover{text-decoration-color:#15171b}' +
+    '#br-ck .bt{flex:none;height:38px;padding:0 18px;border:0;border-radius:999px;background:#15171b;color:#fff;font:600 14px/1 ' + F + ';letter-spacing:-.01em;cursor:pointer;transition:background-color .15s}#br-ck .bt:hover{background:#2c3038}' +
+    /* settings */
+    '#br-ck.p{width:336px;padding:20px 20px 18px;border-radius:20px;background:#fff}#br-ck h2{font:700 17px/1.2 ' + F + ';letter-spacing:-.025em;color:#15171b;margin:0 0 8px}' +
+    '#br-ck label{display:grid;grid-template-columns:1fr 40px;gap:16px;align-items:center;margin:0;padding:12px 0;cursor:pointer}#br-ck label+label{border-top:1px solid #eef0f2}#br-ck label b{display:block;font:600 15px/1.25 ' + F + ';letter-spacing:-.015em;color:#15171b}#br-ck label span span{display:block;font-size:13.5px;line-height:1.38;color:#676d76;margin-top:2px}' +
+    '#br-ck input{appearance:none;-webkit-appearance:none;width:40px;height:24px;margin:0;padding:0;border:0;border-radius:12px;background:#cdd2d8;position:relative;cursor:pointer;transition:background-color .18s}#br-ck input::after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s}#br-ck input:checked{background:#1f9d63}#br-ck input:checked::after{transform:translateX(16px)}' +
+    '#br-ck .ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px}#br-ck .pv{font-size:13.5px;color:#676d76;text-decoration:underline;text-decoration-color:rgba(21,23,27,.22);text-underline-offset:3px}' +
+    '#br-ck button:focus-visible,#br-ck input:focus-visible,#br-ck a:focus-visible{outline:3px solid #2b7cff;outline-offset:2px}' +
+    '@media(max-width:620px){#br-ck{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:none}#br-ck.n{border-radius:20px;justify-content:space-between;padding:8px 8px 8px 16px}#br-ck .bt{height:44px}#br-ck.p{width:auto}}' +
+    '@media(prefers-reduced-motion:reduce){#br-ck{transition:none}}@media print{#br-ck{display:none}}';
   var el = null, timer = 0;
-  function shell(html, label) {
+  function shell(kind, html, label) {
     if (!document.getElementById('br-ck-css')) { var st = document.createElement('style'); st.id = 'br-ck-css'; st.textContent = CSS; document.head.appendChild(st); }
     if (!el) { el = document.createElement('section'); el.id = 'br-ck'; document.body.appendChild(el); void el.offsetWidth; }
-    clearTimeout(timer); el.setAttribute('aria-label', label); el.innerHTML = html; requestAnimationFrame(function () { if (el) el.classList.add('in'); });
+    clearTimeout(timer); el.className = kind; el.setAttribute('aria-label', label); el.innerHTML = html; requestAnimationFrame(function () { requestAnimationFrame(function () { if (el) el.classList.add('in'); }); });
   }
   function close() { clearTimeout(timer); var e = el; el = null; if (!e) return; e.classList.remove('in'); setTimeout(function () { e.remove(); }, 600); }
   function notice() {
-    shell('<p>We use cookies to see how this site is used and make it better. <button type="button" class="lk">Cookie settings</button></p><button type="button" class="bt">OK</button>', 'Cookies');
+    shell('n', '<p>We use cookies to make this site better. <button type="button" class="lk">Cookie settings</button></p><button type="button" class="bt">OK</button>', 'Cookies');
     el.querySelector('.lk').onclick = panel;
     el.querySelector('.bt').onclick = function () { state.ok = Date.now(); save(); close(); };
     timer = setTimeout(function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* shows again */ } close(); }, 25000);
   }
   function panel() {
-    shell('<h2>Cookie settings</h2><label><span><b>Google Analytics</b><span>Which pages are visited and how people find us.</span></span><input type="checkbox" name="ga"></label>' +
+    shell('p', '<h2>Cookie settings</h2><label><span><b>Google Analytics</b><span>Which pages are visited and how people find us.</span></span><input type="checkbox" name="ga"></label>' +
       '<label><span><b>Hotjar</b><span>How pages are used, including recordings of clicks and scrolling. What you type is hidden.</span></span><input type="checkbox" name="hj"></label>' +
-      '<button type="button" class="bt">Save</button><a class="pv" href="/privacy.html#cookies">Privacy policy</a>', 'Cookie settings');
+      '<div class="ft"><a class="pv" href="/privacy.html#cookies">Privacy policy</a><button type="button" class="bt">Save</button></div>', 'Cookie settings');
     var ga = el.querySelector('[name=ga]'), hj = el.querySelector('[name=hj]'); ga.checked = !!state.ga; hj.checked = !!state.hj;
     el.querySelector('.bt').onclick = function () {
       var was = state.ga + '' + state.hj; state.ga = ga.checked ? 1 : 0; state.hj = hj.checked ? 1 : 0; state.ok = Date.now(); save();
