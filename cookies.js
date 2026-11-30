@@ -16,7 +16,8 @@
     });
   }
   window['ga-disable-' + GA] = !state.ga;
-  if (state.ga) add('https://www.googletagmanager.com/gtag/js?id=' + GA); else forget(/^_ga/);
+  var me = document.currentScript;   /* pages that never had Google Analytics load this file with data-no-ga */
+  if (!state.ga) forget(/^_ga/); else if (!(me && me.hasAttribute('data-no-ga'))) add('https://www.googletagmanager.com/gtag/js?id=' + GA);
   if (!state.hj) forget(/^_cs_/);
   /* pages that record with Hotjar say so with <meta name="br-hotjar">; the tag waits for the page, as the old deferred one did */
   function hotjar() { if (!state.hj || !document.querySelector('meta[name="br-hotjar"]')) return; add(HOTJAR); }
