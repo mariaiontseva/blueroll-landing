@@ -24,7 +24,7 @@ SEGMENTS = {
             ("Is this enough for a cafe EHO inspection?",
              'Yes, as your daily records. The sheets cover what an EHO asks a cafe for first: fridge and milk temperatures, cleaning, deliveries and corrective actions. Fill them in daily, sign them and file by week. When paper gets tedious, <a href="haccp-checklists.html">digital HACCP checklists</a> run the same checks on your team\'s phones.'),
             ("Does it cover allergens for counter cakes and sandwiches?",
-             'The quick reference card lists all 14 UK allergens to pin by the counter. If you sell items packed on site, PPDS labelling under Natasha\'s Law also applies; our <a href="14-allergens-uk.html">14 allergens guide</a> and the <a href="haccp-template-bakery.html">bakery version of this template</a> cover it in more depth.'),
+             'The quick reference card lists all 14 UK allergens to pin by the counter. If you sell items packed on site, PPDS labelling under <a href="/natashas-law-2026.html">Natasha\'s Law</a> also applies; our <a href="14-allergens-uk.html">14 allergens guide</a> and the <a href="haccp-template-bakery.html">bakery version of this template</a> cover it in more depth.'),
             FREE_FAQ,
         ],
     },

@@ -46,6 +46,7 @@
 - [SFBB guide](https://blueroll.app/sfbb-guide.html)
 - [Food hygiene ratings explained](https://blueroll.app/food-hygiene-ratings-explained.html)
 - [14 allergens UK](https://blueroll.app/14-allergens-uk.html)
+- [Natasha's Law 2027: PPDS labels](https://blueroll.app/natashas-law-2026.html): the UK rule, in force since 1 October 2021, that food packed on site before the customer orders it carries its name and a full ingredients list with any of the 14 allergens emphasised. Which food is PPDS and which is not, the three things on every label, four ways labels go wrong, online and phone orders, staff training, enforcement, Owen's Law status and what is listed for 2027 (no PPDS change on GOV.UK as of 30 November 2026; UK and EU food rules are due to align from 1 March 2028). Sources: GOV.UK and legislation.gov.uk. Label printing is not in Blueroll yet.
 - [Live UK food recalls](https://blueroll.app/recalls/)
 
 ## Facts
