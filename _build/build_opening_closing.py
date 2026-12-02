@@ -173,7 +173,7 @@ CFG = {
                     "The last person out ticks the closing checks.",
                     "If a check fails, write down what you did about it, then and there.",
                     "The manager signs each day, and the sheet goes in your file at the end of the week."]),
-            ("p", 'The checks are the ones in <a href="sfbb-guide.html">Safer Food, Better Business</a>, so the sheet fits the SFBB diary. The <a href="kitchen-cleaning-schedule-template.html">cleaning schedule</a>, the <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="free-haccp-template.html">16-page HACCP pack</a> are free too.')]},
+            ("p", 'The checks are the ones in <a href="sfbb-guide.html">Safer Food, Better Business</a>, so the sheet fits the <a href="sfbb-diary-template.html">SFBB diary</a>. The <a href="kitchen-cleaning-schedule-template.html">cleaning schedule</a>, the <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="free-haccp-template.html">16-page HACCP pack</a> are free too.')]},
         {"type": "scale", "h2": "The checks on the sheet", "intro": [
             ("p", "These come from the Food Standards Agency&rsquo;s own pack. Add your own checks in the spare rows.")],
          "stops": [("Opening, before food prep", [
