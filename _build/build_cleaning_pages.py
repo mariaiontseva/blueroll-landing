@@ -498,7 +498,7 @@ def build_body(cfg):
       {gate('hero', cfg['button'], cfg['note'], offer=offer)}{bridge}
     </div>
   </div>
-  {sheet(1, eager=True)}
+  {sheet(cfg.get("hero_sheet", 1), eager=True)}
 </div>
 {bands}
 {faq_html(cfg['faq'], white)}
