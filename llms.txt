@@ -28,6 +28,7 @@
 ## Free tools (no account needed)
 - [Kitchen cleaning schedule generator](https://blueroll.app/kitchen-cleaning-schedule-generator.html): free interactive task editor, printable weekly schedule and CSV export; no email or account
 - [Free HACCP template](https://blueroll.app/free-haccp-template.html)
+- [Hot holding temperature record sheet (UK)](https://blueroll.app/hot-holding-temperature-record-sheet.html): probe checks at 63°C or above with time and temperature, what to do below 63°C (reheat once or chill), the two-hour once-only display rule, a filled-in example and a cooking and reheating log with the FSA's time and temperature combinations, PDF
 - [SFBB diary template (UK)](https://blueroll.app/sfbb-diary-template.html): a week of the Safer Food, Better Business diary on one A4 page (opening and closing checks, problems and what you did, manager's daily signature, extra checks), a filled-in week and the 4-weekly review with the FSA's twelve checklist questions, PDF
 - [Opening and closing checks template (UK)](https://blueroll.app/opening-closing-checks-template.html): the Safer Food, Better Business opening and closing checks on one A4 week, filled-in example, extra checks log (deep clean, maintenance, dishwasher, probe check, pest control), PDF
 - [Kitchen cleaning schedule template (UK)](https://blueroll.app/kitchen-cleaning-schedule-template.html): weekly schedule, filled-in example, monthly deep-clean log, A4 PDF
