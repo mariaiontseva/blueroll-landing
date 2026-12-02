@@ -138,7 +138,7 @@ CFG = {
                     "Probe each dish with a clean, disinfected probe when it goes in and at each check, and write the time and the temperature.",
                     "Below 63&deg;C: reheat until steaming hot and put it back, once only, or chill it. Write down what you did.",
                     "At the end of the day, a manager checks the sheet and signs it."]),
-            ("p", 'It is the &lsquo;prove it&rsquo; record for the Hot holding safe method in <a href="sfbb-guide.html">Safer Food, Better Business</a>. The <a href="fridge-temperature-log.html">fridge temperature log</a>, the <a href="opening-closing-checks-template.html">opening and closing checks</a> and the <a href="sfbb-diary-template.html">SFBB diary</a> are free too.')]},
+            ("p", 'It is the &lsquo;prove it&rsquo; record for the Hot holding safe method in <a href="sfbb-guide.html">Safer Food, Better Business</a>. The <a href="cooling-log-template.html">cooling log</a>, the <a href="fridge-temperature-log.html">fridge temperature log</a>, the <a href="opening-closing-checks-template.html">opening and closing checks</a> and the <a href="sfbb-diary-template.html">SFBB diary</a> are free too.')]},
         {"type": "scale", "h2": "The temperatures on the sheet", "intro": [
             ("p", "All from the Food Standards Agency&rsquo;s Safer Food, Better Business pack.")],
          "stops": [("Hot holding", ["63&deg;C or above, all the time", "Preheat the equipment first",
