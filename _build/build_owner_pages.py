@@ -71,7 +71,7 @@ META = {
         "howto": "How to prepare for a 5 food hygiene rating",
     },
     "food-hygiene-re-rating.html": {
-        "title": "Food Hygiene Re-rating: Fees, Timing & Free Letter | Blueroll",
+        "title": "Food Hygiene Re-rating: Fees, Timing & Free Letter",
         "desc": "Got a 1, 2 or 3? Ask your council for a re-rating visit. Fees in England, Wales and NI, how long it takes, and a free request letter.",
         "og_title": "Got a 1, 2 or 3? How to get re-rated",
         "og_desc": "Re-rating fees by council and nation, timing, and a free request letter you can send today.",

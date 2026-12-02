@@ -10,7 +10,7 @@ FREE_FAQ = (
 SEGMENTS = {
     "cafe": {
         "file": "haccp-template-cafe.html",
-        "title": "HACCP Template for Cafes &amp; Coffee Shops: Free UK PDF | Blueroll",
+        "title": "HACCP Template for Cafes &amp; Coffee Shops: Free UK PDF",
         "desc": "Free HACCP plan template for UK cafes and coffee shops. Fridge and milk temperature logs, cleaning schedule, allergen reference. Free 16-page PDF.",
         "h1": "Free HACCP template for cafes &amp; coffee shops",
         "breadcrumb": "HACCP template for cafes",
@@ -50,7 +50,7 @@ SEGMENTS = {
     },
     "bakery": {
         "file": "haccp-template-bakery.html",
-        "title": "HACCP Template for Bakeries &amp; Home Bakers: Free UK PDF | Blueroll",
+        "title": "HACCP Template for Bakeries &amp; Home Bakers: Free UK PDF",
         "desc": "Free HACCP plan template for UK bakeries and registered home bakers. Cooling logs, cleaning schedule, PPDS allergen reference. Free 16-page PDF.",
         "h1": "Free HACCP template for bakeries &amp; home bakers",
         "breadcrumb": "HACCP template for bakeries",
@@ -70,7 +70,7 @@ SEGMENTS = {
     },
     "food-truck": {
         "file": "haccp-template-food-truck.html",
-        "title": "HACCP Template for Food Trucks &amp; Street Food: Free UK PDF | Blueroll",
+        "title": "HACCP Template for Food Trucks &amp; Street Food: Free UK PDF",
         "desc": "Free HACCP plan template for UK food trucks, trailers and street food traders. Event-day opening checks, temperature logs, cleaning. Free 16-page PDF.",
         "h1": "Free HACCP template for food trucks &amp; street food",
         "breadcrumb": "HACCP template for food trucks",
@@ -90,7 +90,7 @@ SEGMENTS = {
     },
     "scotland": {
         "file": "haccp-template-scotland.html",
-        "title": "HACCP Template for Scottish Kitchens (CookSafe-friendly): Free PDF | Blueroll",
+        "title": "Free HACCP Template for Scotland (CookSafe-friendly)",
         "desc": "Free HACCP plan template for kitchens in Scotland. Daily records that sit alongside CookSafe: temperature logs, cleaning, deliveries. Free 16-page PDF.",
         "h1": "Free HACCP template for Scottish kitchens",
         "breadcrumb": "HACCP template for Scotland",

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKELETON = (ROOT / "free-haccp-template.html").read_text()
 
 MAIN_URL = "https://blueroll.app/free-haccp-template.html"
-MAIN_TITLE = "Free HACCP Plan Template UK: PDF &amp; Cleaning Schedule | Blueroll"
+MAIN_TITLE = "Free HACCP Plan Template UK: PDF &amp; Cleaning Schedule"
 MAIN_DESC_RE = re.compile(r'(<meta name="description" content=")[^"]*(")')
 MAIN_OG_DESC_RE = re.compile(r'(<meta property="og:description" content=")[^"]*(")')
 MAIN_H1_RE = re.compile(r"(<h1 style=\"font-size: 17px;[^\"]*\">)[^<]*(</h1>)")
