@@ -102,6 +102,11 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
     'tools:/free-haccp-template.html': [2.6,
       '<span class="a4"><span class="sheet s2"></span>' + a(.1, '<i class="band"></i><b class="h">HACCP pack</b><i class="ln" style="width:80%"></i><i class="ln" style="width:65%"></i><i class="ln" style="width:72%"></i><i class="ln" style="width:50%"></i><i class="ln" style="width:68%"></i><i class="grid"></i><i class="ln" style="width:58%"></i>', 'sheet') +
       a(.8, '<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13h10"/></svg>PDF', 'dl') + '</span>'],
+    'tools:/natashas-law-label-maker.html': [3,
+      '<span class="sh full lbl"><span class="hd"><b class="h">' + ty(.2, 21, 'Ham &amp; cheese sandwich') + '</b></span>' +
+      a(.9, '<span class="n">Sourdough bread (<b>wheat</b>, <b>rye</b>)</span>', 'r') + a(1.15, '<span class="n">Mature cheddar (<b>milk</b>)</span>', 'r') +
+      a(1.4, '<span class="n">Butter (<b>milk</b>)</span>', 'r') + a(1.65, '<span class="n">Wholegrain <b>mustard</b></span>', 'r') +
+      '<span class="foot">' + pill(2.2, 'Print 1 sheet', 'g') + '</span></span>'],
     'tools:/audit/': [3.4,
       '<span class="sh full"><span class="hd"><b class="h">Self-audit</b></span>' +
       row(.2, 'Fridges at 5°C or below', '', 0, pill(.5, 'Yes', 'g')) + row(.6, 'Allergen info in writing', '', 0, pill(.9, 'Yes', 'g')) +

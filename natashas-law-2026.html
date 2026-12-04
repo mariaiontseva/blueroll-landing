@@ -119,7 +119,7 @@ body { margin: 0; background: #e7eaed; }
 .nl-hero .ap::after { content: "\2019"; position: absolute; left: -.03em; color: var(--ink); }
 .nl-hero .line { margin-top: 30px; max-width: 27em; font-size: 21px; line-height: 1.46; color: var(--text); text-wrap: pretty; }
 .nl-hero .cta { margin-top: 34px; max-width: 344px; }
-.nl-hero .ask { margin-top: 20px; font-size: 16px; font-weight: 500; }
+.nl-hero .ask { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 20px; font-size: 16px; font-weight: 500; }
 /* the label: every size is a share of its width, so it is the same label at any size */
 .nl-sheet { position: relative; min-width: 0; container-type: inline-size; }
 .nl .lbl { position: relative; z-index: 1; padding: 6.8cqw 6.8cqw 0; color: var(--ink); }
@@ -450,6 +450,7 @@ body { margin: 0; background: #e7eaed; }
           <div class="dd-inner">
             <div class="dd-list">
             <a href="/free-haccp-template.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11"></path><path d="M4.5 16v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"></path></svg></span> <span><span class="dd-title">Free HACCP template</span><span class="dd-sub">Printable pack, logs, schedules, checks</span></span> </a>
+            <a href="/natashas-law-label-maker.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="11" rx="2"></rect><path d="M7 10.5h6M7 13.5h10"></path></svg></span> <span><span class="dd-title">Natasha's Law label maker</span><span class="dd-sub">Free PPDS labels, allergens in bold</span></span> </a>
             <a href="/audit/" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 11.8l2.2 2.2 3.8-4"></path></svg></span> <span><span class="dd-title">Free self-audit</span><span class="dd-sub">Score your kitchen like an EHO would</span></span> </a>
             <a href="/check-food-hygiene-rating.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></span> <span><span class="dd-title">Check a hygiene rating</span><span class="dd-sub">Live FSA rating of any UK venue</span></span> </a>
             <a href="https://chatgpt.com/g/g-6a0c75c897108191956d8c9f3223abb4-blueroll-uk-food-safety-coach" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.7 0-8.5 3-8.5 6.8 0 2.2 1.3 4.2 3.3 5.4L6 20.5l4-2.1c.6.1 1.3.2 2 .2 4.7 0 8.5-3 8.5-6.8S16.7 3.5 12 3.5z"></path></svg></span> <span><span class="dd-title">GPT food safety coach</span><span class="dd-sub">Ask anything about HACCP or allergens</span></span> </a>
@@ -496,6 +497,7 @@ body { margin: 0; background: #e7eaed; }
   <div class="mm-group">
     <div class="mm-label">Free tools</div>
     <a class="mm-link" href="/free-haccp-template.html">Free HACCP template</a>
+    <a class="mm-link" href="/natashas-law-label-maker.html">Natasha's Law label maker</a>
     <a class="mm-link" href="/audit/">Free self-audit</a>
     <a class="mm-link" href="/check-food-hygiene-rating.html">Check a hygiene rating</a>
     <a class="mm-link" href="/london-food-hygiene-map.html">Hygiene rating maps</a>
@@ -525,7 +527,7 @@ body { margin: 0; background: #e7eaed; }
       <h1><span class="nb">Natasha<span class="ap">'</span>s</span> Law labels from your recipes</h1>
       <p class="line">Blueroll builds each PPDS label from the dish's recipes, with every allergen in bold, and prints it on A4 sticker sheets or a label printer.</p>
       <div class="cta"><a class="go" href="https://app.blueroll.app/onboarding" data-cta-location="natashas-law-hero">Start 14 days free</a><p class="ln">No card needed. We set up your menu and allergens for you, free.</p></div>
-      <p class="ask"><a class="txt" href="#ppds">Is my food PPDS?</a></p>
+      <p class="ask"><a class="txt" href="#ppds">Is my food PPDS?</a><a class="txt" href="/natashas-law-label-maker.html">Make a free label</a></p>
     </div>
   </div>
   <div class="nl-sheet">
@@ -888,6 +890,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <a href="/fridge-temperature-log.html">Fridge temperature log</a>
         <a href="/14-allergens-uk.html">The 14 allergens</a>
         <a href="/natashas-law-2026.html">Natasha's Law 2027</a>
+        <a href="/natashas-law-label-maker.html">Natasha's Law label maker</a>
         <a href="/sfbb-guide.html">Safer Food, Better Business guide</a>
       </div>
       <div class="bf-col">
