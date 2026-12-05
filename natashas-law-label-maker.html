@@ -363,7 +363,7 @@ body { margin: 0; background: #e7eaed; }
   var nameEl = $('lm-name'), linesEl = $('lm-lines'), storageEl = $('lm-storage'), siteEl = $('lm-site'), mayEl = $('lm-may'), fmtEl = $('lm-fmt');
   var less = $('lm-less'), more = $('lm-more'), daysEl = $('lm-days'), hasEl = $('lm-has'), badEl = $('lm-bad'), printBtn = $('lm-print'), saveBtn = $('lm-save');
   var stk = $('lm-stk'), a4 = $('lm-a4'), sheet = $('lm-sheet'), mini = $('lm-mini');
-  var SIGN_UP = 'https://app.blueroll.app/onboarding', USED = 'br_label_maker_printed', PX = 96 / 25.4;
+  var USED = 'br_label_maker_printed', PX = 96 / 25.4;
   /* shown, dimmed, while the form is empty: the same words as the placeholders */
   var EXAMPLE = { name: nameEl.placeholder, lines: linesEl.placeholder.split('\n'), site: siteEl.placeholder };
   var NEEDS_PRINT = /^(Enter a dish name\.|Add the ingredients)$/;
@@ -484,7 +484,29 @@ body { margin: 0; background: #e7eaed; }
   }
   window.addEventListener('resize', function () { var f = M.FORMATS[state.format]; size(stk, f.widthMm, f.heightMm, 1); if (!a4.hidden) size(a4, 222, 308, 1); });
 
-  /* ---- print: the first sheet is free ---- */
+  /* ---- print: the first sheet is free ----
+     The window opens and gets its sheet inside the click, and prints itself once Geist has loaded there, so no print
+     waits on this page (iOS Safari refuses that). Before it prints it asks this page to check the layout as the app
+     does (layoutProblem: Geist loaded, every label inside its sticker); only a sheet that passes counts as the free one. */
+  var PRINT_SELF = '<script>(function () {'
+    + 'function go() { var t = document.body ? document.body.textContent : "";'
+    + ' var fonts = Promise.all(["400", "800"].map(function (w) { return document.fonts.load(w + " 12px Geist", t).catch(function () {}); })).then(function () { return document.fonts.ready; });'
+    + ' Promise.race([fonts, new Promise(function (r) { setTimeout(r, 10000); })]).then(function () {'
+    + ' var ask = window.opener && window.opener.BluerollLabelMakerReady;'
+    + ' if (typeof ask === "function" && ask(window)) { window.focus(); window.print(); } }); }'
+    + 'if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();<\/script>';
+  var pending = null, watch = 0;
+  function printDone() { pending = null; clearInterval(watch); state.busy = false; printBtn.removeAttribute('aria-busy'); }
+  window.BluerollLabelMakerReady = function (w) {
+    if (!pending || pending.w !== w) return false;
+    var format = pending.format, problem;
+    printDone();
+    try { problem = M.layoutProblem(w.document); } catch (e) { problem = 'The labels could not be laid out. Try again.'; }
+    if (problem) { try { w.close(); } catch (e) { /* already gone */ } badEl.textContent = problem; return false; }
+    markUsed();
+    track('label_maker_print', { format: format });
+    return true;
+  };
   printBtn.addEventListener('click', function () {
     if (state.busy) return;
     state.asked = true;
@@ -495,24 +517,24 @@ body { margin: 0; background: #e7eaed; }
     if (!html) { badEl.textContent = 'Too long for ' + M.FORMATS[state.format].short; return; }
     var w = window.open('', '_blank');
     if (!w) { badEl.textContent = 'Allow pop-ups for this site to print the labels.'; return; }
+    pending = { w: w, format: state.format };
     state.busy = true; printBtn.setAttribute('aria-busy', 'true'); badEl.textContent = '';
-    M.layOutInWindow(w, html).then(function (problem) {
-      if (problem) { try { w.close(); } catch (e) { /* already gone */ } badEl.textContent = problem; return; }
-      if (w.closed) { badEl.textContent = 'The print window was closed. Print again to reopen it.'; return; }
-      markUsed();
-      track('label_maker_print', { format: state.format });
-      w.focus(); w.print();
-    }, function () {
-      try { w.close(); } catch (e) { /* already gone */ }
-      badEl.textContent = 'Something went wrong. Try again.';
-    }).then(function () { state.busy = false; printBtn.removeAttribute('aria-busy'); });
+    try {
+      w.document.open(); w.document.write(html.replace('</head>', PRINT_SELF + '</head>')); w.document.close();
+    } catch (e) {
+      printDone(); try { w.close(); } catch (x) { /* already gone */ }
+      badEl.textContent = 'The print window could not show the labels. Print again.';
+      return;
+    }
+    // A window closed before it printed gives Print back.
+    watch = setInterval(function () { if (pending && pending.w.closed) printDone(); }, 500);
   });
 
   /* ---- the sheet ---- */
-  var signUp = SIGN_UP;
+  var labelValue = null;
   function openSheet(trigger) {
-    var now = render(), value = now.example ? null : M.encodeHandoff(handoff());
-    signUp = SIGN_UP + (value ? '#label=' + value : '');
+    var now = render();
+    labelValue = now.example ? null : M.encodeHandoff(handoff());
     mini.hidden = now.example || !now.one;
     if (typeof sheet.showModal === 'function') { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');
     if (!mini.hidden) {
@@ -526,15 +548,18 @@ body { margin: 0; background: #e7eaed; }
   saveBtn.addEventListener('click', function () { openSheet('save'); });
   $('lm-not-now').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
-  /* The links show the plain sign-up address; the label rides in the fragment only when the person goes. */
-  [].forEach.call(sheet.querySelectorAll('a[data-method]'), function (a) {
-    a.addEventListener('click', function (e) {
-      track('label_maker_signup_click', { method: a.getAttribute('data-method') });
-      if (signUp === SIGN_UP) return;
-      e.preventDefault();
-      if (e.metaKey || e.ctrlKey || e.shiftKey) window.open(signUp, '_blank', 'noopener');
-      else window.location.assign(signUp);
-    });
+  /* The links show the plain sign-up address, so no analytics sees the label. When the person goes, the label rides in
+     the fragment of the address the link has by then: geo-analytics.js (a listener on the document) has added
+     ?from=<this page> to it, and this listener, on the window, runs after it. */
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('#lm-sheet a[data-method]') : null;
+    if (!a) return;
+    track('label_maker_signup_click', { method: a.getAttribute('data-method') });
+    if (!labelValue) return;
+    e.preventDefault();
+    var to = a.href.split('#')[0] + '#label=' + labelValue;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) window.open(to, '_blank', 'noopener');
+    else window.location.assign(to);
   });
 
   setDays(2);
