@@ -3,6 +3,7 @@
 <head>
 <meta name="br-hotjar" content="on">
 <meta charset="UTF-8">
+<meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/cookies.js?v=4"></script>
 <script>
@@ -13,272 +14,27 @@
 </script>
 <script src="/geo-analytics.js" defer></script>
 <link rel="canonical" href="https://blueroll.app/audit/">
-<title>Mock EHO Inspection: Free 5-Minute Self-Audits | Blueroll</title>
-<meta name="description" content="Run a free mock EHO inspection of your kitchen: five-minute self-audits of documents, allergens, cross-contamination and staff training. No email needed.">
+<title>Free Kitchen Self-Audits and Mock Inspection, Based on SFBB | Blueroll</title>
+<meta name="description" content="Free food hygiene self-audits for UK kitchens, organised by Safer Food, Better Business (CookSafe in Scotland): seven sections and a 40-question mock inspection, with a prioritised fix list.">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blueroll.app/audit/">
-<meta property="og:title" content="Mock EHO inspection: free five-minute self-audits">
-<meta property="og:description" content="Run a free mock EHO inspection of your kitchen: five-minute self-audits of documents, allergens, cross-contamination and staff training. No email needed.">
+<meta property="og:title" content="Free Kitchen Self-Audits and Mock Inspection, Based on SFBB | Blueroll">
+<meta property="og:description" content="Free food hygiene self-audits for UK kitchens, organised by Safer Food, Better Business (CookSafe in Scotland): seven sections and a 40-question mock inspection, with a prioritised fix list.">
 <meta property="og:image" content="https://blueroll.app/og-image.png">
 <meta property="og:site_name" content="Blueroll">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mock EHO inspection: free five-minute self-audits">
-<meta name="twitter:description" content="Run a free mock EHO inspection of your kitchen: five-minute self-audits of documents, allergens, cross-contamination and staff training. No email needed.">
+<meta name="twitter:title" content="Free Kitchen Self-Audits and Mock Inspection, Based on SFBB | Blueroll">
+<meta name="twitter:description" content="Free food hygiene self-audits for UK kitchens, organised by Safer Food, Better Business (CookSafe in Scotland): seven sections and a 40-question mock inspection, with a prioritised fix list.">
 <meta name="twitter:image" content="https://blueroll.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-/* ============ base ============ */
-* { box-sizing: border-box; }
-body { margin: 0; background: #f6f7f8; color: #16181d; font-family: 'Geist', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: #1f7a52; text-decoration: none; }
-a:hover { color: #1f9d63; }
-img { max-width: 100%; }
-
-/* ============ keyframes (from design) ============ */
-@keyframes fg-cycle { 0%, 12% { opacity: 0; transform: translateY(4px); } 22%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes fg-tick { 0%, 15% { transform: scale(0); opacity: 0; } 26%, 90% { transform: scale(1); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
-@keyframes fg-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(210,69,63,.45); } 60% { box-shadow: 0 0 0 6px rgba(210,69,63,0); } }
-@keyframes fg-pulse-a { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,138,26,.5); } 60% { box-shadow: 0 0 0 6px rgba(217,138,26,0); } }
-@keyframes fg-fill { 0%, 12% { width: 6%; } 68%, 100% { width: 86%; } }
-@keyframes fg-shimmer { 0%, 10% { transform: translateX(-120%); } 55%, 100% { transform: translateX(240%); } }
-@keyframes pageIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes heroBlob { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(34px, -26px) scale(1.14); } }
-@keyframes heroBlob2 { 0%, 100% { transform: translate(0, 0) scale(1.1); } 50% { transform: translate(-30px, 22px) scale(1); } }
-@keyframes heroChip { 0%, 6% { opacity: 0; transform: translateY(30px); } 16%, 74% { opacity: .55; } 92%, 100% { opacity: 0; transform: translateY(-36px); } }
-@keyframes flowDot { 0%, 6% { top: 40px; opacity: 0; } 10% { opacity: 1; } 30%, 38% { top: 152px; } 58%, 66% { top: 264px; opacity: 1; } 74%, 100% { top: 264px; opacity: 0; } }
-@keyframes flowPing { 0%, 4% { box-shadow: 0 0 0 0 rgba(31,157,99,0); } 10% { box-shadow: 0 0 0 9px rgba(31,157,99,.2); } 18%, 100% { box-shadow: 0 0 0 0 rgba(31,157,99,0); } }
-@keyframes logoMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes ctaProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes ctaNode { from { background: #0f2b1e; border-color: rgba(255,255,255,.25); box-shadow: none; } to { background: #1f9d63; border-color: #1f9d63; box-shadow: 0 0 14px rgba(31,157,99,.5); } }
-.cta-live .cta-node { animation-play-state: running !important; }
-@media (prefers-reduced-motion: reduce) {
-  .cta-node { animation-duration: 0s !important; animation-delay: 0s !important; }
-  .hero-chip, [data-hero-blob] { animation: none !important; }
-}
-
-/* ============ interactive classes (design hover states) ============ */
-.navlink { color: #41464d; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-.navlink:hover { color: #16181d; }
-.dd { position: relative; height: 100%; display: flex; align-items: center; }
-.dd-menu { display: none; position: absolute; top: 50px; left: -8px; background: #fff; border: 1px solid #e7e9ec; border-radius: 14px; box-shadow: 0 16px 40px -20px rgba(16,24,40,.3); padding: 8px; cursor: default; z-index: 60; }
-.dd:hover .dd-menu, .dd:focus-within .dd-menu { display: block; }
-.dd-menu.dd-grid { width: 596px; display: none; }
-.dd:hover .dd-menu.dd-grid, .dd:focus-within .dd-menu.dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-.dd-item { display: flex; align-items: flex-start; gap: 11px; padding: 9px 10px; border-radius: 10px; }
-.dd-item:hover { background: #f4f8f5; }
-.dd-icon { width: 32px; height: 32px; border-radius: 9px; background: #eef6f1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.dd-title { display: block; font-size: 13.5px; font-weight: 600; color: #16181d; }
-.dd-sub { display: block; font-size: 12px; color: #7c828b; line-height: 1.4; margin-top: 1px; }
-.tag-new { background: #eaf4ee; color: #1f7a52; font-size: 9.5px; font-weight: 700; border-radius: 20px; padding: 1px 6px; font-family: 'Geist Mono', monospace; }
-.btn-green { background: #1f9d63; color: #fff; font-weight: 600; border-radius: 8px; white-space: nowrap; }
-.btn-green:hover { background: #1c8e5a; color: #fff; }
-.btn-cta-final:hover { background: #24ab6d !important; color: #fff; }
-.ghost-btn { border: 1px solid rgba(255,255,255,.22); color: #fff; }
-.ghost-btn:hover { border-color: rgba(255,255,255,.55); color: #fff; }
-.aud-card { color: #16181d; display: flex; flex-direction: column; background: #fff; border: 1px solid #e7e9ec; border-radius: 20px; padding: 26px 28px; box-shadow: 0 1px 2px rgba(16,24,40,.03); transition: border-color .15s, box-shadow .15s, transform .15s; }
-.aud-card:hover { color: #16181d; border-color: #bfe0cd; box-shadow: 0 20px 44px -28px rgba(31,122,82,.35); transform: translateY(-2px); }
-.feat-card { background: #fff; border: 1px solid #e7e9ec; border-radius: 18px; color: #16181d; box-shadow: 0 1px 2px rgba(16,24,40,.03); transition: border-color .18s; padding: 26px 28px; display: flex; flex-direction: column; }
-.feat-card:hover { border-color: #c9cfd6; color: #16181d; }
-a:hover .feat-arrow { transform: translateX(4px); }
-.feat-arrow { display: inline-block; transition: transform .2s; }
-.text-cta { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: #1f7a52; }
-.text-cta:hover { color: #1f9d63; }
-.foot-link { color: #9aa0a8; }
-.foot-link:hover { color: #fff; }
-.faq-q { display: flex; align-items: center; gap: 18px; padding: 19px 0; cursor: pointer; user-select: none; }
-.faq-q:hover { color: #1f7a52; }
-.faq-chev { width: 27px; height: 27px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .2s, background .2s; background: #f1f2f4; color: #5c626b; }
-.faq-item.open .faq-chev { background: #1f9d63; color: #fff; transform: rotate(180deg); }
-.faq-a { display: grid; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1); grid-template-rows: 0fr; }
-.faq-item.open .faq-a { grid-template-rows: 1fr; }
-.faq-a > div { overflow: hidden; }
-.faq-a p { font-size: 14px; color: #5c626b; line-height: 1.65; margin: -6px 0 0; padding: 0 45px 20px 0; text-wrap: pretty; transition: opacity .32s; opacity: 0; }
-.faq-item.open .faq-a p { opacity: 1; }
-.hero-chip { display: inline-flex; }
-
-/* ============ mobile (макетов нет, адаптация по здравому смыслу) ============ */
-.nav-burger { display: none; background: none; border: none; padding: 8px; margin-left: auto; cursor: pointer; color: #16181d; }
-.mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: #fff; z-index: 49; overflow-y: auto; padding: 8px 24px 40px; }
-.mobile-menu.open { display: block; }
-.mm-group { border-bottom: 1px solid #eef0f2; padding: 14px 0; }
-.mm-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #8a9099; text-transform: uppercase; margin-bottom: 6px; }
-.mm-link { display: flex; align-items: center; gap: 8px; padding: 9px 0; font-size: 15px; font-weight: 600; color: #16181d; }
-.mm-cta { display: block; text-align: center; margin-top: 18px; padding: 13px; font-size: 15px; }
-body.mm-lock { overflow: hidden; }
-@media (max-width: 960px) {
-  .nav-links { display: none !important; }
-  .nav-signin { display: none !important; }
-  .nav-burger { display: inline-flex; }
-  h1.hero-h1 { font-size: 44px !important; }
-  .hero-sub { font-size: 16.5px !important; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr !important; }
-  .feat-wide { grid-column: span 1 !important; grid-template-columns: 1fr !important; }
-  .case-grid { grid-template-columns: 1fr !important; }
-  .case-photo { min-height: 300px !important; }
-  .mobile-grid { grid-template-columns: 1fr !important; }
-  .pricing-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
-  .pricing-grid > div { border-left: none !important; padding-left: 0 !important; }
-  .footer-grid { grid-template-columns: 1fr 1fr !important; }
-  .cta-panel { padding: 44px 24px !important; }
-  .cta-panel h2 { font-size: 32px !important; }
-  .cta-timeline-labels { font-size: 10.5px !important; }
-  .cta-timeline .cta-tl-label { font-size: 10.5px !important; white-space: normal !important; }
-  .phone-float { display: none !important; }
-  .hero-chips { display: none; }
-}
-</style>
-<style>
-
-body { margin: 0; background: #f6f7f8; font-family: 'Geist', sans-serif; color: #16181d; -webkit-font-smoothing: antialiased; }
-a { color: #1f7a52; text-decoration: none; }
-a:hover { color: #1f9d63; }
-
-.gh0:hover { border-color: #bfe0cd; color: #16181d; }
-.gh1:hover { border-color: #c9cfd6; color: #16181d; }
-.gh2:hover { background: #24ab6d; color: #fff; }
-@media (max-width: 960px) {
-  [style*="grid-template-columns: 1fr 1.05fr"], [style*="grid-template-columns: 1.05fr 1fr"],
-  [style*="grid-template-columns: 1fr 1.1fr"], [style*="grid-template-columns: 1.1fr 1fr"] { grid-template-columns: 1fr !important; gap: 28px !important; }
-  h1 { font-size: 38px !important; }
-}
-</style>
+<link rel="stylesheet" href="/audit/audit.css?v=20261206">
 <link rel="stylesheet" href="/site-footer.css?v=20260813">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://blueroll.app/audit/", "url": "https://blueroll.app/audit/", "name": "Mock EHO inspection: find your gaps before the inspector does", "description": "Run a free mock EHO inspection of your kitchen: five-minute self-audits of documents, allergens, cross-contamination and staff training. No email needed.", "inLanguage": "en-GB", "dateModified": "2026-11-18", "isPartOf": {"@type": "WebSite", "name": "Blueroll", "url": "https://blueroll.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blueroll", "item": "https://blueroll.app/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://blueroll.app/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Mock EHO inspection", "item": "https://blueroll.app/audit/"}]}]}</script>
-<style id="br-mobile-fix">
-@media (max-width: 960px) {
-  div[style*="grid-template-columns:"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
-  div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
-  div[style*="grid-template-columns: repeat(4, 1fr)"][style*="font-size"] { grid-template-columns: repeat(2, 1fr) !important; }
-  div[style*="grid-template-columns: 1fr 1.05fr"], div[style*="grid-template-columns: 1.05fr 1fr"],
-  div[style*="grid-template-columns: 1fr 1.1fr"], div[style*="grid-template-columns: 1.1fr 1fr"],
-  div[style*="grid-template-columns: 1fr 1.2fr"], div[style*="grid-template-columns: 1.35fr 1fr"],
-  div[style*="grid-template-columns: 1fr 1fr;"] { grid-template-columns: 1fr !important; gap: 28px !important; }
-  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; row-gap: 24px; }
-  div[style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; gap: 24px !important; }
-  div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
-  div[style*="max-width: 780px"] > span[style*="position: absolute"] { display: none !important; }
-  span[style*="white-space: nowrap"], div[style*="white-space: nowrap"] { white-space: normal !important; }
-  div[style*="justify-content: center"][style*="gap: 12px"] > a.btn-green { flex-basis: 100%; justify-content: center; text-align: center; }
-  div[style*="justify-content: center"][style*="gap: 12px"] > span[style*="width: 1px"] { display: none; }
-  div[style*="padding: 64px 56px"] { padding: 44px 22px !important; }
-  div[style*="padding: 56px;"] { padding: 40px 22px !important; }
-  div[style*="padding: 48px 52px"] { padding: 28px 20px !important; }
-  div[style*="border-radius: 20px; padding: 40px"] { padding: 22px !important; }
-  div[style*="border-radius: 20px; padding: 44px"] { padding: 22px !important; }
-  div[style*="max-width: 250px"][style*="margin-left: auto"] { margin: 0 auto !important; }
-  html, body { overflow-x: clip; }
-  a[href="#hero-demo"], a[href="/#hero-demo"] { display: none !important; }
-  input, select, textarea { font-size: 16px !important; }
-  /* тап-таргеты: ссылки футера, крошек и текстовые CTA */
-  .foot-link { display: inline-block; padding: 8px 0; }
-  a[href$="trail-alternative.html"], a[href$="tools.html"], a[href="/audit/"] { display: inline-block; padding: 8px 2px; }
-  .text-cta { padding: 8px 0; }
-  div[style*="margin: 22px auto 0"] a { display: inline-block; padding: 8px 2px; }
-  div[style*="background: #14161b"] a { display: inline-block; padding: 6px 0; }
-  div[style*="grid-template-columns"] > div:has(h2) { order: -1; }
-  div[style*="grid-template-columns"] > div:has(h1) { order: -1; }
-  table, table.compare { display: block !important; max-width: 100% !important; width: 100%; overflow-x: auto; }
-  h1 { font-size: 38px !important; }
-  h2 { font-size: 28px !important; }
-  /* кейс-стади: низ */
-  .case-grid > div:last-child { padding: 26px 20px 30px !important; }
-  .case-photo { min-height: 260px !important; }
-  .case-grid div[style*="font-size: 23px"] { font-size: 19px !important; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] { grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] > div { padding: 16px 4px 0 !important; border-left: none !important; text-align: center; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] > div > div { white-space: normal !important; }
-}
-</style>
-<style id="aud-page">
-/* design pass 18.11.2026 (v2): same system as eho-inspection-checklist.html, scoped to .aud */
-.aud { --ink:#16181d; --text:#2c3036; --muted:#5c626b; --soft:#8a9099; --line:#e5e7e4; --line-strong:#cfd4cf; --green:#047857; --green-btn:#1f9d63; --band:#f6f7f8; --mint:#eef6f1;
-  display:block; background:#fff; font-size:17px; line-height:1.6; color:var(--text); overflow-x:clip; }
-.aud a { color:var(--green); }
-.aud p a { text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(4,120,87,.35); }
-.aud p a:hover { text-decoration-color:currentColor; }
-.aud .band { padding:96px 0; }
-.aud .band.alt { background:var(--band); }
-.aud .inner { max-width:1160px; margin:0 auto; padding:0 24px; }
-.aud .prose { max-width:700px; }
-.aud h1 { font-size:50px; line-height:1.06; letter-spacing:-.03em; font-weight:800; color:var(--ink); margin:0 0 22px; text-wrap:balance; }
-.aud h2 { font-size:32px; line-height:1.18; letter-spacing:-.02em; font-weight:800; color:var(--ink); margin:0 0 14px; text-wrap:balance; }
-.aud h3 { font-size:19px; line-height:1.35; letter-spacing:-.01em; font-weight:700; color:var(--ink); margin:0 0 8px; }
-.aud p { margin:0 0 18px; }
-.aud .intro { font-size:18px; line-height:1.55; color:var(--muted); max-width:680px; margin:0 0 44px; }
-.aud .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 30px; border-radius:11px; background:var(--green-btn); color:#fff; font-weight:700; font-size:16.5px; text-decoration:none; white-space:nowrap; }
-.aud .btn:hover { background:#188a55; color:#fff; }
-.aud .shot { display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line); background:#fff; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); }
-/* hero */
-.aud .hero { background:var(--band); padding:0 0 96px; }
-.aud .crumbs { font-size:13px; color:var(--soft); padding-top:12px; }
-.aud .crumbs a { display:inline-block; padding:12px 0; color:var(--soft); }
-.aud .crumbs a:hover { color:var(--green); }
-.aud .hero-grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px; align-items:center; margin-top:40px; }
-.aud .lede { font-size:19px; line-height:1.55; color:var(--muted); margin:0; max-width:520px; text-wrap:pretty; }
-.aud .hero-cta { margin:34px 0 0; }
-/* audits */
-.aud .aud-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.aud .aud-card { padding:28px 28px 26px; border-radius:16px; text-decoration:none; }
-.aud .aud-card h3 { font-size:22px; letter-spacing:-.02em; margin:0 0 10px; }
-.aud .aud-card p { margin:0 0 22px; font-size:16.5px; line-height:1.55; color:var(--muted); }
-.aud .aud-meta { display:flex; gap:28px; margin-top:auto; padding-top:18px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
-.aud .aud-meta b { font-size:26px; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin-right:4px; font-variant-numeric:tabular-nums; }
-.aud .go { display:inline-block; margin-top:18px; font-weight:700; color:var(--green); }
-.aud .aud-card:hover .go { text-decoration:underline; }
-.aud .aud-soon { display:block; margin-top:16px; padding:22px 28px; border:1px dashed var(--line-strong); border-radius:16px; color:var(--muted); text-decoration:none; }
-.aud .aud-soon h3 { margin:0 0 4px; color:var(--ink); }
-.aud .aud-soon p { margin:0; font-size:16px; }
-.aud .aud-soon:hover { border-color:#aeb5ae; color:var(--muted); }
-/* how it works */
-.aud .seq { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
-.aud .seq li { position:relative; border-top:2px solid var(--line-strong); padding:30px 28px 0 0; }
-.aud .seq li::before { content:""; position:absolute; left:0; top:-8px; width:14px; height:14px; border-radius:50%; background:var(--green-btn); border:3px solid var(--band); }
-.aud .fig { font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--green); line-height:1.05; margin:0 0 10px; font-variant-numeric:tabular-nums; }
-.aud .seq h3 { margin:0 0 6px; }
-.aud .seq p { margin:0; font-size:16px; line-height:1.55; }
-.aud .after-seq { margin:48px 0 0; }
-/* end */
-.aud .end { background:var(--mint); padding:88px 0; text-align:center; }
-.aud .end h2 { margin-bottom:14px; }
-.aud .end p { max-width:600px; margin:0 auto 30px; font-size:18px; }
-.aud a:focus-visible { outline:2px solid var(--green-btn); outline-offset:2px; }
-@media (max-width:1000px) {
-  .aud .seq { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:44px; }
-}
-@media (max-width:960px) {
-  .aud h1 { font-size:42px !important; }
-  .aud h2 { font-size:28px !important; }
-}
-@media (max-width:860px) {
-  .aud .hero-grid, .aud .aud-grid { grid-template-columns:minmax(0,1fr); }
-}
-@media (max-width:760px) {
-  .aud .inner { padding:0 16px; }
-  .aud .band { padding:72px 0; }
-  .aud .hero { padding-bottom:72px; }
-  .aud .hero-grid { margin-top:20px; gap:40px; }
-  .aud h1 { font-size:34px !important; }
-  .aud .lede { font-size:18px; }
-  .aud .intro { font-size:17px; margin-bottom:32px; }
-  .aud .btn { width:100%; }
-  .aud .aud-card { padding:22px 20px 22px; }
-  .aud .aud-soon { padding:20px; }
-  .aud .seq { grid-template-columns:minmax(0,1fr); row-gap:0; }
-  .aud .seq li { border-top:0; border-left:2px solid var(--line-strong); padding:0 0 32px 26px; }
-  .aud .seq li:last-child { padding-bottom:0; }
-  .aud .seq li::before { left:-8px; top:6px; }
-  .aud .fig { font-size:34px; }
-  .aud .end { padding:72px 0; }
-}
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Blueroll","item":"https://blueroll.app/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://blueroll.app/tools.html"},{"@type":"ListItem","position":3,"name":"Self-Audit","item":"https://blueroll.app/audit/"}]}</script>
 <link rel="stylesheet" href="/site-header-v3.css?v=20261130c">
 <script src="/site-header-v3.js?v=20261130c" defer></script>
 </head>
@@ -385,80 +141,138 @@ a:hover { color: #1f9d63; }
   </div>
   <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>
 </div>
-<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li><a href="/tools.html">Free Tools</a></li><li aria-current="page">Mock EHO inspection</li></ol></div>
+<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li><a href="/tools.html">Free Tools</a></li><li aria-current="page">Self-Audit</li></ol></div>
 
+<main class="aud" id="main">
+<section class="aud-hero">
+  <div class="inner">
+    <p class="aud-eyebrow">Free self-audits · no sign-up to see your results</p>
+    <h1>Check your kitchen the way a food safety officer would</h1>
+    <p class="lede">Seven short self-audits, organised by the FSA's Safer Food, Better Business (SFBB) for caterers, or Food Standards Scotland's CookSafe if you are in Scotland. Answer Yes, Partly or No, and get a score, the part of the inspection your gaps affect most, and a fix list in priority order.</p>
+  </div>
+</section>
 
-<main class="aud">
-  <section class="hero">
-    <div class="inner">
-      <div class="hero-grid">
-        <div>
-          <h1>Mock EHO inspection: find your gaps before the inspector does</h1>
-          <p class="lede">Run a practice inspection on your own kitchen. Each audit asks the questions an EHO would, scores your answers and lists the gaps to fix.</p>
-          <p class="hero-cta"><a class="btn" href="/audit/documents.html">Start with the documents audit</a></p>
-        </div>
-        <div><img class="shot" src="/uploads/audit-documents-gaps.webp" width="1308" height="966" fetchpriority="high" alt="The gaps list at the end of the documents audit: HACCP plan and allergen training records marked partial, fridge temperature log and probe calibration log marked missing, each with what the inspector looks for"></div>
-      </div>
+<section class="aud-tool" aria-labelledby="aud-mock-h">
+  <div class="narrow">
+    <h2 id="aud-mock-h">Full mock inspection</h2>
+    <p class="aud-band-intro" style="color:#5c626b;margin:8px 0 0">40 questions drawn from all seven sections, about 13 minutes. You get a score for each section and one action plan.</p>
+    <div id="br-audit" data-mode="mock"><noscript><div class="aq-card"><p>The audit needs JavaScript to run. The section audits and sources are listed below.</p></div></noscript></div>
+  </div>
+</section>
+
+<section class="aud-band alt" aria-labelledby="aud-sections-h">
+  <div class="inner">
+    <h2 id="aud-sections-h">Or audit one section at a time</h2>
+    <p class="intro">Each section has 11 or 12 questions and takes about four minutes. Every question explains why the inspector cares, what to do if the answer is No, and where the guidance comes from.</p>
+    <div class="aud-grid">
+      <a class="aud-card" href="/audit/cross-contamination.html">
+        <h3>Cross-contamination</h3>
+        <p>Raw and ready-to-eat food, boards and knives, handwashing, personal hygiene, cloths, allergen cross-contact and physical or chemical contamination.</p>
+        <span class="meta">12 questions · SFBB Cross-contamination</span>
+        <span class="go">Start the cross-contamination audit</span>
+      </a>
+      <a class="aud-card" href="/audit/cleaning.html">
+        <h3>Cleaning</h3>
+        <p>Cleaning schedule, clear and clean as you go, two-stage cleaning, disinfectant standards, dishwashing, pest control, maintenance and waste.</p>
+        <span class="meta">12 questions · SFBB Cleaning, with Pest control and Maintenance</span>
+        <span class="go">Start the cleaning audit</span>
+      </a>
+      <a class="aud-card" href="/audit/chilling.html">
+        <h3>Chilling</h3>
+        <p>Fridge temperatures and checks, chilled deliveries, date labels, cooling hot food, rice, defrosting, freezing and chilled display.</p>
+        <span class="meta">11 questions · SFBB Chilling</span>
+        <span class="go">Start the chilling audit</span>
+      </a>
+      <a class="aud-card" href="/audit/cooking.html">
+        <h3>Cooking</h3>
+        <p>Safe core temperatures, probe use and checks, reheating, hot holding, rare meat and foods that need extra care.</p>
+        <span class="meta">12 questions · SFBB Cooking</span>
+        <span class="go">Start the cooking audit</span>
+      </a>
+      <a class="aud-card" href="/audit/management.html">
+        <h3>Management</h3>
+        <p>Your written system, opening and closing checks, the diary, regular reviews, training and supervision, staff illness, suppliers, stock, complaints and recalls.</p>
+        <span class="meta">12 questions · SFBB Management and the diary</span>
+        <span class="go">Start the management audit</span>
+      </a>
+      <a class="aud-card" href="/audit/allergens.html">
+        <h3>Allergens</h3>
+        <p>The 14 allergens, written allergen information, menu and recipe changes, staff training, PPDS labels, phone and online orders and free-from claims.</p>
+        <span class="meta">11 questions · SFBB Food hypersensitivity and Managing food allergen information</span>
+        <span class="go">Start the allergens audit</span>
+      </a>
+      <a class="aud-card" href="/audit/documents.html">
+        <h3>Documents and records</h3>
+        <p>Registration, your written system, temperature and probe records, training, suppliers, allergen records, pest reports, servicing and illness notes.</p>
+        <span class="meta">12 questions · SFBB the pack, the diary and its records</span>
+        <span class="go">Start the documents and records audit</span>
+      </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band">
-    <div class="inner">
-      <h2>Choose an audit</h2>
-      <p class="intro">Each audit covers one part of the inspection. Run them in any order.</p>
-      <div class="aud-grid">
-        <a class="aud-card" href="/audit/documents.html">
-          <h3>Documents</h3>
-          <p>The documents every EHO asks for first: HACCP, temperature logs, allergen matrix, cleaning records, training files.</p>
-          <div class="aud-meta"><span>about <b>5</b> minutes</span><span><b>15</b> questions</span></div>
-          <span class="go">Start the audit</span>
-        </a>
-        <a class="aud-card" href="/audit/allergens.html">
-          <h3>Allergens &amp; customer communication</h3>
-          <p>Aligned with March 2025 FSA guidance and the Spring 2026 Owen's Law review. Written information, team scripts, customer-facing menus.</p>
-          <div class="aud-meta"><span>about <b>5</b> minutes</span><span><b>10</b> questions</span></div>
-          <span class="go">Start the audit</span>
-        </a>
-        <a class="aud-card" href="/audit/cross-contamination.html">
-          <h3>Cross-contamination &amp; food handling</h3>
-          <p>Storage separation, temperature control during prep, raw-to-cooked workflow, time-and-temperature compliance.</p>
-          <div class="aud-meta"><span>about <b>5</b> minutes</span><span><b>10</b> questions</span></div>
-          <span class="go">Start the audit</span>
-        </a>
-        <a class="aud-card" href="/audit/staff-training.html">
-          <h3>Staff training &amp; procedures</h3>
-          <p>Induction records, Level 2 certification, allergen training, illness reporting, on-shift competence: the "Confidence in Management" score.</p>
-          <div class="aud-meta"><span>about <b>5</b> minutes</span><span><b>10</b> questions</span></div>
-          <span class="go">Start the audit</span>
-        </a>
-      </div>
-      <a class="aud-soon" href="/audit/cleanliness.html"><h3>Cleanliness &amp; condition</h3><p>Coming soon. State of premises and equipment: walls, floors, drains, pest control, repair backlog.</p></a>
-    </div>
-  </section>
+<section class="aud-band" aria-labelledby="aud-how-h">
+  <div class="inner">
+    <h2 id="aud-how-h">How it works</h2>
+    <ol class="aud-steps">
+      <li><h3>Choose where you are</h3><p>England, Wales and Northern Ireland use SFBB. Scotland uses CookSafe, with some different temperatures and a different scheme.</p></li>
+      <li><h3>Answer honestly</h3><p>Yes, Partly or No. Each question shows why it matters if you are not sure.</p></li>
+      <li><h3>See your fixes free</h3><p>Your score, the area most affected and every fix are shown on the page.</p></li>
+      <li><h3>Download the plan</h3><p>Enter your email to download a PDF of your answers, score, action plan and sources.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <section class="band alt">
-    <div class="inner">
-      <h2>How each audit works</h2>
-      <p class="intro">No email or sign-up. It runs in your browser, so nothing is stored or emailed.</p>
-      <ol class="seq">
-        <li><div class="fig">1</div><h3>Answer the questions</h3><p>10 to 15 questions an EHO would ask, about five minutes in all.</p></li>
-        <li><div class="fig">2</div><h3>Get your score</h3><p>Your answers are scored out of the number of questions.</p></li>
-        <li><div class="fig">3</div><h3>See your gaps</h3><p>Each gap comes with what the inspector looks for.</p></li>
-        <li><div class="fig">4</div><h3>Print the report</h3><p>Keep a copy with your records.</p></li>
-      </ol>
-      <p class="after-seq prose">New to inspections? Read <a href="/eho-inspection-checklist.html">what happens on an EHO inspection</a>, with the full checklist and what to do after the visit.</p>
+<section class="aud-band" aria-labelledby="aud-score-h">
+  <div class="inner">
+    <h2 id="aud-score-h">How the score works</h2>
+    <p class="intro">Yes scores 2 points, Partly 1 and No 0. Your fixes are sorted with direct food safety risks first. Each gap is linked to the part of the inspection it affects most:</p>
+    <div class="aud-elements">
+      <div><b>Hygienic food handling</b>how food is prepared, cooked, reheated, cooled and stored.</div>
+      <div><b>Cleanliness and condition of the premises</b>cleanliness, layout, lighting, ventilation, pest control and other facilities.</div>
+      <div><b>Confidence in management</b>the processes, training and systems that keep standards up.</div>
     </div>
-  </section>
+    <p class="intro"><span data-nation-text="ew">The score is an estimate from your own answers, not an official inspection, and it cannot predict your food hygiene rating. Ratings run from 0 to 5 and are given by a food safety officer from your local council. Display of the rating is required by law in Wales and Northern Ireland and voluntary in England.</span><span data-nation-text="sc" hidden>The score is an estimate from your own answers, not an official inspection, and it cannot predict your result. In Scotland, a food safety officer from your local authority gives a Food Hygiene Information Scheme result: Pass or Improvement Required.</span></p>
+  </div>
+</section>
 
-  <section class="end">
-    <div class="inner">
-      <h2>Found gaps? Close them by tonight.</h2>
-      <p>Blueroll runs every record on this audit daily and automatically. It is free for 14 days with no card needed, then £24.99 a month per site.</p>
-      <a class="btn" href="/">See how Blueroll works</a>
+<section class="aud-band" aria-labelledby="aud-cta-h">
+  <div class="inner">
+    <div class="aud-cta">
+      <h2 id="aud-cta-h">Keep the checks going every day</h2>
+      <p>A self-audit shows where you stand today. Blueroll puts your opening and closing checks, temperature logs, cleaning schedule and allergen matrix on your team's phones, so the records an officer asks for are filled in as you work.</p>
+      <a href="https://app.blueroll.app/onboarding" class="aq-btn" data-cta-location="audit">Start for free</a>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="aud-band alt aud-sources" aria-labelledby="aud-sources-h">
+  <div class="inner">
+    <h2 id="aud-sources-h">Sources</h2>
+    <p>Every question is based on official guidance. Where the guidance says something is required by law, the audit says so; everything else is official guidance or good practice.</p>
+    <h3 style="margin-top:18px">England, Wales and Northern Ireland</h3>
+    <ul>
+      <li><a href="https://www.gov.uk/government/publications/safer-food-better-business-for-caterers" rel="noopener">FSA, Safer food, better business for caterers (full pack)</a>: Cross-contamination: Separating foods (Storage); Cross-contamination: Separating foods (Preparation); Cross-contamination: Separating foods; Maintenance; Cross-contamination: Separating foods (Think twice: equipment with moving parts); Cleaning: Handwashing (Check it); Management: Opening and closing checks; Cleaning: Handwashing (When to wash your hands, Think twice: gloves); Cross-contamination: Personal hygiene and fitness to work; Cross-contamination: Cloths; Cross-contamination: Food hypersensitivity; Cross-contamination: Physical and chemical contamination; Pest control (Think twice); Cross-contamination: Physical and chemical contamination; Maintenance; Cleaning: Your cleaning schedule; Cleaning: Your cleaning schedule; Management: Opening and closing checks; Cleaning: Cleaning effectively; Cleaning: Cleaning effectively; Your cleaning schedule (cleaning terms); Cleaning: Clear and clean as you go; Cleaning: Cleaning effectively (high priority cleaning); Your cleaning schedule; Cleaning: Cleaning effectively (high priority cleaning); Cleaning: Cleaning effectively; Your cleaning schedule (example: fridge); Cross-contamination: Pest control; Cross-contamination: Pest control (Manage it); Cross-contamination: Maintenance; Cleaning: Clear and clean as you go (Managing food waste); Cross-contamination: Pest control; Chilling: Chilled storage and displaying chilled food (Check it); Management: Prove it; Chilling: Chilled storage and displaying chilled food (Check it); Management: Opening and closing checks; Management: Stock control; Suppliers and contractors; Chilling: Freezing; Chilling: Chilled storage and displaying chilled food; Cooking: Ready-to-eat food; Chilling: Chilling down hot food; Cooking: Foods that need extra care (Rice); Ready-to-eat food; Chilling: Defrosting; Chilling: Freezing; Management: Prove it; Stock control; Chilling: Chilled storage and displaying chilled food (Think twice: 4 hour rule); Chilling: Chilled storage and displaying chilled food (Think twice); Chilling: Chilled storage and displaying chilled food; Freezing (What to do if things go wrong); Cooking: Cooking safely (Prove it); Checking your menu; Cooking: Cooking safely (Check it); Management: Prove it; Management: Prove it (Checking your probe); Cooking: Reheating; Cooking safely (Prove it); Cooking: Hot holding; Management: Prove it; Cooking: Hot holding (Think twice); Reheating; Cooking: Cooking safely; Foods that need extra care (other foods that need extra care); Checking your menu; Cooking: Foods that need extra care; Cooking: Cooking safely (Check it); Cooking: Cooking safely; Cross-contamination: Maintenance; Cooking: Foods that need extra care (other foods that need extra care); Cooking: Acrylamide; How to use this pack: How does this pack help me comply with the law?; Management: Opening and closing checks; How to use the diary; Management: Training and supervision (Manage it); Diary: 4-weekly review; Management: Training and supervision; Diary: Staff training record; Management: Training and supervision (Manage it); Cross-contamination: Personal hygiene and fitness to work (Fitness for work); Management: Suppliers and contractors; Product withdrawal and recall (Think twice); Management: Stock control; Management: Customers; Management: Product withdrawal and recall; Management: Extra checks; Management: Managing food allergen information; Management: Managing food allergen information; Opening and closing checks; Management: Managing food allergen information (Deliveries); Stock control; Cross-contamination: Food hypersensitivity (Service and take away orders); Cross-contamination: Food hypersensitivity (Storage); Management: Managing food allergen information (Take away); Cross-contamination: Food hypersensitivity (What to do if things go wrong); How to use this pack: Registration; How to use this pack: Who should take charge of the pack?; Management: Prove it; Diary: Prove it records; Diary: Suppliers list, Contacts list; 4-weekly review; Management: Suppliers and contractors; Questions: Do I need to keep lots of daily records?; Management: Prove it; Extra checks; Diary: 4-weekly review; Cross-contamination: Maintenance (Manage it)</li>
+      <li><a href="https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses" rel="noopener">FSA, Allergen guidance for food businesses</a>: Section 5.2: Avoiding allergen cross-contamination; Sections 2 and 5.1: 14 allergens, allergen ingredient recording; Section 3.5: Non-prepacked (loose) foods; Section 5.1; Section 1; Sections 5.1 and 5.2; Section 3.4; Section 4.2: Food delivery and takeaway food; Section 3.6: Free-from, gluten-free and vegan claims; Section 5.1: Allergen ingredient recording</li>
+      <li><a href="https://www.gov.uk/government/publications/introduction-to-allergen-labelling-for-ppds-food" rel="noopener">FSA, Introduction to allergen labelling for PPDS food (Natasha's Law)</a>: Introduction to allergen labelling for PPDS food</li>
+      <li><a href="https://www.gov.uk/government/publications/food-hygiene-rating-scheme/food-hygiene-rating-scheme" rel="noopener">FSA, Food Hygiene Rating Scheme</a>: How inspections are scored</li>
+    </ul>
+    <h3 style="margin-top:18px">Scotland</h3>
+    <ul>
+      <li><a href="https://www.foodstandards.gov.scot/business-guidance/running-a-food-business/publications/cooksafe-guide" rel="noopener">Food Standards Scotland, CookSafe manual</a>: House Rules: Cross Contamination Prevention (Storage); House Rules: Cross Contamination Prevention (Preparation, Temporary Raw Food Area); House Rules: Cross Contamination Prevention (Equipment); House Rules: Cross Contamination Prevention (dual use of equipment); House Rules: Personal Hygiene (Hand Washing); House Rules: Personal Hygiene (Hand Washing, Effective Hand Washing Technique); House Rules: Personal Hygiene (Personal Cleanliness, Protective Clothing); House Rules: Personal Hygiene (Personal Cleanliness); House Rules: Cleaning (Cleaning materials and equipment); House Rules: Allergen Management; House Rules: Cleaning (Cleaning chemicals); House Rules: Maintenance; Stock Control (food protection); House Rules: Cleaning (Cleaning Schedule); House Rules: Cleaning (Monitoring and Corrective Action, Training); House Rules: Cleaning (methods for cleaning and disinfection); House Rules: Cleaning (difference between cleaning and disinfection); House Rules: Cleaning; House Rules: Cleaning (What needs to be cleaned and disinfected); House Rules: Cleaning (Dishwasher, Twin sink); House Rules: Pest Control (Checking and Inspection); House Rules: Pest Control (Pest Control Contractor, Monitoring); House Rules: Maintenance (Premises Structure, Equipment); House Rules: Waste Control; House Rules: Temperature Control (Refrigeration); House Rules: Temperature Control (Cold Temperature Monitoring); House Rules: Temperature Control (Purchase, Delivery); Stock Control; House Rules: Stock Control; House Rules: Temperature Control (Cooling); House Rules: Temperature Control (Preparation); Cross Contamination Prevention (Preparation); House Rules: Temperature Control (Freezing, Storage); House Rules: Temperature Control (Service and delivery to customers); House Rules: Temperature Control (Preparation); House Rules: Maintenance (Equipment); Temperature Control (Corrective Action); House Rules: Temperature Control (Cooking); HACCP Charts: Cooking; House Rules: Temperature Control (Hot Temperature Monitoring); Records: Monthly Probe Thermometer Check; House Rules: Temperature Control (Reheating); House Rules: Temperature Control (Hot holding); House Rules: Temperature Control (Cooking); HACCP Charts: Cooking (advice on eggs); House Rules: Maintenance (Equipment); Introduction: adapting CookSafe to your business; House Rules: Acrylamide Management; House Rules: Allergen Management (Step 1); Introduction; Records: All-in-One Record, Weekly Record; Records: Weekly Record; House Rules (Monitoring, Corrective Action); Records: Review; House Rules: Training; House Rules: Training (Supervision); House Rules: Personal Hygiene (Reporting Illness, Exclusion, Return to Work Questionnaire); House Rules: Stock Control (traceability); Records: Weekly Record (corrective action); Records: Weekly Record; House Rules: Allergen Management (Communicate with customers); House Rules: Allergen Management (Identify allergens in your business); House Rules: Allergen Management (Train your staff); House Rules: Allergen Management (Manage allergen risk); House Rules: Stock Control (decanted food); House Rules: Allergen Management (Low gluten and gluten free); Introduction; House Rules; Records section; House Rules: Temperature Control (Monitoring); House Rules: Temperature Control (Monitoring without using a thermometer); House Rules: Training (individual employee training record); House Rules: Pest Control; Maintenance; House Rules: Pest Control (Pest Control Contractor); House Rules: Personal Hygiene (Return to Work Questionnaire)</li>
+      <li><a href="https://www.foodstandards.gov.scot/business-guidance/running-a-food-business/managing-allergens" rel="noopener">Food Standards Scotland, Safely managing allergens in your food business</a>: Managing food allergens; 14 major food allergens; Providing food allergen information to customers; Free allergen training for food businesses; Providing food allergen information to customers (Prepacked for Direct Sale)</li>
+      <li><a href="https://www.gov.uk/government/publications/safer-food-better-business-for-caterers" rel="noopener">FSA, Safer food, better business for caterers (full pack)</a>: Cooking: Foods that need extra care (Rice). FSA guidance for England, Wales and Northern Ireland; Cooking: Foods that need extra care. FSA guidance for England, Wales and Northern Ireland; Management: Suppliers and contractors. FSA guidance for England, Wales and Northern Ireland; Management: Product withdrawal and recall. FSA guidance for England, Wales and Northern Ireland; Management: Managing food allergen information (Take away). FSA guidance for England, Wales and Northern Ireland; Cross-contamination: Food hypersensitivity. FSA guidance for England, Wales and Northern Ireland</li>
+      <li><a href="https://www.foodstandards.gov.scot/business-guidance/starting-a-new-business/registering-a-food-business" rel="noopener">Food Standards Scotland, Registering a food business</a>: Food business registration</li>
+      <li><a href="https://www.foodstandards.gov.scot/consumers/food-safety/buying-food-eating-out/food-hygiene-information-scheme" rel="noopener">Food Standards Scotland, Food Hygiene Information Scheme</a>: How inspections are scored</li>
+    </ul>
+    <p>Last checked against these sources: December 2026.</p>
+  </div>
+</section>
 </main>
 
+<script src="/audit/audit-data.js?v=20261206" defer></script>
+<script src="/audit/audit-pdf.js?v=20261206" defer></script>
+<script src="/audit/audit.js?v=20261206" defer></script>
 <!-- ============ FOOTER ============ -->
 <footer id="br-site-footer" class="br-foot">
   <div class="bf-wrap">
@@ -533,27 +347,15 @@ a:hover { color: #1f9d63; }
 <script>
 (function () {
   var btn = document.getElementById('nav-burger'), menu = document.getElementById('mobile-menu');
-  if (btn && menu) {
-    var set = function (open) {
-      menu.classList.toggle('open', open);
-      document.body.classList.toggle('mm-lock', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-    btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
-    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-  }
-  var el = document.getElementById('final-cta');
-  if (el) {
-    if (!('IntersectionObserver' in window)) { el.classList.add('cta-live'); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('cta-live'); io.disconnect(); } });
-    }, { threshold: 0.35 });
-    io.observe(el);
-  }
+  if (!btn || !menu) return;
+  var set = function (open) {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('mm-lock', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
 })();
 </script>
-<!-- ============ FOOTER ============ -->
-
-
 </body>
 </html>
