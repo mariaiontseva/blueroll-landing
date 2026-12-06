@@ -3,7 +3,11 @@
    The site header, mobile menu and footer are copied from sfbb-guide.html, so the audits match the rest of the site.
 
    node scripts/build-audit-pages.mjs          write the pages
-   node scripts/build-audit-pages.mjs --check  exit 1 if any page is out of date */
+   node scripts/build-audit-pages.mjs --check  exit 1 if any page is out of date
+
+   It also writes audit/audit-data.json, the same question bank as JSON. The Blueroll drip edge function
+   (blueroll-web, supabase/functions/drip) fetches it from https://blueroll.app/audit/audit-data.json to write
+   the result email, so question text and sources have one home: audit/audit-data.js. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -312,12 +316,17 @@ export function buildAll() {
   return out;
 }
 
+/* The question bank for the result email (see the note at the top). */
+export function buildData() {
+  return JSON.stringify(DATA, null, 1) + '\n';
+}
+
 export const REDIRECTS = { 'audit/cleanliness.html': 'audit/cleaning.html', 'audit/staff-training.html': 'audit/management.html' };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const check = process.argv.includes('--check');
   const stale = [];
-  for (const [file, html] of Object.entries(buildAll())) {
+  for (const [file, html] of Object.entries({ ...buildAll(), 'audit/audit-data.json': buildData() })) {
     const path = join(ROOT, file);
     const current = existsSync(path) ? readFileSync(path, 'utf8') : null;
     if (current === html) continue;

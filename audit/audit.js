@@ -2,7 +2,7 @@
    Pages are thin: they load audit-data.js (the question banks), audit-pdf.js (the PDF writer) and this file, and
    carry <div id="br-audit" data-mode="section" data-section="cooking"> (or data-mode="mock" on the hub).
 
-   Results are free on the page. Downloading the PDF asks for an email first; see submitLead() below.
+   Results are free on the page. Downloading the PDF asks for an email first, and the result is emailed too; see submitLead() below.
    Analytics follow the site convention: gtag events, which cookies.js lets through or blocks. */
 (function (root) {
   'use strict';
@@ -148,17 +148,56 @@
   }
 
   /* ------------------------------------------------------------------ email capture for the PDF download
-     Reuses the site's existing lead capture (the free HACCP template pages): an insert into the Supabase table
-     template_leads with the public anon key (insert-only policy), plus a FormSubmit copy to hello@blueroll.app.
-     source = "self-audit:<section>"; the drip emails only go to "haccp-template:*" and "us-template:*" sources, so
-     nothing is sent automatically. The marketing choice, nation and score go in the "note" column.
-     TODO (Konstantin/Maria): emailing the PDF itself is not wired; the PDF downloads in the browser. Sending it, or
-     a follow-up to people who ticked the marketing box, needs a change to the drip edge function in blueroll-web. */
+     The email gate POSTs the request to the Blueroll drip edge function (blueroll-web, supabase/functions/drip,
+     ?a=audit). The function records the download in template_leads and emails the result and action plan once:
+     it rebuilds them from audit-data.json and the answer codes sent here, and does not store the answers. People
+     who tick the marketing box also get two short follow-ups; everyone else gets only the result email.
+     If the function cannot be reached, the page falls back to the old direct insert into template_leads with the
+     public anon key (insert-only policy), which records the download without an email. A FormSubmit copy (email,
+     section, country, score; never the answers) goes to hello@blueroll.app as before.
+     The email links back here with the answers in the URL fragment (#result=ew.ypn-...), which browsers never send
+     to a server; mount() rebuilds the result from it. */
   var LEAD = {
+    fn: 'https://rszrggreuarvodcqeqrj.supabase.co/functions/v1/drip?a=audit',
     supabase: 'https://rszrggreuarvodcqeqrj.supabase.co/rest/v1/template_leads',
     anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzenJnZ3JldWFydm9kY3FlcXJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1NzY2NzYsImV4cCI6MjA4OTE1MjY3Nn0.dwD1MJcMOc9w1IP4T15ep1mYHVARW6eJPNArn4oGmH0',
     notify: 'https://formsubmit.co/ajax/hello@blueroll.app'
   };
+  var CODE = { yes: 'y', partly: 'p', no: 'n' };
+  var FROM_CODE = { y: 'yes', p: 'partly', n: 'no' };
+
+  /* One code per answered question id: what the function needs to rebuild the plan, nothing more. */
+  function answerCodes(questions, answers) {
+    var out = {};
+    questions.forEach(function (q) { if (CODE[answers[q.id]]) out[q.id] = CODE[answers[q.id]]; });
+    return out;
+  }
+
+  /* The fragment the result email links to: nation, then one character per question in page order. */
+  function encodeResult(questions, answers, nation) {
+    return 'result=' + (nation === 'sc' ? 'sc' : 'ew') + '.' + questions.map(function (q) { return CODE[answers[q.id]] || '-'; }).join('');
+  }
+
+  /* Back from the fragment; null unless it fits these questions exactly and has at least one answer. */
+  function decodeResult(hash, questions) {
+    var m = /^#?result=(ew|sc)\.([ypn-]+)$/.exec(String(hash || ''));
+    if (!m || m[2].length !== questions.length || !/[ypn]/.test(m[2])) return null;
+    var answers = {};
+    questions.forEach(function (q, i) { var c = m[2].charAt(i); if (FROM_CODE[c]) answers[q.id] = FROM_CODE[c]; });
+    return { nation: m[1], answers: answers };
+  }
+
+  function auditRequest(p) {
+    return {
+      email: String(p.email).trim(),
+      section: p.section,
+      nation: p.nation === 'sc' ? 'sc' : 'ew',
+      marketing: !!p.marketing,
+      answers: p.answers || {},
+      page: p.page || '',
+      user_agent: String(p.userAgent || '').slice(0, 250)
+    };
+  }
 
   function validEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim()) && String(email).length < 255; }
 
@@ -172,21 +211,32 @@
     };
   }
 
+  /* Resolves to true when the function took the request (it then sends the email), false otherwise. */
   function submitLead(p, fetchImpl) {
     var f = fetchImpl || (typeof fetch === 'function' ? fetch : null);
     if (!f) return Promise.resolve(false);
     var row = leadPayload(p);
-    var a = f(LEAD.supabase, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: LEAD.anon, Authorization: 'Bearer ' + LEAD.anon, Prefer: 'return=minimal' },
-      body: JSON.stringify(row)
-    });
+    var direct = function () {
+      return Promise.resolve(f(LEAD.supabase, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: LEAD.anon, Authorization: 'Bearer ' + LEAD.anon, Prefer: 'return=minimal' },
+        body: JSON.stringify(row)
+      })).then(function () { return false; }, function () { return false; });
+    };
+    var first;
+    try { first = Promise.resolve(f(LEAD.fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(auditRequest(p)) })); }
+    catch (e) { first = Promise.reject(e); }
+    var a = first.then(function (res) {
+      if (res && res.ok) return true;
+      if (res && res.status === 400) return false; /* the function saw it and refused it: a direct insert would not help */
+      return direct();
+    }, direct);
     var b = f(LEAD.notify, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ email: row.email, _subject: 'New self-audit download: ' + row.source, source: row.source, note: row.note, page: row.page })
     });
-    return Promise.all([Promise.resolve(a).catch(function () { return null; }), Promise.resolve(b).catch(function () { return null; })]).then(function () { return true; });
+    return Promise.all([a, Promise.resolve(b).catch(function () { return null; })]).then(function (r) { return r[0]; });
   }
 
   /* ------------------------------------------------------------------ the page */
@@ -231,7 +281,20 @@
     var nation = 'ew';
     try { var qn = /[?&]nation=(scotland|sc)\b/i.test(win.location.search); var sn = store && store.getItem(NATION_KEY); nation = qn ? 'sc' : sn === 'sc' ? 'sc' : 'ew'; } catch (e) { /* default */ }
     var gate = { open: false, sent: false, error: '' };
+    /* Opened from the result email: rebuild the result from the fragment, then take the answers out of the address bar. */
+    var fromEmail = false;
+    try {
+      var back = decodeResult(win.location.hash, qs);
+      if (back) {
+        state = { i: qs.length - 1, answers: back.answers, done: true, started: true };
+        nation = back.nation; fromEmail = true;
+        try { if (store) store.setItem(NATION_KEY, nation); } catch (e) { /* this page only */ }
+        try { win.history.replaceState(null, '', win.location.pathname + win.location.search); } catch (e) { /* keep the fragment */ }
+        track('audit_result_reopened', { section: id, nation: nation });
+      }
+    } catch (e) { /* no fragment */ }
 
+    if (fromEmail) save();
     function save() { try { if (store) store.setItem(key, JSON.stringify({ i: state.i, answers: state.answers, done: state.done })); } catch (e) { /* nothing to remember */ } }
     function setNation(n) {
       nation = n === 'sc' ? 'sc' : 'ew';
@@ -282,17 +345,17 @@
     }
 
     function gateHtml() {
-      if (gate.sent) return '<div class="aq-gate aq-gate-sent" role="status"><p><b>Your PDF is downloading.</b> If it does not start, <button type="button" class="aq-link" data-act="pdf-again">download it again</button>.</p></div>';
+      if (gate.sent) return '<div class="aq-gate aq-gate-sent" role="status"><p><b>Your PDF is downloading.</b> We are also emailing your result and action plan to you. If the download does not start, <button type="button" class="aq-link" data-act="pdf-again">download it again</button>.</p></div>';
       if (!gate.open) return '';
       var prev = ''; try { prev = (store && store.getItem('br-audit-email')) || ''; } catch (e) { /* none */ }
       return '<form class="aq-gate" novalidate data-act="gate">' +
         '<h3>Download your results and action plan</h3>' +
-        '<p>Enter your email and the PDF downloads straight away: your answers, score, fix list and sources.</p>' +
+        '<p>Enter your email and the PDF downloads straight away: your answers, score, fix list and sources. We also email you your result and action plan, with a link back to this page.</p>' +
         '<label class="aq-label" for="aq-email-' + id + '">Email address</label>' +
         '<input class="aq-input" id="aq-email-' + id + '" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="none" required value="' + esc(prev) + '" aria-describedby="aq-email-err-' + id + ' aq-email-note-' + id + '" aria-invalid="' + (gate.error ? 'true' : 'false') + '">' +
         '<p class="aq-err" id="aq-email-err-' + id + '" role="alert"' + (gate.error ? '' : ' hidden') + '>' + esc(gate.error) + '</p>' +
         '<label class="aq-check"><input type="checkbox" name="marketing" value="yes"> <span>Send me occasional emails about food safety and Blueroll. You can unsubscribe at any time.</span></label>' +
-        '<p class="aq-small" id="aq-email-note-' + id + '">We use your email to give you this download and keep a record of which audit you took. We only send marketing emails if you tick the box. See our <a href="/privacy.html">privacy policy</a>.</p>' +
+        '<p class="aq-small" id="aq-email-note-' + id + '">We use your email to send you your result and keep a record of which audit you took. Your answers are used to write that email and are not stored. We only send other emails if you tick the box. See our <a href="/privacy.html">privacy policy</a>.</p>' +
         '<button type="submit" class="aq-btn">Download the PDF</button></form>';
     }
 
@@ -365,8 +428,9 @@
       }
       if (act === 'start') { state.started = true; state.i = 0; save(); track('audit_start', { section: id, nation: nation }); render(true); }
       else if (act === 'back') { state.i = Math.max(0, state.i - 1); save(); render(true); }
-      else if (act === 'restart') { state = { i: 0, answers: {}, done: false, started: false }; gate = { open: false, sent: false, error: '' }; save(); try { if (store) store.removeItem(key); } catch (x) { /* fine */ } render(true); }
+      else if (act === 'restart') { state = { i: 0, answers: {}, done: false, started: false }; gate = { open: false, sent: false, error: '' }; fromEmail = false; save(); try { if (store) store.removeItem(key); } catch (x) { /* fine */ } render(true); }
       else if (act === 'change-nation') { setNation(nation === 'sc' ? 'ew' : 'sc'); var q = el.querySelector('.aq-q'); if (q && q.focus) q.focus(); }
+      else if (act === 'pdf' && fromEmail) downloadPdf();
       else if (act === 'pdf') { gate.open = true; render(false); var inp = el.querySelector('.aq-input'); if (inp && inp.focus) inp.focus(); }
       else if (act === 'pdf-again') downloadPdf();
     });
@@ -391,7 +455,7 @@
       try { if (store) store.setItem('br-audit-email', email); } catch (x) { /* fine */ }
       var sc = score(qs, state.answers);
       track('audit_download_request', { section: id, nation: nation, marketing_opt_in: marketing });
-      submitLead({ email: email, marketing: marketing, section: id, nation: nation, pct: sc.pct, page: win.location.pathname, userAgent: (win.navigator && win.navigator.userAgent) || '' }, env.fetch);
+      submitLead({ email: email, marketing: marketing, section: id, nation: nation, pct: sc.pct, answers: answerCodes(qs, state.answers), page: win.location.pathname, userAgent: (win.navigator && win.navigator.userAgent) || '' }, env.fetch);
       downloadPdf();
       render(false);
     });
@@ -403,7 +467,8 @@
   var API = {
     data: DATA, resolve: resolve, fill: fill, questionsFor: questionsFor, mockQuestions: mockQuestions, score: score, band: band,
     elementImpact: elementImpact, priorities: priorities, sectionBreakdown: sectionBreakdown, ratingNote: ratingNote, displayNote: displayNote,
-    reportModel: reportModel, validEmail: validEmail, leadPayload: leadPayload, submitLead: submitLead, mount: mount, bindMenu: bindMenu
+    reportModel: reportModel, validEmail: validEmail, leadPayload: leadPayload, auditRequest: auditRequest, answerCodes: answerCodes,
+    encodeResult: encodeResult, decodeResult: decodeResult, submitLead: submitLead, mount: mount, bindMenu: bindMenu
   };
   if (typeof module === 'object' && module.exports) module.exports = API;
   else root.BRAudit = API;
