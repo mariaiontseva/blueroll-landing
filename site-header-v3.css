@@ -263,6 +263,7 @@ body:has(#br-crumbs) .container > .back-link { display: none !important; }
 #br-site-header.br-v3 .ps.run .truck svg { animation: br-ps-drive .8s cubic-bezier(.2,.8,.2,1) .1s both; }
 @keyframes br-ps-drive { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
 #br-site-header.br-v3 .ps .foot { display: flex; padding-top: 10px; }
+#br-site-header.br-v3 .ps .lbl .r .n b { font-weight: 700; color: #16181d; }
 
 /* documents */
 #br-site-header.br-v3 .ps .doc { width: 28px; height: 28px; border-radius: 8px; background: #f2f4f6; display: inline-flex; align-items: center; justify-content: center; flex: none; }

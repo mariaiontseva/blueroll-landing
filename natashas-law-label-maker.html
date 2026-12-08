@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natasha's Law Label Maker: Free PPDS Labels | Blueroll</title>
+<meta name="description" content="Free Natasha's Law label maker: type a dish and its ingredients, check the allergens it puts in bold and print an A4 sheet of 14 or 8 PPDS labels. No account.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://blueroll.app/natashas-law-label-maker.html">
+<link rel="alternate" hreflang="en-gb" href="https://blueroll.app/natashas-law-label-maker.html">
+<link rel="alternate" hreflang="en" href="https://blueroll.app/natashas-law-label-maker.html">
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blueroll.app/natashas-law-label-maker.html">
+<meta property="og:title" content="Natasha's Law label maker: free PPDS labels">
+<meta property="og:description" content="Type a dish and its ingredients, check the allergens it puts in bold and print an A4 sheet of PPDS labels. Free, no account.">
+<meta property="og:image" content="https://blueroll.app/assets/natasha/natashas-law-ppds-labels.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Natasha's Law label for a ham and cheese sandwich, every ingredient listed with the allergens in bold, use by Sun 6 Dec.">
+<meta property="og:site_name" content="Blueroll">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Natasha's Law label maker: free PPDS labels">
+<meta name="twitter:description" content="Type a dish and its ingredients, check the allergens it puts in bold and print an A4 sheet of PPDS labels. Free, no account.">
+<meta name="twitter:image" content="https://blueroll.app/assets/natasha/natashas-law-ppds-labels.jpg">
+
+<script src="/cookies.js?v=4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZFY0GPZYYQ');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #e7eaed; }
+</style>
+<style>
+/* The free label maker. The label, the sticker and the A4 sheet are the product's own print document (assets/label-maker.js,
+   built from blueroll-web); this page only lays out the form around them. Everything is scoped to .lm. */
+.lm { --ink: #15171b; --paper: #fff; --ground: #e7eaed; --text: #434952; --hint: #676d76; --edge: #ccd1d7; --green: #157f49; --link: #17714a; --bad: #a1493f;
+  --lie: 1px 1.5px 2px rgba(20,28,38,.07), 2px 4px 7px -1px rgba(20,28,38,.07);
+  --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--ground); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; padding: 56px 0 104px; }
+.lm *, .lm *::before, .lm *::after { box-sizing: border-box; }
+.lm h1, .lm h2, .lm p, .lm fieldset, .lm legend { margin: 0; padding: 0; border: 0; min-width: 0; }
+.lm [hidden], .lm-sheet [hidden] { display: none !important; }
+.lm .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lm .nb { white-space: nowrap; }
+.lm-wrap { width: min(1112px, 100% - 48px); margin: 0 auto; }
+
+.lm h1 { font-size: 76px; line-height: .9; font-weight: 900; letter-spacing: -.056em; margin-left: -.045em; max-width: 8.6em; text-wrap: balance; }
+.lm h1 .ap { position: relative; color: transparent; letter-spacing: -.02em; }
+.lm h1 .ap::after { content: "\2019"; position: absolute; left: -.03em; color: var(--ink); }
+.lm .lede { margin-top: 24px; max-width: 30em; font-size: 20px; line-height: 1.46; color: var(--text); text-wrap: pretty; }
+.lm .txt { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lm .txt:hover { text-decoration-thickness: 2px; }
+
+.lm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; margin-top: 48px; }
+
+/* the form: one sheet of paper */
+.lm-form { background: var(--paper); border-radius: 14px; padding: 30px 30px 34px; box-shadow: 0 0 0 .5px rgba(21,23,27,.12), var(--lie); }
+.lm .f + .f { margin-top: 26px; }
+.lm .f > label, .lm legend { display: block; margin-bottom: 9px; font-size: 15.5px; line-height: 1.3; font-weight: 600; letter-spacing: -.012em; color: var(--ink); }
+.lm .opt { font-weight: 400; color: var(--hint); }
+.lm input[type="text"], .lm textarea { display: block; width: 100%; min-height: 52px; margin: 0; padding: 13px 15px; border: 1.5px solid var(--edge); border-radius: 11px; background: #fff; color: var(--ink);
+  font: 400 17px/1.4 var(--sans); letter-spacing: -.006em; transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; appearance: none; }
+.lm textarea { min-height: 196px; line-height: 1.55; resize: vertical; }
+.lm input::placeholder, .lm textarea::placeholder { color: #9aa1a9; opacity: 1; }
+.lm input[type="text"]:hover, .lm textarea:hover { border-color: #a9b0b8; }
+.lm input[type="text"]:focus, .lm textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(43,124,255,.3); }
+.lm input, .lm textarea, .lm button { scroll-margin: 96px 0 120px; }
+
+.lm .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lm .chip { min-height: 44px; padding: 0 15px; border: 1.5px solid var(--edge); border-radius: 999px; background: #fff; color: var(--ink); font: 500 15.5px/1 var(--sans); letter-spacing: -.01em; cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+.lm .chip:hover { border-color: #a9b0b8; }
+.lm .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+
+.lm .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lm .seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 13px; background: #eceef1; }
+.lm .seg input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.lm .seg label { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 4px 16px; border-radius: 10px; color: var(--text);
+  font: 600 15.5px/1.15 var(--sans); letter-spacing: -.012em; text-align: center; cursor: pointer; transition: background-color .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+.lm .seg label small { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; color: var(--hint); font-variant-numeric: tabular-nums; }
+.lm .seg input:checked + label { background: #fff; color: var(--ink); box-shadow: 0 0 0 .5px rgba(21,23,27,.1), 0 1px 2px rgba(21,23,27,.12); }
+.lm .seg input:focus-visible + label { outline: 3px solid #2b7cff; outline-offset: 1px; }
+.lm .step { display: inline-flex; align-items: stretch; border: 1.5px solid var(--edge); border-radius: 13px; background: #fff; overflow: hidden; }
+.lm .step button { display: flex; align-items: center; justify-content: center; width: 50px; min-height: 49px; border: 0; padding: 0; background: none; color: var(--ink); cursor: pointer; transition: background-color .15s; }
+.lm .step button:hover { background: #f3f4f6; }
+.lm .step button:disabled { color: #c2c6cc; background: none; cursor: default; }
+.lm .step svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lm .step output { display: flex; align-items: center; justify-content: center; min-width: 88px; padding: 0 10px; border-inline: 1.5px solid var(--edge); font: 600 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
+
+/* the label: the sticker at real size, then the A4 sheet it prints on */
+.lm-out { min-width: 0; }
+.lm .stk { position: relative; }
+.lm .stk iframe, .lm .a4 iframe, .lm-sheet .mini iframe { position: absolute; left: 0; top: 0; display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
+.lm .stk iframe { background: #fff; border-radius: 2mm; box-shadow: 0 0 0 .5px rgba(21,23,27,.14), var(--lie), 4px 12px 22px -10px rgba(20,28,38,.24); }
+.lm .has { margin-top: 22px; font-size: 16.5px; line-height: 1.45; color: var(--text); text-wrap: pretty; }
+.lm .has b { font-weight: 650; color: var(--ink); }
+.lm .bad { margin-top: 4px; min-height: 1.45em; font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--bad); text-wrap: pretty; }
+.lm .fmt { display: flex; margin-top: 14px; }
+.lm .fmt .seg { flex: 1; }
+.lm .acts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 12px; }
+.lm .go { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 26px; border: 0; border-radius: 14px; background: var(--green); color: #fff;
+  font: 700 19px/1 var(--sans); letter-spacing: -.02em; text-decoration: none; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(21,23,27,.16), 0 16px 30px -16px rgba(21,127,73,.75); transition: background-color .15s; }
+.lm .go:hover { background: #106a3b; }
+.lm .go[aria-busy="true"] { cursor: progress; }
+.lm .alt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 22px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink); font: 600 17px/1 var(--sans); letter-spacing: -.012em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.lm .alt:hover { background: #f1f3f5; }
+.lm .a4 { position: relative; margin-top: 36px; }
+.lm a:focus-visible, .lm button:focus-visible, .lm-sheet a:focus-visible, .lm-sheet button:focus-visible { outline: 3px solid #2b7cff; outline-offset: 3px; }
+
+/* the sheet: keep the label in Blueroll */
+.lm-sheet { width: min(452px, 100% - 32px); max-width: none; max-height: calc(100% - 32px); margin: auto; padding: 0; border: 0; border-radius: 22px; background: #fff; color: #15171b;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; box-shadow: 0 24px 60px -20px rgba(20,28,38,.45); overflow: auto; }
+.lm-sheet::backdrop { background: rgba(21,23,27,.46); }
+.lm-sheet .in { padding: 28px 28px 22px; }
+.lm-sheet .mini { position: relative; margin: 0 auto 24px; background: #fff; border-radius: 2mm; box-shadow: 0 0 0 .5px rgba(21,23,27,.16), 1px 1.5px 2px rgba(20,28,38,.07), 3px 10px 20px -10px rgba(20,28,38,.28); overflow: hidden; }
+.lm-sheet h2 { margin: 0; font-size: 28px; line-height: 1.06; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+.lm-sheet p { margin: 10px 0 0; font-size: 16.5px; line-height: 1.45; color: #434952; text-wrap: pretty; }
+.lm-sheet .bts { display: grid; gap: 10px; margin-top: 24px; }
+.lm-sheet .g, .lm-sheet .e { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 20px; border-radius: 14px; font: 600 17px/1 'Geist', -apple-system, sans-serif;
+  letter-spacing: -.014em; text-decoration: none; transition: background-color .15s; }
+.lm-sheet .g { background: #15171b; color: #fff; }
+.lm-sheet .g:hover { background: #2c3038; }
+.lm-sheet .g i { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+.lm-sheet .g svg { width: 16px; height: 16px; }
+.lm-sheet .e { background: #fff; box-shadow: inset 0 0 0 1.5px #15171b; color: #15171b; }
+.lm-sheet .e:hover { background: #f1f3f5; }
+.lm-sheet .no { display: block; width: 100%; min-height: 48px; margin-top: 6px; border: 0; background: none; color: #676d76; font: 500 16px/1 'Geist', -apple-system, sans-serif; cursor: pointer; }
+.lm-sheet .no:hover { color: #15171b; }
+
+@media (max-width: 1060px) {
+  .lm h1 { font-size: 62px; }
+  .lm-grid { column-gap: 40px; }
+  .lm-form { padding: 26px 24px 30px; }
+}
+@media (max-width: 860px) {
+  .lm { padding: 32px 0 72px; }
+  .lm-wrap { width: calc(100% - 32px); }
+  .lm h1 { font-size: 12.6vw; max-width: none; }
+  .lm .lede { margin-top: 16px; font-size: 17.5px; }
+  .lm-grid { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .lm-form { padding: 22px 18px 26px; }
+  .lm .f + .f { margin-top: 22px; }
+  .lm-out { margin-top: 40px; }
+  .lm .acts { grid-template-columns: minmax(0, 1fr); }
+  .lm .date .seg { flex: 1 1 100%; }
+  .lm .a4 { margin-top: 32px; }
+  .lm-sheet { width: 100%; max-height: calc(100% - 24px); margin: auto 0 0; border-radius: 22px 22px 0 0; }
+  .lm-sheet .in { padding: 24px 18px calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 861px) { .lm .date .row { flex-wrap: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .lm *, .lm-sheet * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="/site-chrome-v2.css?v=20260812">
+<link rel="stylesheet" href="/site-footer.css?v=20260813">
+<script src="/geo-analytics.js" defer></script>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261130c">
+<script src="/site-header-v3.js?v=20261130c" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://blueroll.app/natashas-law-label-maker.html#webpage", "url": "https://blueroll.app/natashas-law-label-maker.html", "name": "Natasha's Law Label Maker: Free PPDS Labels", "description": "Free Natasha's Law label maker: type a dish and its ingredients, check the allergens it puts in bold and print an A4 sheet of 14 or 8 PPDS labels. No account.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://blueroll.app/#website"}, "breadcrumb": {"@id": "https://blueroll.app/natashas-law-label-maker.html#breadcrumb"}, "mainEntity": {"@id": "https://blueroll.app/natashas-law-label-maker.html#app"}, "datePublished": "2026-12-06", "dateModified": "2026-12-06"}, {"@type": "WebApplication", "@id": "https://blueroll.app/natashas-law-label-maker.html#app", "name": "Natasha's Law label maker", "alternateName": "Free PPDS label maker", "url": "https://blueroll.app/natashas-law-label-maker.html", "description": "Makes a Natasha's Law (PPDS) label from a dish name and its ingredients, with the allergens it finds in bold by the same rules as Blueroll's labels for the person to check, and prints one A4 sheet of 14 or 8 sticker labels.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-GB", "isAccessibleForFree": true, "featureList": ["The dish name and every ingredient, heaviest first", "The allergens it finds in bold, listed for the person to check", "A may contain line", "Use by or best before date, made date and storage line", "Business name at the top", "A4 sticker sheets with 14 labels (99.1 x 38.1 mm) or 8 labels (99.1 x 67.7 mm)", "No text smaller than 6.5 pt"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "audience": {"@type": "BusinessAudience", "audienceType": "Cafes, sandwich shops, bakeries, delis and restaurants", "geographicArea": {"@type": "Country", "name": "United Kingdom"}}, "publisher": {"@id": "https://blueroll.app/#organization"}}, {"@type": "Organization", "@id": "https://blueroll.app/#organization", "name": "Blueroll", "url": "https://blueroll.app/", "logo": {"@type": "ImageObject", "url": "https://blueroll.app/app_icon.png"}}, {"@type": "BreadcrumbList", "@id": "https://blueroll.app/natashas-law-label-maker.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blueroll", "item": "https://blueroll.app/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://blueroll.app/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Natasha's Law label maker", "item": "https://blueroll.app/natashas-law-label-maker.html"}]}]}</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="br-site-header" class="br-site-chrome br-v3">
+  <div class="br-bar">
+    <a href="/" class="br-logo" aria-label="Blueroll home"><img src="/assets/blueroll-wordmark.svg" alt="Blueroll" width="101" height="20"></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <div class="dd dd-who">
+        <a href="/#audiences" class="navlink">Who it's for</a>
+        <div class="dd-menu">
+          <div class="dd-inner">
+            <div class="dd-list">
+            <a href="/independent-restaurant-food-safety.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 4.5 4.5 8.5 6.4 10.1a1 1 0 0 0 1.2 0C14.5 18.5 19 14.5 19 10a7 7 0 0 0-7-7z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span> <span><span class="dd-title">Independents</span><span class="dd-sub">One kitchen, one folder, fully digital</span></span> </a>
+            <a href="/multi-site-food-safety.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c-2.5 2.3-3.8 5.2-3.8 8.5s1.3 6.2 3.8 8.5c2.5-2.3 3.8-5.2 3.8-8.5S14.5 5.8 12 3.5z"></path></svg></span> <span><span style="display: flex; align-items: center; gap: 7px;" class="dd-title">Groups &amp; estates <span class="tag-new">NEW</span></span><span class="dd-sub">Every site on one dashboard</span></span> </a>
+            <a href="/franchise-food-safety.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"></circle><path d="M9 6H4M20 6h-5"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 18h6"></path><path d="M12 9v3M7.5 15.5L10 12M16.5 15.5L14 12"></path></svg></span> <span><span class="dd-title">Franchises</span><span class="dd-sub">Central standards, local execution</span></span> </a>
+            </div>
+            <a class="dd-card" href="https://app.blueroll.app/onboarding"><span class="dd-card-img"><img src="/uploads/eho-checklists.webp" alt="" loading="lazy" style="object-position: top;"></span><span class="dd-card-title">We set it up for you, free</span><span class="dd-card-sub">Send your menu and checks. Ready by 10:00 the next working day.</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dd dd-features">
+        <a href="/#features" class="navlink">Features</a>
+        <div class="dd-menu">
+          <div class="dd-inner">
+            <div class="dd-list">
+            <a href="/multi-site-food-safety.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"></circle><circle cx="5" cy="5" r="2.2"></circle><circle cx="19" cy="5" r="2.2"></circle><circle cx="5" cy="19" r="2.2"></circle><circle cx="19" cy="19" r="2.2"></circle><path d="M6.6 6.6l3.8 3.8M17.4 6.6l-3.8 3.8M6.6 17.4l3.8-3.8M17.4 17.4l-3.8-3.8"></path></svg></span> <span><span style="display: flex; align-items: center; gap: 7px;" class="dd-title">Multisite <span class="tag-new">NEW</span></span><span class="dd-sub">Run every site from one dashboard</span></span> </a>
+            <a href="/haccp-checklists.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg></span> <span><span class="dd-title">HACCP Checklists</span><span class="dd-sub">Daily tasks, temps and sign-offs</span></span> </a>
+            <a href="/allergen-matrix.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L4 19h16z"></path><path d="M12 10v4M12 16.5v.5"></path></svg></span> <span><span class="dd-title">Allergen Matrix</span><span class="dd-sub">Auto-built from your recipes</span></span> </a>
+            <a href="/ai-recipe-import.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c0-.6 3-1.5 5-1.5S21 3.1 21 3.7V19c0 .6-2-1-4-1s-5 .9-5 1.5c0-.6-3-1.5-5-1.5s-4 1.6-4 1V3.7C3 3.1 5 2.5 7 2.5s5 .9 5 1.5z"></path><path d="M12 4v15.5"></path></svg></span> <span><span class="dd-title">AI Recipe Import</span><span class="dd-sub">Photograph a recipe, get it typed up</span></span> </a>
+            <a href="/compliance-reports.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.5 12.3l2.3 2.3 4.7-5"></path></svg></span> <span><span class="dd-title">Compliance Reports</span><span class="dd-sub">One-tap packs for EHO visits</span></span> </a>
+            <a href="/team-management.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg></span> <span><span class="dd-title">Team Management</span><span class="dd-sub">Roles, training and accountability</span></span> </a>
+            <a href="/deliveries.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path><path d="M3.3 8.2L12 13l8.7-4.8M12 13v8.5"></path></svg></span> <span><span class="dd-title">Deliveries</span><span class="dd-sub">Log suppliers and check-ins fast</span></span> </a>
+            <a href="/document-management.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span> <span><span class="dd-title">Documents</span><span class="dd-sub">Certificates and policies in one place</span></span> </a>
+            <a href="/haccp-pack.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V21H7a2 2 0 0 1-2-2z"></path><path d="M5 4.5A1.75 1.75 0 0 1 6.75 3H16v3.5"></path><path d="M9 10.5h6M9 14h6"></path></svg></span> <span><span class="dd-title">HACCP Pack</span><span class="dd-sub">Your SFBB file, writing itself</span></span> </a>
+            <a href="/incidents.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"></path><line x1="12" y1="10" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.5" fill="currentColor"></circle></svg></span> <span><span class="dd-title">Incidents</span><span class="dd-sub">Complaints logged, owned, resolved</span></span> </a>
+            </div>
+            <a class="dd-card" href="/allergen-matrix.html"><span class="dd-card-img"><img src="/uploads/am-matrix.webp" alt="" loading="lazy" style="object-position: left top;"></span><span class="dd-card-title">Allergen matrix and QR menu</span><span class="dd-card-sub">Guests scan, tap what they avoid and see what they can eat.</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dd dd-tools">
+        <a href="/tools.html" class="navlink">Free tools</a>
+        <div class="dd-menu">
+          <div class="dd-inner">
+            <div class="dd-list">
+            <a href="/free-haccp-template.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11"></path><path d="M4.5 16v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"></path></svg></span> <span><span class="dd-title">Free HACCP template</span><span class="dd-sub">Printable pack, logs, schedules, checks</span></span> </a>
+            <a href="/natashas-law-label-maker.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="11" rx="2"></rect><path d="M7 10.5h6M7 13.5h10"></path></svg></span> <span><span class="dd-title">Natasha's Law label maker</span><span class="dd-sub">Free PPDS labels, allergens in bold</span></span> </a>
+            <a href="/audit/" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 11.8l2.2 2.2 3.8-4"></path></svg></span> <span><span class="dd-title">Free self-audit</span><span class="dd-sub">Score your kitchen like an EHO would</span></span> </a>
+            <a href="/check-food-hygiene-rating.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></span> <span><span class="dd-title">Check a hygiene rating</span><span class="dd-sub">Live FSA rating of any UK venue</span></span> </a>
+            <a href="https://chatgpt.com/g/g-6a0c75c897108191956d8c9f3223abb4-blueroll-uk-food-safety-coach" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.7 0-8.5 3-8.5 6.8 0 2.2 1.3 4.2 3.3 5.4L6 20.5l4-2.1c.6.1 1.3.2 2 .2 4.7 0 8.5-3 8.5-6.8S16.7 3.5 12 3.5z"></path></svg></span> <span><span class="dd-title">GPT food safety coach</span><span class="dd-sub">Ask anything about HACCP or allergens</span></span> </a>
+            <a href="/london-food-hygiene-map.html" class="dd-item"> <span class="dd-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f7a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.5-2V4L9 6M9 20l6-2M9 20V6M15 18l5.5 2V6L15 4M15 18V4M9 6l6-2"></path></svg></span> <span><span class="dd-title">Hygiene rating maps</span><span class="dd-sub">London, NYC &amp; SF, live inspection data</span></span> </a>
+            <a class="dd-all" href="/tools.html">See all free tools</a>
+            </div>
+            <a class="dd-card" href="/allergen-matrix.html#template"><span class="dd-card-img"><img src="/uploads/allergen-matrix-template-2.webp" alt="" loading="lazy" style="object-position: center 62%;"></span><span class="dd-card-title">Free allergen matrix template</span><span class="dd-card-sub">A4 PDF and Excel, with a filled-in example.</span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/#pricing" class="navlink">Pricing</a>
+      <a href="/#faq" class="navlink">FAQ</a>
+    </nav>
+    <div class="br-actions">
+      <a href="https://app.blueroll.app/login" class="nav-signin">Sign in</a>
+      <a href="https://app.blueroll.app/onboarding" class="br-cta" data-cta-location="header">Start for free</a>
+      <button class="nav-burger" id="nav-burger" type="button" aria-controls="mobile-menu" aria-label="Menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mm-group">
+    <div class="mm-label">Who it's for</div>
+    <a class="mm-link" href="/independent-restaurant-food-safety.html">Independents</a>
+    <a class="mm-link" href="/multi-site-food-safety.html">Groups &amp; estates <span class="tag-new">NEW</span></a>
+    <a class="mm-link" href="/franchise-food-safety.html">Franchises</a>
+  </div>
+  <div class="mm-group">
+    <div class="mm-label">Features</div>
+    <a class="mm-link" href="/multi-site-food-safety.html">Multisite <span class="tag-new">NEW</span></a>
+    <a class="mm-link" href="/haccp-checklists.html">HACCP Checklists</a>
+    <a class="mm-link" href="/allergen-matrix.html">Allergen Matrix</a>
+    <a class="mm-link" href="/ai-recipe-import.html">AI Recipe Import</a>
+    <a class="mm-link" href="/compliance-reports.html">Compliance Reports</a>
+    <a class="mm-link" href="/team-management.html">Team Management</a>
+    <a class="mm-link" href="/deliveries.html">Deliveries</a>
+    <a class="mm-link" href="/document-management.html">Documents</a>
+    <a class="mm-link" href="/haccp-pack.html">HACCP Pack</a>
+    <a class="mm-link" href="/incidents.html">Incidents</a>
+  </div>
+  <div class="mm-group">
+    <div class="mm-label">Free tools</div>
+    <a class="mm-link" href="/free-haccp-template.html">Free HACCP template</a>
+    <a class="mm-link" href="/natashas-law-label-maker.html">Natasha's Law label maker</a>
+    <a class="mm-link" href="/audit/">Free self-audit</a>
+    <a class="mm-link" href="/check-food-hygiene-rating.html">Check a hygiene rating</a>
+    <a class="mm-link" href="/london-food-hygiene-map.html">Hygiene rating maps</a>
+    <a class="mm-link" href="/tools.html">See all free tools →</a>
+  </div>
+  <div class="mm-group" style="border-bottom: none;">
+    <a class="mm-link" href="/#pricing">Pricing</a>
+    <a class="mm-link" href="/#faq">FAQ</a>
+    <a class="mm-link" href="https://app.blueroll.app/login">Sign in</a>
+  </div>
+  <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>
+</div>
+<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li><a href="/tools.html">Free tools</a></li><li aria-current="page">Natasha's Law label maker</li></ol></div>
+
+
+<main>
+<div class="lm" id="lm">
+<div class="lm-wrap">
+  <h1><span class="nb">Natasha<span class="ap">'</span>s</span> Law label maker</h1>
+  <p class="lede">Free PPDS labels with allergens in bold, printed on A4 sticker sheets. Check the allergens it finds before you print. <a class="txt" href="/natashas-law-2026.html#ppds">Is my food PPDS?</a></p>
+
+  <div class="lm-grid">
+    <form class="lm-form" id="lm-form" autocomplete="off" novalidate>
+      <div class="f">
+        <label for="lm-name">Dish name</label>
+        <input type="text" id="lm-name" name="name" placeholder="Ham &amp; cheese sandwich" autocapitalize="sentences" enterkeyhint="next" spellcheck="true">
+      </div>
+      <div class="f">
+        <label for="lm-lines">Ingredients, one per line, heaviest first</label>
+        <textarea id="lm-lines" name="lines" rows="7" autocapitalize="none" spellcheck="true" placeholder="sourdough bread (wheat flour, water, rye flour, salt)&#10;ham&#10;mature cheddar&#10;butter"></textarea>
+      </div>
+      <fieldset class="f">
+        <legend>May contain</legend>
+        <div class="chips" id="lm-may"></div>
+      </fieldset>
+      <fieldset class="f date">
+        <legend>Date on the label</legend>
+        <div class="row">
+          <div class="seg" role="radiogroup" aria-label="Use by or best before">
+            <input type="radio" name="kind" id="lm-use-by" value="use_by" checked><label for="lm-use-by">Use by</label>
+            <input type="radio" name="kind" id="lm-best-before" value="best_before"><label for="lm-best-before">Best before</label>
+          </div>
+          <div class="step">
+            <button type="button" id="lm-less" aria-label="One day fewer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10"/></svg></button>
+            <output id="lm-days" aria-live="polite">2 days</output>
+            <button type="button" id="lm-more" aria-label="One day more"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M9 4v10"/></svg></button>
+          </div>
+        </div>
+      </fieldset>
+      <div class="f">
+        <label for="lm-storage">Storage</label>
+        <input type="text" id="lm-storage" name="storage" value="Keep refrigerated" autocapitalize="sentences" enterkeyhint="next">
+      </div>
+      <div class="f">
+        <label for="lm-site">Business name <span class="opt">(optional)</span></label>
+        <input type="text" id="lm-site" name="site" placeholder="St James's Cafe" maxlength="80" autocapitalize="words" autocomplete="organization" enterkeyhint="done">
+      </div>
+    </form>
+
+    <section class="lm-out" aria-label="Your label">
+      <div class="stk" id="lm-stk"><iframe title="Your label at real size" tabindex="-1" aria-hidden="true"></iframe></div>
+      <p class="has" id="lm-has" aria-live="polite"></p>
+      <p class="bad" id="lm-bad" role="status"></p>
+      <fieldset class="fmt">
+        <legend class="sr">Sticker sheet</legend>
+        <div class="seg" id="lm-fmt"></div>
+      </fieldset>
+      <div class="acts">
+        <button type="button" class="go" id="lm-print">Print 1 sheet</button>
+        <button type="button" class="alt" id="lm-save">Save this label</button>
+      </div>
+      <div class="a4" id="lm-a4"><iframe title="The A4 sheet" tabindex="-1" aria-hidden="true"></iframe></div>
+    </section>
+  </div>
+</div>
+</div>
+</main>
+
+<dialog class="lm-sheet" id="lm-sheet" aria-labelledby="lm-sheet-h">
+  <div class="in">
+    <div class="mini" id="lm-mini" aria-hidden="true"><iframe title="Your label" tabindex="-1"></iframe></div>
+    <h2 id="lm-sheet-h">Keep this label in Blueroll</h2>
+    <p>Print it any day, change it when the recipe changes, and every allergen stays checked. 14 days free. No card needed.</p>
+    <div class="bts">
+      <a class="g" href="https://app.blueroll.app/onboarding" data-method="google" data-cta-location="label-maker-google"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.41 5.41 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg></i>Continue with Google</a>
+      <a class="e" href="https://app.blueroll.app/onboarding" data-method="email" data-cta-location="label-maker-email">Sign up with email</a>
+    </div>
+    <button type="button" class="no" id="lm-not-now">Not now</button>
+  </div>
+</dialog>
+
+<script src="/assets/label-maker.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.BluerollLabelMaker, root = document.getElementById('lm');
+  if (!M || !root) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var nameEl = $('lm-name'), linesEl = $('lm-lines'), storageEl = $('lm-storage'), siteEl = $('lm-site'), mayEl = $('lm-may'), fmtEl = $('lm-fmt');
+  var less = $('lm-less'), more = $('lm-more'), daysEl = $('lm-days'), hasEl = $('lm-has'), badEl = $('lm-bad'), printBtn = $('lm-print'), saveBtn = $('lm-save');
+  var stk = $('lm-stk'), a4 = $('lm-a4'), sheet = $('lm-sheet'), mini = $('lm-mini');
+  var USED = 'br_label_maker_printed', PX = 96 / 25.4;
+  /* shown, dimmed, while the form is empty: the same words as the placeholders */
+  var EXAMPLE = { name: nameEl.placeholder, lines: linesEl.placeholder.split('\n'), site: siteEl.placeholder };
+  var NEEDS_PRINT = /^(Enter a dish name\.|Add the ingredients)$/;
+  var state = { may: [], dateKind: 'use_by', days: 2, format: 'a4_14', asked: false, busy: false };
+  var names = {};
+  M.ALLERGENS.forEach(function (a) { names[a.key] = a.name; });
+
+  nameEl.maxLength = M.LIMITS.name;
+  storageEl.maxLength = M.LIMITS.storage;
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) { /* never in the way */ } }
+  function used() { try { return !!localStorage.getItem(USED); } catch (e) { return false; } }
+  function markUsed() { try { localStorage.setItem(USED, String(Date.now())); } catch (e) { /* storage blocked: the next print is free too */ } }
+
+  /* ---- the form ---- */
+  M.ALLERGENS.forEach(function (a) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = a.name; b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-key', a.key);
+    b.addEventListener('click', function () {
+      var on = state.may.indexOf(a.key) < 0;
+      state.may = on ? state.may.concat(a.key) : state.may.filter(function (k) { return k !== a.key; });
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      render();
+    });
+    mayEl.appendChild(b);
+  });
+  ['a4_14', 'a4_8'].forEach(function (id) {
+    var f = M.FORMATS[id], input = document.createElement('input'), label = document.createElement('label'), small = document.createElement('small');
+    input.type = 'radio'; input.name = 'format'; input.id = 'lm-' + id; input.value = id; input.checked = id === state.format;
+    label.htmlFor = input.id; label.textContent = f.short; small.textContent = f.widthMm + ' × ' + f.heightMm + ' mm'; label.appendChild(small);
+    input.addEventListener('change', function () { state.format = id; render(); });
+    fmtEl.appendChild(input); fmtEl.appendChild(label);
+  });
+  [].forEach.call(document.querySelectorAll('input[name="kind"]'), function (r) { r.addEventListener('change', function () { state.dateKind = r.value; render(); }); });
+  function setDays(n) {
+    state.days = Math.max(0, Math.min(M.LIMITS.days, n));
+    daysEl.textContent = state.days + (state.days === 1 ? ' day' : ' days');
+    less.disabled = state.days <= 0; more.disabled = state.days >= M.LIMITS.days;
+    render();
+  }
+  less.addEventListener('click', function () { setDays(state.days - 1); });
+  more.addEventListener('click', function () { setDays(state.days + 1); });
+  var typing = 0;
+  [nameEl, linesEl, storageEl, siteEl].forEach(function (el) { el.addEventListener('input', function () { clearTimeout(typing); typing = setTimeout(render, 120); }); });
+  [nameEl, storageEl, siteEl].forEach(function (el) {
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+  });
+
+  /* ---- the label ---- */
+  function empty() { return !clean(nameEl.value) && !clean(linesEl.value); }
+  function freeInput(example) {
+    var site = clean(siteEl.value) || (example ? EXAMPLE.site : '');
+    return {
+      name: example ? EXAMPLE.name : nameEl.value, lines: example ? EXAMPLE.lines : linesEl.value.split('\n'), mayContain: state.may.slice(),
+      dateKind: state.dateKind, days: state.days, storage: storageEl.value, siteName: site || null, format: state.format,
+    };
+  }
+  /* The stickers exactly as makeFreeLabel fitted them: the same site name, storage line and format, with the made date. */
+  function sheetHtml(input, label, quantity) {
+    try {
+      return M.labelSheetHtml({ format: input.format, items: [{ text: label.text, quantity: quantity, siteName: input.siteName, madeOn: M.localDayIso(new Date()),
+        dateKind: input.dateKind, days: input.days, storage: clean(input.storage) || null, showMade: true }] });
+    } catch (e) {
+      return null;
+    }
+  }
+  function handoff() {
+    return { v: 1, name: nameEl.value, lines: linesEl.value.split('\n').map(function (t) { return { text: t }; }), mayContain: state.may.slice(),
+      dateKind: state.dateKind, days: state.days, storage: storageEl.value };
+  }
+
+  /* One sticker, cut out of the sheet document: no sheet margins, no grid lines. Screen only; nothing here prints. */
+  function oneSticker(html) {
+    return screen(html, 'html, body { background: transparent !important; overflow: hidden; } .sheet { width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; background: none !important; } .cell { outline: 0 !important; }');
+  }
+  /* Screen-only styles added to a print document; the example's words are dimmed, as the placeholders are. */
+  function screen(html, css) { return html.replace('</style>', '@media screen { ' + css + (root.classList.contains('ex') ? ' .lab { opacity: .4; }' : '') + ' }\n</style>'); }
+  /* Writes a document into a frame; when only the body changed, swaps the body so the fonts are not loaded again. */
+  function paint(frame, html) {
+    var doc = frame.contentDocument, cut = html.indexOf('<body>'), head = html.slice(0, cut);
+    if (!doc) return;
+    if (frame._head === head && doc.body) { doc.body.innerHTML = html.slice(cut + 6, html.lastIndexOf('</body>')); return; }
+    frame._head = head;
+    doc.open(); doc.write(html); doc.close();
+  }
+  /* Real size when it fits the column (and `cap`), else scaled down to it. */
+  function size(box, wMm, hMm, max, cap) {
+    var frame = box.querySelector('iframe'), w = wMm * PX, h = hMm * PX, parent = box.parentNode, cs = getComputedStyle(parent);
+    var room = Math.min(cap || Infinity, parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    var s = Math.min(max, room / w);
+    frame.style.width = w + 'px'; frame.style.height = h + 'px'; frame.style.transform = 'scale(' + s + ')';
+    box.style.width = w * s + 'px'; box.style.height = h * s + 'px';
+  }
+
+  var last = null;
+  function render() {
+    var example = empty(), f = M.FORMATS[state.format];
+    var real = freeInput(false), mine = M.makeFreeLabel(real);
+    var input = example ? freeInput(true) : real, label = example ? M.makeFreeLabel(input) : mine;
+    var one = sheetHtml(input, label, 1), full = one && sheetHtml(input, label, f.perSheet);
+    root.classList.toggle('ex', example);
+    paint(stk.querySelector('iframe'), oneSticker(one || M.labelSheetHtml({ format: state.format, items: [] })));
+    size(stk, f.widthMm, f.heightMm, 1);
+    a4.hidden = !full;
+    if (full) { paint(a4.querySelector('iframe'), screen(M.previewDocument(full), '')); size(a4, 222, 308, 1); }
+    if (example || !mine.text.ingredients.length) hasEl.textContent = '';
+    else {
+      hasEl.textContent = 'Allergens on this label: ';
+      var b = document.createElement('b');
+      b.textContent = mine.contains.length ? mine.contains.map(function (k) { return names[k] || k; }).join(', ') : 'none';
+      hasEl.appendChild(b);
+    }
+    var problems = mine.problems.filter(function (p) { return state.asked || (!example && !NEEDS_PRINT.test(p)); });
+    if (!state.busy) badEl.textContent = problems[0] || '';
+    last = { example: example, input: input, label: label, one: one, mine: mine, real: real };
+    return last;
+  }
+  window.addEventListener('resize', function () { var f = M.FORMATS[state.format]; size(stk, f.widthMm, f.heightMm, 1); if (!a4.hidden) size(a4, 222, 308, 1); });
+
+  /* ---- print: the first sheet is free ----
+     The window opens and gets its sheet inside the click, and prints itself once Geist has loaded there, so no print
+     waits on this page (iOS Safari refuses that). Before it prints it asks this page to check the layout as the app
+     does (layoutProblem: Geist loaded, every label inside its sticker); only a sheet that passes counts as the free one. */
+  var PRINT_SELF = '<script>(function () {'
+    + 'function go() { var t = document.body ? document.body.textContent : "";'
+    + ' var fonts = Promise.all(["400", "800"].map(function (w) { return document.fonts.load(w + " 12px Geist", t).catch(function () {}); })).then(function () { return document.fonts.ready; });'
+    + ' Promise.race([fonts, new Promise(function (r) { setTimeout(r, 10000); })]).then(function () {'
+    + ' var ask = window.opener && window.opener.BluerollLabelMakerReady;'
+    + ' if (typeof ask === "function" && ask(window)) { window.focus(); window.print(); } }); }'
+    + 'if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();<\/script>';
+  var pending = null, watch = 0;
+  function printDone() { pending = null; clearInterval(watch); state.busy = false; printBtn.removeAttribute('aria-busy'); }
+  window.BluerollLabelMakerReady = function (w) {
+    if (!pending || pending.w !== w) return false;
+    var format = pending.format, problem;
+    printDone();
+    try { problem = M.layoutProblem(w.document); } catch (e) { problem = 'The labels could not be laid out. Try again.'; }
+    if (problem) { try { w.close(); } catch (e) { /* already gone */ } badEl.textContent = problem; return false; }
+    markUsed();
+    track('label_maker_print', { format: format });
+    return true;
+  };
+  printBtn.addEventListener('click', function () {
+    if (state.busy) return;
+    state.asked = true;
+    var now = render();
+    if (now.mine.problems.length) return;
+    if (used()) { openSheet('print'); return; }
+    var html = sheetHtml(now.real, now.mine, M.FORMATS[state.format].perSheet);
+    if (!html) { badEl.textContent = 'Too long for ' + M.FORMATS[state.format].short; return; }
+    var w = window.open('', '_blank');
+    if (!w) { badEl.textContent = 'Allow pop-ups for this site to print the labels.'; return; }
+    pending = { w: w, format: state.format };
+    state.busy = true; printBtn.setAttribute('aria-busy', 'true'); badEl.textContent = '';
+    try {
+      w.document.open(); w.document.write(html.replace('</head>', PRINT_SELF + '</head>')); w.document.close();
+    } catch (e) {
+      printDone(); try { w.close(); } catch (x) { /* already gone */ }
+      badEl.textContent = 'The print window could not show the labels. Print again.';
+      return;
+    }
+    // A window closed before it printed gives Print back.
+    watch = setInterval(function () { if (pending && pending.w.closed) printDone(); }, 500);
+  });
+
+  /* ---- the sheet ---- */
+  var labelValue = null;
+  function openSheet(trigger) {
+    var now = render();
+    labelValue = now.example ? null : M.encodeHandoff(handoff());
+    mini.hidden = now.example || !now.one;
+    if (typeof sheet.showModal === 'function') { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');
+    if (!mini.hidden) {
+      var f = M.FORMATS[state.format];
+      paint(mini.querySelector('iframe'), oneSticker(now.one));
+      size(mini, f.widthMm, f.heightMm, 1, 300);
+    }
+    track('label_maker_gate_shown', { trigger: trigger });
+  }
+  function closeSheet() { if (typeof sheet.close === 'function') sheet.close(); else sheet.removeAttribute('open'); }
+  saveBtn.addEventListener('click', function () { openSheet('save'); });
+  $('lm-not-now').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  /* The links show the plain sign-up address, so no analytics sees the label. When the person goes, the label rides in
+     the fragment of the address the link has by then: geo-analytics.js (a listener on the document) has added
+     ?from=<this page> to it, and this listener, on the window, runs after it. */
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('#lm-sheet a[data-method]') : null;
+    if (!a) return;
+    track('label_maker_signup_click', { method: a.getAttribute('data-method') });
+    if (!labelValue) return;
+    e.preventDefault();
+    var to = a.href.split('#')[0] + '#label=' + labelValue;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) window.open(to, '_blank', 'noopener');
+    else window.location.assign(to);
+  });
+
+  setDays(2);
+})();
+</script>
+
+<!-- ============ FOOTER ============ -->
+<footer id="br-site-footer" class="br-foot">
+  <div class="bf-wrap">
+    <div class="bf-top">
+      <div class="bf-brand">
+        <a href="/" class="bf-logo" aria-label="Blueroll home"><img src="/assets/blueroll-wordmark-white.svg" alt="Blueroll" width="111" height="22"></a>
+        <p class="bf-strap">Food safety app for UK and US kitchens: checks, temperatures and allergens on your team's phones.</p>
+      </div>
+      <div class="bf-act">
+        <a class="bf-trial" href="https://app.blueroll.app/onboarding" data-cta-location="footer">Start 14 days free</a>
+        <div class="bf-stores">
+          <a href="https://apps.apple.com/app/id6760937451"><img src="/assets/badge-app-store.svg" alt="Download Blueroll on the App Store" width="96" height="32"></a>
+          <a href="https://play.google.com/store/apps/details?id=app.blueroll.mobile"><img src="/assets/badge-google-play.svg" alt="Get Blueroll on Google Play" width="108" height="32"></a>
+        </div>
+      </div>
+    </div>
+    <div class="bf-cols" role="navigation" aria-label="Footer">
+      <div class="bf-col">
+        <p class="bf-h">Free templates</p>
+        <a href="/free-haccp-template.html">HACCP plan template</a>
+        <a href="/allergen-matrix.html#template">Allergen matrix template</a>
+        <a href="/kitchen-cleaning-schedule-template.html">Kitchen cleaning schedule</a>
+        <a href="/opening-closing-checks-template.html">Opening and closing checks</a>
+        <a href="/sfbb-diary-template.html">SFBB diary</a>
+        <a href="/hot-holding-temperature-record-sheet.html">Hot holding record</a>
+        <a href="/cooling-log-template.html">Cooling log</a>
+        <a href="/fridge-temperature-log.html">Fridge temperature log</a>
+        <a href="/14-allergens-uk.html">The 14 allergens</a>
+        <a href="/natashas-law-2026.html">Natasha's Law 2027</a>
+        <a href="/natashas-law-label-maker.html">Natasha's Law label maker</a>
+        <a href="/sfbb-guide.html">Safer Food, Better Business guide</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">Hygiene ratings</p>
+        <a href="/how-to-get-a-5-food-hygiene-rating.html">How to get a 5 rating</a>
+        <a href="/food-hygiene-re-rating.html">Request a re-rating</a>
+        <a href="/eho-inspection-checklist.html">EHO inspection checklist</a>
+        <a href="/food-hygiene-ratings-explained.html">Food hygiene ratings explained</a>
+        <a href="/food-hygiene-ratings/">Ratings by area</a>
+        <a href="/check-food-hygiene-rating.html">Check a rating</a>
+        <a href="/free-food-hygiene-rating-badge.html">Rating badge for your website</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">For US kitchens</p>
+        <a href="/restaurant-health-inspection-checklist.html">Health inspection checklist</a>
+        <a href="/restaurant-cleaning-checklist.html">Restaurant cleaning checklist</a>
+        <a href="/food-temperature-log.html">Food temperature log</a>
+        <a href="/nyc-restaurant-map.html">NYC restaurant grades map</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">Compare</p>
+        <a href="/best-food-safety-apps-uk.html">Best food safety apps UK</a>
+        <a href="/trail-alternative.html">Trail alternative</a>
+        <a href="/fooddocs-alternative.html">FoodDocs alternative</a>
+        <a href="/sfbb-plus-vs-blueroll.html">SFBB+ vs Blueroll</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">Company</p>
+        <a href="/#pricing">Pricing</a>
+        <a href="/about.html">About</a>
+        <a href="/partners.html">For consultants</a>
+        <a href="mailto:hello@blueroll.app">hello@blueroll.app</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html#cookies" data-cookies>Cookies</a>
+      </div>
+    </div>
+    <p class="bf-legal">© 2026 Blueroll · London &amp; New York. Blueroll is a trading name of Cherrypicked Design Limited, registered in England and Wales, company number 12387565, registered office 38 Crouch Hill, London N4 4AU.</p>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var btn = document.getElementById('nav-burger'), menu = document.getElementById('mobile-menu');
+  if (!btn || !menu) return;
+  var set = function (open) {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('mm-lock', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+})();
+</script>
+</body>
+</html>
