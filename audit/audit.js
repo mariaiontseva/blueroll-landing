@@ -148,15 +148,15 @@
   }
 
   /* ------------------------------------------------------------------ email capture for the PDF download
-     The email gate POSTs the request to the Blueroll drip edge function (blueroll-web, supabase/functions/drip,
-     ?a=audit). The function records the download in template_leads and emails the result and action plan once:
-     it rebuilds them from audit-data.json and the answer codes sent here, and does not store the answers. People
-     who tick the marketing box also get two short follow-ups; everyone else gets only the result email.
-     If the function cannot be reached, the page falls back to the old direct insert into template_leads with the
-     public anon key (insert-only policy), which records the download without an email. A FormSubmit copy (email,
-     section, country, score; never the answers) goes to hello@blueroll.app as before.
-     The email links back here with the answers in the URL fragment (#result=ew.ypn-...), which browsers never send
-     to a server; mount() rebuilds the result from it. */
+     The email gate POSTs the request to our email function (LEAD.fn). It records the download and emails the
+     result and action plan once: it rebuilds them from audit-data.json and the answer codes sent here, and does
+     not store the answers. People who tick the marketing box also get two short follow-ups; everyone else gets
+     only the result email.
+     If the function cannot be reached, the page falls back to the direct insert with the public anon key
+     (insert-only policy), which records the download without an email. A FormSubmit copy (email, section,
+     country, score; never the answers) goes to hello@blueroll.app as before.
+     The email links back here with the answers in the URL fragment (#result=ew.<key>.ypn-...), which browsers
+     never send to a server; mount() rebuilds the result from it. */
   var LEAD = {
     fn: 'https://rszrggreuarvodcqeqrj.supabase.co/functions/v1/drip?a=audit',
     supabase: 'https://rszrggreuarvodcqeqrj.supabase.co/rest/v1/template_leads',
@@ -173,17 +173,26 @@
     return out;
   }
 
-  /* The fragment the result email links to: nation, then one character per question in page order. */
-  function encodeResult(questions, answers, nation) {
-    return 'result=' + (nation === 'sc' ? 'sc' : 'ew') + '.' + questions.map(function (q) { return CODE[answers[q.id]] || '-'; }).join('');
+  /* A short fingerprint of the question list (ids in page order, FNV-1a 32-bit, base 36). A link written for an
+     older question list (reordered, replaced or added questions) no longer matches and is ignored. The email
+     function computes the same key; scripts/audit.test.mjs pins the values. */
+  function questionsKey(questions) {
+    var s = questions.map(function (q) { return q.id; }).join(','), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(36);
   }
 
-  /* Back from the fragment; null unless it fits these questions exactly and has at least one answer. */
+  /* The fragment the result email links to: nation, the question key, then one character per question in page order. */
+  function encodeResult(questions, answers, nation) {
+    return 'result=' + (nation === 'sc' ? 'sc' : 'ew') + '.' + questionsKey(questions) + '.' + questions.map(function (q) { return CODE[answers[q.id]] || '-'; }).join('');
+  }
+
+  /* Back from the fragment; null unless it was written for these exact questions and has at least one answer. */
   function decodeResult(hash, questions) {
-    var m = /^#?result=(ew|sc)\.([ypn-]+)$/.exec(String(hash || ''));
-    if (!m || m[2].length !== questions.length || !/[ypn]/.test(m[2])) return null;
+    var m = /^#?result=(ew|sc)\.([0-9a-z]{1,7})\.([ypn-]+)$/.exec(String(hash || ''));
+    if (!m || m[2] !== questionsKey(questions) || m[3].length !== questions.length || !/[ypn]/.test(m[3])) return null;
     var answers = {};
-    questions.forEach(function (q, i) { var c = m[2].charAt(i); if (FROM_CODE[c]) answers[q.id] = FROM_CODE[c]; });
+    questions.forEach(function (q, i) { var c = m[3].charAt(i); if (FROM_CODE[c]) answers[q.id] = FROM_CODE[c]; });
     return { nation: m[1], answers: answers };
   }
 
@@ -211,7 +220,8 @@
     };
   }
 
-  /* Resolves to true when the function took the request (it then sends the email), false otherwise. */
+  /* Resolves to true when the function says it emailed the result, false otherwise (limits, fallback, errors).
+     The function answers 500 only when it could not record the download, so the direct insert never doubles a row. */
   function submitLead(p, fetchImpl) {
     var f = fetchImpl || (typeof fetch === 'function' ? fetch : null);
     if (!f) return Promise.resolve(false);
@@ -227,7 +237,7 @@
     try { first = Promise.resolve(f(LEAD.fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(auditRequest(p)) })); }
     catch (e) { first = Promise.reject(e); }
     var a = first.then(function (res) {
-      if (res && res.ok) return true;
+      if (res && res.ok) return Promise.resolve(res.json ? res.json() : null).then(function (j) { return !!(j && j.emailed === true); }, function () { return false; });
       if (res && res.status === 400) return false; /* the function saw it and refused it: a direct insert would not help */
       return direct();
     }, direct);
@@ -345,7 +355,7 @@
     }
 
     function gateHtml() {
-      if (gate.sent) return '<div class="aq-gate aq-gate-sent" role="status"><p><b>Your PDF is downloading.</b> We are also emailing your result and action plan to you. If the download does not start, <button type="button" class="aq-link" data-act="pdf-again">download it again</button>.</p></div>';
+      if (gate.sent) return '<div class="aq-gate aq-gate-sent" role="status"><p><b>Your PDF is downloading.</b> ' + (gate.emailed ? 'We are also emailing your result and action plan to you. ' : '') + 'If the download does not start, <button type="button" class="aq-link" data-act="pdf-again">download it again</button>.</p></div>';
       if (!gate.open) return '';
       var prev = ''; try { prev = (store && store.getItem('br-audit-email')) || ''; } catch (e) { /* none */ }
       return '<form class="aq-gate" novalidate data-act="gate">' +
@@ -455,7 +465,9 @@
       try { if (store) store.setItem('br-audit-email', email); } catch (x) { /* fine */ }
       var sc = score(qs, state.answers);
       track('audit_download_request', { section: id, nation: nation, marketing_opt_in: marketing });
-      submitLead({ email: email, marketing: marketing, section: id, nation: nation, pct: sc.pct, answers: answerCodes(qs, state.answers), page: win.location.pathname, userAgent: (win.navigator && win.navigator.userAgent) || '' }, env.fetch);
+      gate.emailed = false;
+      var pending = submitLead({ email: email, marketing: marketing, section: id, nation: nation, pct: sc.pct, answers: answerCodes(qs, state.answers), page: win.location.pathname, userAgent: (win.navigator && win.navigator.userAgent) || '' }, env.fetch);
+      Promise.resolve(pending).then(function (emailed) { if (emailed && gate.sent) { gate.emailed = true; render(false); } }, function () { /* the PDF is enough */ });
       downloadPdf();
       render(false);
     });
@@ -468,7 +480,7 @@
     data: DATA, resolve: resolve, fill: fill, questionsFor: questionsFor, mockQuestions: mockQuestions, score: score, band: band,
     elementImpact: elementImpact, priorities: priorities, sectionBreakdown: sectionBreakdown, ratingNote: ratingNote, displayNote: displayNote,
     reportModel: reportModel, validEmail: validEmail, leadPayload: leadPayload, auditRequest: auditRequest, answerCodes: answerCodes,
-    encodeResult: encodeResult, decodeResult: decodeResult, submitLead: submitLead, mount: mount, bindMenu: bindMenu
+    questionsKey: questionsKey, encodeResult: encodeResult, decodeResult: decodeResult, submitLead: submitLead, mount: mount, bindMenu: bindMenu
   };
   if (typeof module === 'object' && module.exports) module.exports = API;
   else root.BRAudit = API;

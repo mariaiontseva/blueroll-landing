@@ -130,10 +130,22 @@ test('result link fragment: round trip, and anything that does not fit is ignore
   const answers = answerAll(qs, (q, i) => ['yes', 'partly', 'no'][i % 3]);
   delete answers[qs[1].id];
   const frag = A.encodeResult(qs, answers, 'sc');
-  assert.match(frag, /^result=sc\.y-n[ypn-]+$/);
-  assert.equal(frag.length, 'result=sc.'.length + qs.length);
+  const key = A.questionsKey(qs);
+  assert.equal(frag, 'result=sc.' + key + '.' + frag.split('.')[2]);
+  assert.match(frag.split('.')[2], /^y-n[ypn-]+$/);
+  assert.equal(frag.split('.')[2].length, qs.length);
   assert.deepEqual(A.decodeResult('#' + frag, qs), { nation: 'sc', answers });
-  for (const bad of ['', '#result=ew.' + 'y'.repeat(qs.length - 1), '#result=xx.' + 'y'.repeat(qs.length), '#result=ew.' + '-'.repeat(qs.length), '#other']) assert.equal(A.decodeResult(bad, qs), null, bad);
+  const ys = 'y'.repeat(qs.length);
+  for (const bad of ['', '#result=ew.' + key + '.' + 'y'.repeat(qs.length - 1), '#result=xx.' + key + '.' + ys, '#result=ew.' + key + '.' + '-'.repeat(qs.length), '#other',
+    '#result=ew.' + ys, '#result=ew.zzz.' + ys]) assert.equal(A.decodeResult(bad, qs), null, bad);
+  // A link written before a question was reordered or replaced no longer opens.
+  const swapped = [qs[1], qs[0], ...qs.slice(2)];
+  assert.equal(A.decodeResult('#' + A.encodeResult(swapped, answers, 'ew'), qs), null, 'reordered questions');
+});
+
+test('questionsKey: same values as the email function (drip/audit.ts questionsKey)', () => {
+  assert.equal(A.questionsKey([]), 'ztntfp');
+  assert.equal(A.questionsKey([{ id: 'ck-core' }, { id: 'ck-reheat' }]), '1u3sazf');
 });
 
 test('the question bank JSON for the result email is current and complete', () => {
@@ -151,7 +163,8 @@ test('submitLead: function first; direct insert only if the function cannot be r
     const emailed = await A.submitLead(p, f);
     return { emailed, urls: calls.map((c) => c.url), calls };
   };
-  let r = await run({ ok: true, status: 200 });
+  const json = (body) => ({ ok: true, status: 200, json: () => Promise.resolve(body) });
+  let r = await run(json({ ok: true, emailed: true }));
   assert.equal(r.emailed, true);
   const fnCall = r.calls[0];
   assert.ok(fnCall.url.endsWith('/functions/v1/drip?a=audit'));
@@ -159,6 +172,13 @@ test('submitLead: function first; direct insert only if the function cannot be r
   assert.ok(!r.urls.some((u) => /template_leads$/.test(u)), 'no direct insert when the function took it');
   const notify = r.calls.find((c) => /formsubmit/.test(c.url));
   assert.ok(!('answers' in JSON.parse(notify.opt.body)), 'FormSubmit never gets the answers');
+  r = await run(json({ ok: true, emailed: false }));
+  assert.equal(r.emailed, false, 'recorded but not emailed (limit, double submit)');
+  assert.ok(!r.urls.some((u) => /template_leads$/.test(u)), 'recorded by the function: no direct insert');
+  r = await run({ ok: true, status: 200 });
+  assert.equal(r.emailed, false, 'no body: do not claim an email');
+  r = await run({ ok: false, status: 500 });
+  assert.ok(r.urls.some((u) => /template_leads$/.test(u)), '500 means the row was not written: direct insert');
   r = await run({ ok: false, status: 404 });
   assert.equal(r.emailed, false); assert.ok(r.urls.some((u) => /template_leads$/.test(u)), 'not deployed yet: direct insert');
   r = await run(() => Promise.reject(new Error('offline')));
@@ -218,19 +238,19 @@ test('pages carry the site chrome, engine and valid structured data', () => {
   }
 });
 
-function mountPage(file, { search = '', hash = '' } = {}) {
+function mountPage(file, { search = '', hash = '', fnBody = { ok: true, emailed: true } } = {}) {
   const dom = new JSDOM(read(file), { runScripts: 'outside-only', url: 'https://blueroll.app/' + file + search + hash, pretendToBeVisual: true });
   const w = dom.window, events = [], calls = [], downloads = [];
   w.gtag = (...a) => events.push(a);
   w.BR_AUDIT_MANUAL = true;
   for (const f of ['audit/audit-data.js', 'audit/audit-pdf.js', 'audit/audit.js']) w.eval(read(f));
   const el = w.document.getElementById('br-audit');
-  const fetch = (url, opt) => { calls.push({ url, opt }); return Promise.resolve({ ok: true }); };
+  const fetch = (url, opt) => { calls.push({ url, opt }); return Promise.resolve({ ok: true, json: () => Promise.resolve(fnBody) }); };
   const api = w.BRAudit.mount(el, { fetch, download: (bytes, name) => downloads.push({ bytes, name }) });
   return { w, el, doc: w.document, events, calls, downloads, api };
 }
 
-test('page flow: start, answer, results, email gate, PDF, events', () => {
+test('page flow: start, answer, results, email gate, PDF, events', async () => {
   const p = mountPage('audit/chilling.html');
   const click = (sel) => p.el.querySelector(sel).dispatchEvent(new p.w.MouseEvent('click', { bubbles: true }));
   assert.ok(p.el.querySelector('[data-act="start"]'));
@@ -265,6 +285,9 @@ test('page flow: start, answer, results, email gate, PDF, events', () => {
   assert.equal(req.section, 'chilling'); assert.equal(req.marketing, false); assert.equal(req.email, 'owner@cafe.co.uk');
   assert.equal(Object.keys(req.answers).length, n);
   assert.ok(Object.values(req.answers).every((c) => c === 'y' || c === 'n'));
+  assert.match(p.el.querySelector('.aq-gate-sent').textContent, /Your PDF is downloading/);
+  assert.doesNotMatch(p.el.querySelector('.aq-gate-sent').textContent, /emailing/, 'no email promise before the function answers');
+  await new Promise((r) => setTimeout(r, 0));
   assert.match(p.el.querySelector('.aq-gate-sent').textContent, /emailing your result/);
   assert.equal(p.downloads.length, 1); assert.match(p.downloads[0].name, /^blueroll-self-audit-chilling-\d{4}-\d{2}-\d{2}\.pdf$/);
   const dl = p.events.find((e) => e[1] === 'audit_download_request');
@@ -297,4 +320,18 @@ test('page flow: opened from the result email link', () => {
   assert.equal(p.calls.length, 0);
   const q = mountPage('audit/cooking.html', { hash: '#result=ew.yyy' });
   assert.ok(q.el.querySelector('[data-act="start"]'), 'a link that does not fit starts a fresh audit');
+});
+
+test('page flow: the function recorded the download but did not email: no email promise', async () => {
+  const p = mountPage('audit/cooking.html', { fnBody: { ok: true, emailed: false } });
+  const click = (sel) => p.el.querySelector(sel).dispatchEvent(new p.w.MouseEvent('click', { bubbles: true }));
+  click('[data-act="start"]');
+  for (let i = 0; i < A.questionsFor('cooking').length; i++) click('[data-answer="yes"]');
+  click('[data-act="pdf"]');
+  p.el.querySelector('.aq-input').value = 'owner@cafe.co.uk';
+  p.el.querySelector('form.aq-gate').dispatchEvent(new p.w.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise((r) => setTimeout(r, 0));
+  assert.match(p.el.querySelector('.aq-gate-sent').textContent, /Your PDF is downloading/);
+  assert.doesNotMatch(p.el.querySelector('.aq-gate-sent').textContent, /emailing/);
+  assert.equal(p.downloads.length, 1);
 });

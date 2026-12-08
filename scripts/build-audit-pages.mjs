@@ -5,9 +5,9 @@
    node scripts/build-audit-pages.mjs          write the pages
    node scripts/build-audit-pages.mjs --check  exit 1 if any page is out of date
 
-   It also writes audit/audit-data.json, the same question bank as JSON. The Blueroll drip edge function
-   (blueroll-web, supabase/functions/drip) fetches it from https://blueroll.app/audit/audit-data.json to write
-   the result email, so question text and sources have one home: audit/audit-data.js. */
+   It also writes audit/audit-data.json, the same question bank as JSON. Our email function fetches it from
+   https://blueroll.app/audit/audit-data.json to write the result email, so question text and sources have one
+   home: audit/audit-data.js. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
