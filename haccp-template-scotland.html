@@ -502,24 +502,43 @@ a:hover { color: #1f9d63; }
   </div>
 </div>
 
-<div style="max-width: 1160px; margin: 80px auto 0; padding: 0 24px 88px;">
-  <div style="position: relative; background: linear-gradient(105deg, #14382a, #0f2b1e 55%, #0a1f15); border-radius: 24px; padding: 56px; color: #fff; overflow: hidden; display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; align-items: center;">
-    <span aria-hidden="true" style="position: absolute; top: 50%; right: -30px; transform: translateY(-52%); font-size: 340px; font-weight: 800; line-height: 1; color: rgba(255,255,255,.045); user-select: none; pointer-events: none;">5</span>
-    <div style="position: relative;">
-      <h2 style="font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin: 0; line-height: 1.12; text-wrap: balance;">Or never print a log sheet again.</h2>
-      <p style="font-size: 15px; margin: 14px 0 0; max-width: 440px; color: rgba(255,255,255,.6); line-height: 1.6; text-wrap: pretty;">The same checks, on your team's phones. Temperatures flag themselves and the HACCP pack writes itself. £24.99 a month.</p>
-      <a href="https://app.blueroll.app/onboarding" style="display: inline-block; margin-top: 26px; background: #1f9d63; color: #fff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 8px; box-shadow: 0 12px 32px -14px rgba(31,157,99,.9);" class="gh0">Start your free 14-day trial</a>
-      <div style="margin-top: 18px; font-size: 12px; color: rgba(255,255,255,.4);">14 days free. No card needed.</div>
-    </div>
-    <div style="position: relative;">
-      <div style="display: flex; flex-direction: column; align-items: stretch; max-width: 250px; margin-left: auto;">
-        <div style="display: flex; align-items: center; gap: 9px; background: #fff; border-radius: 11px; padding: 10px 13px; font-size: 12.5px; color: #16181d; white-space: nowrap; box-shadow: 0 14px 34px -16px rgba(0,0,0,.5);"><span style="width: 15px; height: 15px; border-radius: 50%; background: #1f9d63; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5px; flex-shrink: 0;">✓</span><span style="font-weight: 600;">Opening checks</span><span style="margin-left: auto; color: #1f7a52; font-weight: 700; font-size: 11px;">12/12</span></div>
-        <div style="display: flex; align-items: center; gap: 9px; background: #fff; border-radius: 11px; padding: 10px 13px; font-size: 12.5px; color: #16181d; white-space: nowrap; box-shadow: 0 14px 34px -16px rgba(0,0,0,.5); margin-top: 8px;"><span style="width: 15px; height: 15px; border-radius: 50%; background: #1f9d63; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5px; flex-shrink: 0;">✓</span><span style="font-weight: 600;">Fridge 2</span><span style="margin-left: auto; color: #1f7a52; font-weight: 700; font-variant-numeric: tabular-nums;">3.1°C</span></div>
-        <div style="display: flex; align-items: center; gap: 9px; background: #fff; border-radius: 11px; padding: 10px 13px; font-size: 12.5px; color: #16181d; white-space: nowrap; box-shadow: 0 14px 34px -16px rgba(0,0,0,.5); margin-top: 8px;"><span style="width: 15px; height: 15px; border-radius: 50%; background: #1f9d63; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5px; flex-shrink: 0;">✓</span><span style="font-weight: 600;">HACCP pack</span><span style="margin-left: auto; color: #1f7a52; font-weight: 700; font-size: 11px;">Ready</span></div>
-      </div>
-    </div>
+<section class="brx" aria-labelledby="brx-h">
+<style>
+.brx { max-width: 1160px; margin: 160px auto 0; padding: 0 24px 110px; }
+.brx-card { position: relative; background: #11523a; border-radius: 28px; color: #fff; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 68px 56px 68px 64px; min-height: 360px; }
+.brx h2 { font-size: 46px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; margin: 0; max-width: 470px; text-wrap: balance; color: #fff; }
+.brx p { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.74); margin: 18px 0 0; max-width: 420px; text-wrap: pretty; }
+.brx-cta { display: inline-block; margin-top: 30px; background: #fff; color: #11523a; font-size: 15.5px; font-weight: 700; padding: 15px 28px; border-radius: 10px; text-decoration: none; box-shadow: 0 18px 40px -18px rgba(0,0,0,.55); transition: transform .15s ease; }
+.brx-cta:hover { transform: translateY(-1px); }
+.brx-cta:focus-visible { outline: 3px solid #9fe3bf; outline-offset: 3px; }
+.brx-note { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,.55); }
+.brx-vis { position: relative; align-self: stretch; min-height: 300px; }
+.brx-paper { position: absolute; left: 0; bottom: -72px; width: 262px; height: auto; transform: rotate(-7deg); border-radius: 3px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.6); }
+.brx-phone { position: absolute; right: 24px; top: -168px; width: 238px; border: 9px solid #0c0e10; border-radius: 42px; overflow: hidden; background: #0c0e10; transform: rotate(4deg); box-shadow: 0 44px 80px -30px rgba(0,0,0,.7); }
+.brx-phone img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .brx-cta { transition: none; } }
+@media (max-width: 860px) {
+  .brx { margin-top: 96px; padding-bottom: 88px; }
+  .brx-card { grid-template-columns: 1fr; gap: 0; padding: 44px 28px 0; min-height: 0; overflow: hidden; }
+  .brx h2 { font-size: 36px; }
+  .brx-vis { height: 330px; min-height: 0; margin: 28px -28px 0; }
+  .brx-paper { left: 7%; bottom: -150px; width: 200px; }
+  .brx-phone { right: 9%; top: 0; width: 192px; border-width: 8px; border-radius: 36px; }
+}
+</style>
+<div class="brx-card">
+  <div>
+    <h2 id="brx-h">Or never print a log sheet again.</h2>
+    <p>The same checks on your team&rsquo;s phones. Temperatures flag themselves and the HACCP pack fills itself in. &pound;24.99 a month.</p>
+    <a class="brx-cta gh0" href="https://app.blueroll.app/onboarding">Start 14 days free</a>
+    <div class="brx-note">No card needed.</div>
+  </div>
+  <div class="brx-vis" aria-hidden="true">
+    <img class="brx-paper" src="/uploads/haccp/page-12.webp" alt="" width="909" height="1287" loading="lazy">
+    <div class="brx-phone"><img src="/uploads/haccp/app-phone.webp" alt="" width="520" height="1129" loading="lazy"></div>
   </div>
 </div>
+</section>
 
 <!-- ============ FOOTER ============ -->
 <footer id="br-site-footer" class="br-foot">
