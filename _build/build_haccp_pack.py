@@ -144,7 +144,7 @@ def how_to(toc):
         ("Every four weeks", "Four-weekly review", "review")])
     body = f"""<div class="two">
       <ol class="steps3">
-        <li><b>Write your plan.</b> Pages 4 and 5. Go through the seven steps of your kitchen and say, for each one, what could go wrong, how you stop it and how you check. The filled plan on pages 6 and 7 shows the level of detail an inspector expects.</li>
+        <li><b>Write your plan.</b> Pages 4 and 6. Go through the seven steps of your kitchen and say, for each one, what could go wrong, how you stop it and how you check. Pages 5 and 7 are the same sheets filled in for a café, at the level of detail an inspector expects.</li>
         <li><b>Keep the daily records.</b> Each record comes as a blank sheet and a filled one. Print the blank, fill it in on shift, file it by week.</li>
         <li><b>Review it.</b> Every four weeks, and whenever the menu, a supplier or a piece of equipment changes. Page 21 is the review sheet.</li>
       </ol>
@@ -176,46 +176,47 @@ def quick_ref():
     return page("Quick reference", body)
 
 
-def plan_about():
-    fields = [("Business name", 1), ("Address", 2), ("Person responsible for food safety", 1), ("Written by and date", 1)]
-    f = "".join(f'<div class="field"><label>{l}</label>{lines(n)}</div>' for l, n in fields)
-    kinds = ["Hot meals cooked to order", "Food cooked ahead and cooled", "Sandwiches, salads, cold food", "Cakes and desserts",
-             "Takeaway or delivery", "Food served to children or care homes"]
-    k = "".join(f'<li><span class="box"></span>{x}</li>' for x in kinds)
-    team = '<tr><td></td><td></td><td></td><td></td></tr>' * 5
-    flow = "".join(f"""<li>{img(eng, 'fl-img', name)}<div><b>{i}. {E(name)}</b><span class="box"></span> We do this</div></li>"""
+def plan_about(filled=False):
+    h = lambda v: hand(v) if filled else ""
+    fields = [("Business name", 1, CAFE), ("Address", 2, "14 Orchard Row, London"), ("Person responsible for food safety", 1, "S. Mehta, owner"),
+              ("Written by and date", 1, "S. Mehta, 2 Dec 2026")]
+    f = "".join(f'<div class="field"><label>{l}</label><div class="fv">{h(v)}</div>{lines(n)}</div>' for l, n, v in fields)
+    kinds = [("Hot meals cooked to order", True), ("Food cooked ahead and cooled", True), ("Sandwiches, salads, cold food", True),
+             ("Cakes and desserts", True), ("Takeaway or delivery", True), ("Food served to children or care homes", False)]
+    tick = lambda on: f'<span class="box">{hand("✓") if filled and on else ""}</span>'
+    k = "".join(f"<li>{tick(on)}{x}</li>" for x, on in kinds)
+    team = [("S. Mehta", "Owner", "Level 3, March 2025", "March 2025"), ("A. Kowalska", "Cook", "Level 2, January 2026", "January 2026"),
+            ("J. Lewis", "Shift lead", "Level 2, September 2025", "September 2025")] if filled else []
+    team = "".join(f"<tr><td>{hand(a)}</td><td>{hand(b)}</td><td>{hand(c)}</td><td>{hand(d)}</td></tr>" for a, b, c, d in pad(team, 5, 4))
+    flow = "".join(f"""<li>{img(eng, 'fl-img', name)}<div><b>{i}. {E(name)}</b>{tick(True)} We do this</div></li>"""
                    for i, (_, eng, name, _) in enumerate(STEPS, 1))
+    extra = hand("Milk for coffee: Fridge 1, same checks as step 2.") if filled else ""
     body = f"""<div class="two"><div>{f}</div><div><div class="field"><label>What you make and serve</label><ul class="ticks">{k}</ul></div>
-      <div class="field"><label>Steps your kitchen has that are not listed</label>{lines(3)}</div></div></div>
+      <div class="field"><label>Steps your kitchen has that are not listed</label><div class="fv">{extra}</div>{lines(3)}</div></div></div>
       <h2 class="sec">Your food flow</h2><ol class="flow">{flow}</ol>
       <h2 class="sec">Your team and their training</h2><table class="grid team"><tr><th>Name</th><th>Role</th><th>Food hygiene training, level and date</th><th>Allergen training, date</th></tr>{team}</table>"""
-    return page("Your HACCP plan: your business", body, "Start with what you make, who makes it, and the route food takes through your kitchen. Tick every step you have.")
+    lead = "" if filled else "Start with what you make, who makes it, and the route food takes through your kitchen. Tick every step you have."
+    return page("Your HACCP plan: your business", body, lead, filled=filled)
 
 
-def plan_chart_blank():
-    head = "<tr><th>Step</th><th>What could go wrong</th><th>How you control it, with the limit</th><th>How you check, how often</th><th>If it goes wrong</th><th>Record</th></tr>"
-    rows = "".join(f'<tr><td class="st">{img(eng, "st-img")}<b>{i}. {E(name)}</b></td><td></td><td></td><td></td><td></td><td></td></tr>'
-                   for i, (_, eng, name, _) in enumerate(STEPS, 1))
-    body = f'<table class="chart blank">{head}{rows}</table>'
-    return page("Your HACCP plan: the seven steps", body, "One row for each step. The limit is the number that decides safe or not safe: a temperature, a time, a date.")
-
-
-def plan_filled(ids, title, signoff=False):
-    cards = []
-    for sid in ids:
-        i = [x[0] for x in STEPS].index(sid)
-        _, eng, name, _ = STEPS[i]
-        limit, detail, risk, chk, fix, rec, ref = PLAN[sid]
-        cards.append(f"""<article class="pcard">{img(eng, 'pc-img', name)}<div class="pc-body">
-          <div class="pc-name">{i+1}. {E(name)}</div><div class="pc-limit">{limit}</div><p class="pc-detail">{detail}</p></div>
-          <dl class="pc-facts"><div><dt>What could go wrong</dt><dd>{risk}</dd></div><div><dt>How we check</dt><dd>{chk}</dd></div>
-          <div><dt>If it goes wrong</dt><dd>{fix}</dd></div></dl>
-          <div class="pc-rec">Written on: {rec}, page {REF[ref]}</div></article>""")
-    sign = ""
-    if signoff:
-        sign = f"""<div class="sign"><div><label>Plan written by</label>{hand('S. Mehta, owner')}</div><div><label>Date</label>{hand('2 Dec 2026')}</div>
-          <div><label>Next review</label>{hand('30 Dec 2026')}</div></div>"""
-    return page(title, "".join(cards) + sign, filled=True)
+def plan_chart(filled=False):
+    """The seven-step chart. Blank and filled are the same sheet; the filled one is written in by hand."""
+    head = ("<colgroup><col class='c-st'><col class='c-w'><col class='c-l'><col class='c-c'><col class='c-f'><col class='c-r'></colgroup>"
+            "<tr><th>Step</th><th>What could go wrong</th><th>How you control it, with the limit</th><th>How you check, how often</th><th>If it goes wrong</th><th>Record</th></tr>")
+    rows = ""
+    for i, (sid, eng, name, _) in enumerate(STEPS, 1):
+        cells = "<td></td>" * 5
+        if filled:
+            limit, detail, risk, chk, fix, rec, ref = PLAN[sid]
+            cells = (f"<td>{hand(risk)}</td><td>{hand(f'<span class=lim>{limit}</span>{detail}')}</td><td>{hand(chk)}</td>"
+                     f"<td>{hand(fix)}</td><td>{hand(f'{rec}, p. {REF[ref]}')}</td>")
+        rows += f'<tr><td class="st">{img(eng, "st-img")}<b>{i}. {E(name)}</b></td>{cells}</tr>'
+    v = (lambda x: hand(x)) if filled else (lambda x: "")
+    sign = f"""<div class="sign"><div><label>Plan written by</label>{v('S. Mehta, owner')}</div><div><label>Date</label>{v('2 Dec 2026')}</div>
+      <div><label>Next review</label>{v('30 Dec 2026')}</div></div>"""
+    body = f'<table class="chart{" filled" if filled else ""}">{head}{rows}</table>{sign}'
+    lead = "" if filled else "One row for each step. The limit is the number that decides safe or not safe: a temperature, a time, a date."
+    return page("Your HACCP plan: the seven steps", body, lead, filled=filled)
 
 
 def eho():
@@ -463,7 +464,7 @@ table, .tc-v, .hand, .q-n { font-variant-numeric: tabular-nums; }
 .two.tight { gap: 3.5mm; }
 .nums td { height: 9mm; } .nums th:first-child { width: 58mm; }
 .when td { height: 8mm; } .when th:last-child, .when td:last-child { width: 14mm; }
-.team td { height: 8.5mm; }
+.team td { height: 8.5mm; text-align: left; }
 table.when th, table.nums th, table.team th, table.review th { text-align: left; } table.when th:last-child { text-align: center; }
 table.review th:nth-child(1) { width: 50%; } table.review th:nth-child(2) { width: 19mm; }
 .team th:nth-child(1) { width: 42mm; } .team th:nth-child(2) { width: 32mm; }
@@ -484,18 +485,15 @@ table.review th:nth-child(1) { width: 50%; } table.review th:nth-child(2) { widt
 table { border-collapse: collapse; width: 100%; }
 th { background: #eef3ef; font-size: 7.2pt; font-weight: 700; text-align: left; padding: 1.6mm 1.8mm; border: .25mm solid #cfd6d1; vertical-align: bottom; }
 td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; }
-.chart td { height: 30.5mm; vertical-align: top; }
-.chart .st { width: 27mm; font-size: 8pt; }
-.st-img { display: block; width: 23mm; height: 17mm; object-fit: contain; margin-bottom: 1.5mm; }
-.pcard { display: grid; grid-template-columns: 36mm 1fr; column-gap: 5mm; border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 3.6mm 5mm 3mm; }
-.pc-img { width: 36mm; height: 29mm; object-fit: contain; object-position: center top; grid-row: 1 / span 3; align-self: start; margin-top: 1mm; }
-.pc-name { font-size: 9.5pt; font-weight: 700; color: #41464d; }
-.pc-limit { font-size: 19pt; font-weight: 800; letter-spacing: -.035em; line-height: 1.08; color: #1f7a52; margin-top: .6mm; }
-.pc-detail { margin: 1.4mm 0 0; font-size: 9pt; color: #16181d; line-height: 1.4; }
-.pc-facts { grid-column: 2; margin: 2.4mm 0 0; padding-top: 2.2mm; border-top: .25mm solid #e3e6e4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
-.pc-facts dt { font-size: 7.6pt; font-weight: 700; color: #1f7a52; margin-bottom: .8mm; }
-.pc-facts dd { margin: 0; font-size: 8.8pt; line-height: 1.4; color: #16181d; }
-.pc-rec { grid-column: 2; margin-top: 1.6mm; font-size: 7.6pt; color: #6a716b; }
+.chart { table-layout: fixed; }
+.chart .c-st { width: 27mm; } .chart .c-w { width: 30mm; } .chart .c-l { width: 40mm; } .chart .c-c { width: 32mm; } .chart .c-f { width: 32mm; } .chart .c-r { width: 19mm; }
+.chart td { height: 29.5mm; vertical-align: top; padding: 1.6mm 1.8mm; }
+.chart td.st { vertical-align: middle; text-align: center; font-size: 8pt; line-height: 1.25; }
+.st-img { display: block; width: 22mm; height: 16mm; object-fit: contain; object-position: center; margin: 0 auto 1.6mm; }
+.chart.filled .hand { font-size: 10.6pt; line-height: 1.08; display: block; }
+.chart .lim { display: block; margin-bottom: 1.2mm; text-decoration: underline; text-decoration-thickness: .25mm; text-underline-offset: .45mm; }
+.fv { min-height: 0; } .fv .hand { display: block; margin-bottom: -5.6mm; position: relative; top: 1.4mm; }
+.box .hand { display: block; font-size: 11pt; line-height: 1; margin: -1.6mm 0 0 .3mm; }
 .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: auto; }
 .sign > div { border-bottom: .25mm solid #16181d; min-height: 12mm; padding-bottom: 1.5mm; }
 /* eho */
@@ -533,22 +531,19 @@ td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; 
 """
 
 
-TOC = [("Quick reference", 3), ("Your HACCP plan: your business", 4), ("Your HACCP plan: the seven steps", 5),
-       ("A filled plan for a café", 6), ("What the EHO will ask", 8), ("Opening and closing checks", 9), ("Temperature log", 11),
+TOC = [("Quick reference", 3), ("Your HACCP plan: your business", 4), ("Your HACCP plan: the seven steps", 6),
+       ("What the EHO will ask", 8), ("Opening and closing checks", 9), ("Temperature log", 11),
        ("Cleaning schedule", 13), ("Delivery checks", 15), ("Corrective actions", 17), ("Allergen matrix", 19), ("Four-weekly review", 21)]
 
 
 def build_html():
     PAGES.clear()
-    parts = [cover(), how_to(TOC), quick_ref(), plan_about(), plan_chart_blank(),
-             plan_filled(["delivery", "storage", "prep", "cooking"], "Your HACCP plan: a filled example"),
-             plan_filled(["cooling", "hot", "cleaning"], "Your HACCP plan, continued", signoff=True),
+    parts = [cover(), how_to(TOC), quick_ref(), plan_about(), plan_about(True), plan_chart(), plan_chart(True),
              eho(), checks(False), checks(True), temp_log(False), temp_log(True), cleaning(False), cleaning(True),
              delivery(False), delivery(True), fixes(False), fixes(True), allergens(False), allergens(True), review(), closing()]
     got = {t: n for t, n in PAGES}
     for t, n in TOC:
-        want = t if t != "A filled plan for a café" else "Your HACCP plan: a filled example"
-        assert got.get(want) == n or (want in got and min(m for s, m in PAGES if s == want) == n), (t, n, got.get(want))
+        assert t in got and min(m for s, m in PAGES if s == t) == n, (t, n, got.get(t))
     doc = typo(f"""<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>HACCP plan template | Blueroll</title>
       <meta name="author" content="Blueroll"><style>{CSS}</style></head><body>{''.join(parts)}</body></html>""")
     OUT.mkdir(parents=True, exist_ok=True)
