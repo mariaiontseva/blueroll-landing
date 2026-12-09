@@ -810,7 +810,7 @@
      "basis": "guidance",
      "mock": true,
      "q": "Are dishes you prepare or cook, and food you open, labelled so staff know when to use it or throw it away?",
-     "why": "Ready-to-eat food has a limited life. SFBB says high-risk ready-to-eat food should be kept for a maximum of 3 days in total (day of cooking or opening plus 2) unless you have evidence it is safe for longer.",
+     "why": "Ready-to-eat food has a limited life. SFBB says ready-to-eat food should be kept for a maximum of 3 days in total (day of cooking or opening plus 2) unless you have evidence it is safe for longer.",
      "fix": "Use day labels or stickers with the date made or opened and the use-by date, follow the manufacturer's storage instructions, and check labels at closing.",
      "sc": {
       "why": "High-risk food that is prepared on the premises, or taken out of its packaging, needs a suitable use-by date so it is not kept too long.",
@@ -2241,7 +2241,7 @@
      "mock": true,
      "q": "Are invoices and receipts kept so that you or an officer can quickly check where a food came from?",
      "why": "Keeping a record of what you bought, who from, the quantity and the date is a legal requirement.",
-     "fix": "File invoices by date or by supplier in one place, and keep them at least until the food has been used without problems.",
+     "fix": "File invoices by date or by supplier in one place, so that you or an inspector can check back to see where a food came from.",
      "sc": {
       "basis": "guidance",
       "why": "Invoices let you trace where a food came from if something goes wrong. SFBB sets this out as a legal requirement in England, Wales and Northern Ireland."
