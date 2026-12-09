@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_build" / "haccp_pack"
 IMG = OUT / "img"
-ENGRAVINGS = Path.home() / "Projects" / "blueroll-engravings" / "out" / "haccp"
+ENGRAVINGS = Path(os.environ.get("HACCP_ENGRAVINGS") or Path.home() / "Projects" / "blueroll-engravings" / "out" / "haccp")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 EDITION = "December 2026 edition"
 CAFE = "St James’s Café"
@@ -487,15 +487,15 @@ td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; 
 .chart td { height: 30.5mm; vertical-align: top; }
 .chart .st { width: 27mm; font-size: 8pt; }
 .st-img { display: block; width: 23mm; height: 17mm; object-fit: contain; margin-bottom: 1.5mm; }
-.pcard { display: grid; grid-template-columns: 30mm 1fr; column-gap: 6mm; border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 3.6mm 5mm 3mm; }
-.pc-img { width: 30mm; height: 22.5mm; object-fit: contain; grid-row: 1 / span 3; align-self: start; margin-top: 1mm; }
+.pcard { display: grid; grid-template-columns: 36mm 1fr; column-gap: 5mm; border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 3.6mm 5mm 3mm; }
+.pc-img { width: 36mm; height: 29mm; object-fit: contain; object-position: center top; grid-row: 1 / span 3; align-self: start; margin-top: 1mm; }
 .pc-name { font-size: 9.5pt; font-weight: 700; color: #41464d; }
 .pc-limit { font-size: 19pt; font-weight: 800; letter-spacing: -.035em; line-height: 1.08; color: #1f7a52; margin-top: .6mm; }
 .pc-detail { margin: 1.4mm 0 0; font-size: 9pt; color: #16181d; line-height: 1.4; }
-.pc-facts { grid-column: 2; margin: 3mm 0 0; padding-top: 2.6mm; border-top: .25mm solid #e3e6e4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+.pc-facts { grid-column: 2; margin: 2.4mm 0 0; padding-top: 2.2mm; border-top: .25mm solid #e3e6e4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
 .pc-facts dt { font-size: 7.6pt; font-weight: 700; color: #1f7a52; margin-bottom: .8mm; }
 .pc-facts dd { margin: 0; font-size: 8.8pt; line-height: 1.4; color: #16181d; }
-.pc-rec { grid-column: 2; margin-top: 2.2mm; font-size: 7.6pt; color: #6a716b; }
+.pc-rec { grid-column: 2; margin-top: 1.6mm; font-size: 7.6pt; color: #6a716b; }
 .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: auto; }
 .sign > div { border-bottom: .25mm solid #16181d; min-height: 12mm; padding-bottom: 1.5mm; }
 /* eho */
@@ -560,11 +560,21 @@ def copy_engravings():
     IMG.mkdir(parents=True, exist_ok=True)
     web = ROOT / "uploads" / "haccp"
     web.mkdir(parents=True, exist_ok=True)
+    from PIL import Image
+    def trim(im):
+        """Cut the empty margin around the drawing so every scene fills its slot, keep a little air."""
+        box = im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+        if not box: return im
+        l, t, r, b = box; pad = int(.04 * max(r - l, b - t))
+        return im.crop((max(0, l - pad), max(0, t - pad), min(im.width, r + pad), min(im.height, b + pad)))
     for _, eng, _, _ in STEPS:
         p = ENGRAVINGS / "print" / f"{eng}.png"
-        if p.exists(): shutil.copy2(p, IMG / f"{eng}.png")
-        w = ENGRAVINGS / f"{eng}.webp"
-        if w.exists(): shutil.copy2(w, web / f"{eng}.webp")
+        if not p.exists(): continue
+        im = trim(Image.open(p).convert("RGBA"))
+        pr = im.copy(); pr.thumbnail((1000, 1000), Image.LANCZOS)  # about 300 dpi at the largest slot, keeps the PDF small
+        pr.save(IMG / f"{eng}.png", optimize=True)
+        w = im.copy(); w.thumbnail((720, 540), Image.LANCZOS)
+        w.save(web / f"{eng}.webp", "WEBP", quality=85, method=6)
 
 
 def print_pdf():
