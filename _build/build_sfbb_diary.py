@@ -124,7 +124,7 @@ CFG = {
     "h1": "SFBB diary template",
     "lede": "A week of the Safer Food, Better Business diary on one A4 page, with a filled-in example and the 4-weekly review, ready to print.",
     "button": "Get the free diary",
-    "note": "The PDF downloads straight away. We also email you our full 16-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
+    "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
     "chip": ("Diary signed &middot; S Reid", "22:05"),
     "bridge": "This same diary signs itself off in Blueroll",

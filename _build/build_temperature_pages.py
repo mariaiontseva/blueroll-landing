@@ -31,7 +31,7 @@ UK = {
     "h1": "Free fridge temperature log sheet",
     "lede": "A printable A4 weekly log in &deg;C for fridges, freezers, display chillers and the cold room, plus a filled-in example and a cooking, cooling and hot-holding log.",
     "button": "Get the free log",
-    "note": "The PDF downloads straight away. We also email you our full 16-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
+    "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
     "chip": ("Fridge 2 &middot; PK", "3.9&deg;C"),
     "bridge": "This same log fills itself in Blueroll",
@@ -45,7 +45,7 @@ UK = {
                     "Write the number, the time and your initials, not a tick.",
                     "Circle a reading out of range, write down what you did, and recheck.",
                     "Check your probe thermometer in iced water and write down the result."]),
-            ("p", 'The <a href="free-haccp-template.html">16-page HACCP pack</a>, the <a href="kitchen-cleaning-schedule-template.html">kitchen cleaning schedule</a>, the <a href="opening-closing-checks-template.html">opening and closing checks</a> and our <a href="sfbb-guide.html">SFBB guide</a> cover the rest of the paperwork. Kitchens in Scotland can use the <a href="haccp-template-scotland.html">CookSafe HACCP template</a>.')]},
+            ("p", 'The <a href="free-haccp-template.html">22-page HACCP pack</a>, the <a href="kitchen-cleaning-schedule-template.html">kitchen cleaning schedule</a>, the <a href="opening-closing-checks-template.html">opening and closing checks</a> and our <a href="sfbb-guide.html">SFBB guide</a> cover the rest of the paperwork. Kitchens in Scotland can use the <a href="haccp-template-scotland.html">CookSafe HACCP template</a>.')]},
         {"type": "cards", "h2": "Safe temperatures in the UK", "intro": [
             ("p", "The numbers an inspector expects to see on your log and your probe.")],
          "cards": [("5&deg;C", "Fridges", "Set fridges and chilled display to 5&deg;C or below."),

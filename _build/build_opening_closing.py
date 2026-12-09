@@ -159,7 +159,7 @@ CFG = {
     "h1": "Opening and closing checks template",
     "lede": "A printable A4 week of opening and closing checks for UK kitchens, with the Safer Food, Better Business checks already on it, a filled-in example and an extra checks log.",
     "button": "Get the free template",
-    "note": "The PDF downloads straight away. We also email you our full 16-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
+    "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
     "chip": ("Opening checks &middot; PK", "07:42"),
     "bridge": "These same checks tick themselves off in Blueroll",
@@ -173,7 +173,7 @@ CFG = {
                     "The last person out ticks the closing checks.",
                     "If a check fails, write down what you did about it, then and there.",
                     "The manager signs each day, and the sheet goes in your file at the end of the week."]),
-            ("p", 'The checks are the ones in <a href="sfbb-guide.html">Safer Food, Better Business</a>, so the sheet fits the <a href="sfbb-diary-template.html">SFBB diary</a>. The <a href="kitchen-cleaning-schedule-template.html">cleaning schedule</a>, the <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="free-haccp-template.html">16-page HACCP pack</a> are free too.')]},
+            ("p", 'The checks are the ones in <a href="sfbb-guide.html">Safer Food, Better Business</a>, so the sheet fits the <a href="sfbb-diary-template.html">SFBB diary</a>. The <a href="kitchen-cleaning-schedule-template.html">cleaning schedule</a>, the <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="free-haccp-template.html">22-page HACCP pack</a> are free too.')]},
         {"type": "scale", "h2": "The checks on the sheet", "intro": [
             ("p", "These come from the Food Standards Agency&rsquo;s own pack. Add your own checks in the spare rows.")],
          "stops": [("Opening, before food prep", [

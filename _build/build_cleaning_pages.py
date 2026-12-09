@@ -637,7 +637,7 @@ UK = {
     "h1": "Free kitchen cleaning schedule template",
     "lede": "A printable A4 weekly cleaning schedule for UK kitchens, with the jobs, methods and frequencies already written in, plus a filled-in example and a monthly deep-clean log.",
     "button": "Get the free schedule",
-    "note": "The PDF downloads straight away. We also email you our full 16-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
+    "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
     "chip": ("Floors &middot; SR", "21:40"),
     "bridge": "This same schedule ticks itself off in Blueroll",
@@ -650,7 +650,7 @@ UK = {
                     "Cross out what you do not have, add your own equipment and set the frequencies to how busy you are.",
                     "Initial each job when it is done, at the time it is done.",
                     "At the end of the week, a manager checks the sheet, signs it and files it."]),
-            ("p", 'It fits the Cleaning section of <a href="sfbb-guide.html">Safer Food, Better Business</a>. The <a href="free-haccp-template.html">16-page HACCP pack</a>, the <a href="opening-closing-checks-template.html">opening and closing checks</a>, the <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="eho-inspection-checklist.html">EHO inspection checklist</a> are free too.')]},
+            ("p", 'It fits the Cleaning section of <a href="sfbb-guide.html">Safer Food, Better Business</a>. The <a href="free-haccp-template.html">22-page HACCP pack</a>, the <a href="opening-closing-checks-template.html">opening and closing checks</a>, the <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="eho-inspection-checklist.html">EHO inspection checklist</a> are free too.')]},
         {"type": "scale", "h2": "How often each job comes round", "intro": [
             ("p", "The schedule already lists these jobs. Move them to suit how busy you are.")],
          "stops": [("After use and daily", ["Work surfaces and chopping boards", "Handles, taps and the till", "Handwash basins and sinks",

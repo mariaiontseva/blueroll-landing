@@ -124,7 +124,7 @@ CFG = {
     "h1": "Hot holding temperature record sheet",
     "lede": "A printable A4 sheet for bain-maries, soup kettles and hot cupboards: probe checks at 63&deg;C or above, what to do when food drops below, a filled-in example and a cooking and reheating log.",
     "button": "Get the free record sheet",
-    "note": "The PDF downloads straight away. We also email you our full 16-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
+    "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
     "chip": ("Beef chilli &middot; 74&deg;C", "13:45"),
     "bridge": "These same readings save themselves in Blueroll",

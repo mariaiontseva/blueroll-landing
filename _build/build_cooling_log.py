@@ -120,7 +120,7 @@ CFG = {
     "h1": "Cooling log template",
     "lede": "A printable A4 log for chilling down cooked food: the temperature off the heat, at a check and into the fridge, what to do when it is too slow, a filled-in example and the FSA&rsquo;s chilling methods.",
     "button": "Get the free cooling log",
-    "note": "The PDF downloads straight away. We also email you our full 16-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
+    "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
     "chip": ("Rice &middot; into fridge 4&deg;C", "12:25"),
     "bridge": "These same readings save themselves in Blueroll",
