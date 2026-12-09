@@ -526,9 +526,9 @@ td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; 
 .matrix td { height: 10mm; }
 .matrix th.dish { width: 48mm; text-align: left; }
 /* closing */
-.cl-mid { display: flex; justify-content: center; gap: 10mm; margin-top: 32mm; }
-.cl-img { width: 42mm; height: 31.5mm; object-fit: contain; }
-.cl-title { font-size: 34pt; font-weight: 800; letter-spacing: -.045em; line-height: 1.02; margin: 16mm 0 0; }
+.cl-mid { display: flex; justify-content: space-between; gap: 6mm; margin-top: 30mm; }
+.cl-img { width: 54mm; height: 44mm; object-fit: contain; }
+.cl-title { font-size: 38pt; font-weight: 800; letter-spacing: -.045em; line-height: 1.02; margin: 26mm 0 0; }
 .cl-cta { margin-top: auto; font-size: 11pt; border-top: .35mm solid #16181d; padding-top: 4mm; }
 """
 
@@ -573,8 +573,8 @@ def copy_engravings():
         im = trim(Image.open(p).convert("RGBA"))
         pr = im.copy(); pr.thumbnail((1000, 1000), Image.LANCZOS)  # about 300 dpi at the largest slot, keeps the PDF small
         pr.save(IMG / f"{eng}.png", optimize=True)
-        w = im.copy(); w.thumbnail((720, 540), Image.LANCZOS)
-        w.save(web / f"{eng}.webp", "WEBP", quality=85, method=6)
+        w = im.copy(); w.thumbnail((600, 450), Image.LANCZOS)
+        w.save(web / f"{eng}.webp", "WEBP", quality=78, method=6)
 
 
 def print_pdf():
@@ -586,7 +586,7 @@ def print_pdf():
     # smaller file, our own metadata (no personal names), then into place
     gs = shutil.which("gs")
     if gs:
-        subprocess.run([gs, "-q", "-o", str(pdf), "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/printer", "-dDetectDuplicateImages=true",
+        subprocess.run([gs, "-q", "-o", str(pdf), "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/printer", "-dDetectDuplicateImages=true", "-sColorConversionStrategy=RGB",
                         "-c", "[ /Title (HACCP plan template) /Author (Blueroll) /Subject (Free HACCP plan template for UK kitchens) /Creator (blueroll.app) /DOCINFO pdfmark",
                         "-f", str(tmp)], check=True)
     else:
