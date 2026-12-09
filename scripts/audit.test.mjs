@@ -143,7 +143,7 @@ test('result link fragment: round trip, and anything that does not fit is ignore
   assert.equal(A.decodeResult('#' + A.encodeResult(swapped, answers, 'ew'), qs), null, 'reordered questions');
 });
 
-test('questionsKey: same values as the email function (drip/audit.ts questionsKey)', () => {
+test('questionsKey: pinned values, the same as the email function computes', () => {
   assert.equal(A.questionsKey([]), 'ztntfp');
   assert.equal(A.questionsKey([{ id: 'ck-core' }, { id: 'ck-reheat' }]), '1u3sazf');
 });
