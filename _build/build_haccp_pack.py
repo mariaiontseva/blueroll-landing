@@ -33,57 +33,36 @@ STEPS = [  # id, engraving, name, short
     ("cleaning", "cleaning", "Cleaning", "Every surface, every day"),
 ]
 
-# The filled plan for the example café: what could go wrong, control and limit, check, if it goes wrong, record.
+# The filled plan for the example café: limit, what the limit means, what could go wrong, check, if it goes wrong, record.
 PLAN = {
-    "delivery": (
-        "Chilled or frozen food arrives warm, damaged or out of date, so bacteria have had time to grow.",
-        "Chilled food 8°C or below (we aim for 5°C), frozen food −18°C or below, packaging intact, in date.",
-        "Probe one chilled item from every delivery. Look at packaging and dates. Whoever signs for it checks it.",
-        "Refuse it there and then. Write what was refused and why, and tell the supplier the same day.",
-        "Delivery check form",
-    ),
-    "storage": (
-        "Food warms up in a fridge that is failing or left open. Raw meat drips onto food that will not be cooked again.",
-        "Fridges 8°C or below by law, we keep them at 5°C or below. Raw meat covered, on the bottom shelf.",
-        "Read every fridge and freezer at opening and at closing.",
-        "Move food to a working fridge. Food above 8°C for more than four hours, or for a time nobody knows, goes in the bin.",
-        "Temperature log",
-    ),
-    "prep": (
-        "Bacteria spread from raw meat to food that is eaten as it is. An allergen gets into a dish that should not have it.",
-        "Separate boards and knives for raw meat. Surfaces cleaned and disinfected between tasks. Hands washed. Every tub labelled with a use-by.",
-        "Opening checks every morning. The person running the shift watches prep during service.",
-        "Throw away ready-to-eat food that touched raw meat or its board. Clean and disinfect again before carrying on.",
-        "Opening checks, allergen matrix",
-    ),
-    "cooking": (
-        "Food is not cooked all the way through, so bacteria in the middle survive.",
-        "Core temperature 75°C for 30 seconds, or 70°C for 2 minutes, in the thickest part.",
-        "Probe every batch of chicken, burgers and rolled meat. Clean the probe between foods.",
-        "Keep cooking and probe again until it reaches the temperature.",
-        "Temperature log, cooking section",
-    ),
-    "cooling": (
-        "Food cooled slowly sits warm for hours and spores in it grow.",
-        "Shallow trays, lids off, below 8°C within 90 minutes, then straight into the fridge.",
-        "Write the time it came off the heat and probe it at 90 minutes.",
-        "Food still above 8°C after 90 minutes is thrown away. Use smaller trays next time.",
-        "Temperature log, cooling section",
-    ),
-    "hot": (
-        "Hot food cools down on the counter and bacteria grow in it.",
-        "Hot holding 63°C or above. Reheat to 75°C, once only (82°C in Scotland).",
-        "Probe the bain-marie when it goes out and every two hours during service.",
-        "Below 63°C for under two hours: reheat to 75°C, once. Longer, or not sure how long: throw it away.",
-        "Temperature log, hot holding section",
-    ),
-    "cleaning": (
-        "Dirty surfaces and equipment spread bacteria. Cleaning chemicals get into food.",
-        "Disinfectant that meets BS EN 1276 or BS EN 13697, used at its contact time. Chemicals stored away from food.",
-        "The cleaning schedule is signed for every task, every day.",
-        "Clean it again before anyone uses it. Tell the person running the shift.",
-        "Cleaning schedule",
-    ),
+    "delivery": ("8°C or below", "For chilled food. We aim for 5°C. Frozen food at −18°C or below. Packaging intact, in date.",
+                 "Food arrives warm, damaged or out of date.",
+                 "Probe one chilled item from every delivery. Check packaging and dates.",
+                 "Refuse it. Write down what and why. Tell the supplier the same day.", "Delivery checks", "delivery"),
+    "storage": ("8°C or below", "The legal limit for fridges. We keep ours at 5°C. Freezers at −18°C. Raw meat covered, on the bottom shelf.",
+                "A fridge fails or is left open. Raw meat drips onto ready-to-eat food.",
+                "Read every fridge and freezer at opening and at closing.",
+                "Move food to a working fridge. Over 8°C for more than four hours: bin it.", "Temperature log", "temp"),
+    "prep": ("Raw kept apart", "Separate boards and knives for raw meat. Surfaces disinfected between tasks. Every tub labelled with a use-by date.",
+             "Bacteria spread from raw meat. An allergen gets into the wrong dish.",
+             "Opening checks every morning. The shift lead watches prep.",
+             "Bin ready-to-eat food that touched raw meat. Clean and disinfect again.", "Opening checks", "opening"),
+    "cooking": ("75°C for 30 seconds", "Core temperature, in the thickest part. 70°C for 2 minutes also works.",
+                "Food is not cooked through, so bacteria survive.",
+                "Probe every batch of chicken, burgers and rolled meat.",
+                "Keep cooking, then probe again.", "Temperature log", "temp"),
+    "cooling": ("Below 8°C in 90 minutes", "Shallow trays, lids off, then straight into the fridge.",
+                "Food cools slowly and bacteria grow while it is warm.",
+                "Write the time it comes off the heat. Probe it at 90 minutes.",
+                "Still above 8°C at 90 minutes: bin it. Use smaller trays next time.", "Temperature log", "temp"),
+    "hot": ("63°C or above", "Reheat to 75°C, once only. 82°C in Scotland.",
+            "Hot food cools on the counter and bacteria grow.",
+            "Probe when it goes out and every two hours during service.",
+            "Under two hours below 63°C: reheat once. Longer, or unsure: bin it.", "Temperature log", "temp"),
+    "cleaning": ("Disinfectant to BS EN 1276", "Or BS EN 13697, used at its contact time. Chemicals stored away from food.",
+                 "Dirty surfaces spread bacteria. Chemicals get into food.",
+                 "The cleaning schedule is signed for every task, every day.",
+                 "Clean it again before anyone uses it. Tell the shift lead.", "Cleaning schedule", "clean"),
 }
 
 ALLERGENS = ["Celery", "Cereals with gluten", "Crustaceans", "Eggs", "Fish", "Lupin", "Milk", "Molluscs", "Mustard",
@@ -224,12 +203,14 @@ def plan_chart_blank():
 def plan_filled(ids, title, signoff=False):
     cards = []
     for sid in ids:
-        i = [s[0] for s in STEPS].index(sid)
+        i = [x[0] for x in STEPS].index(sid)
         _, eng, name, _ = STEPS[i]
-        risk, ctrl, chk, fix, rec = PLAN[sid]
-        cards.append(f"""<article class="pcard">{img(eng, 'pc-img', name)}<div class="pc-body"><h3>{i+1}. {E(name)}</h3>
-          <dl><dt>What could go wrong</dt><dd>{risk}</dd><dt>Control and limit</dt><dd>{ctrl}</dd>
-          <dt>How we check</dt><dd>{chk}</dd><dt>If it goes wrong</dt><dd>{fix}</dd><dt>Record</dt><dd>{rec}</dd></dl></div></article>""")
+        limit, detail, risk, chk, fix, rec, ref = PLAN[sid]
+        cards.append(f"""<article class="pcard">{img(eng, 'pc-img', name)}<div class="pc-body">
+          <div class="pc-name">{i+1}. {E(name)}</div><div class="pc-limit">{limit}</div><p class="pc-detail">{detail}</p></div>
+          <dl class="pc-facts"><div><dt>What could go wrong</dt><dd>{risk}</dd></div><div><dt>How we check</dt><dd>{chk}</dd></div>
+          <div><dt>If it goes wrong</dt><dd>{fix}</dd></div></dl>
+          <div class="pc-rec">Written on: {rec}, page {REF[ref]}</div></article>""")
     sign = ""
     if signoff:
         sign = f"""<div class="sign"><div><label>Plan written by</label>{hand('S. Mehta, owner')}</div><div><label>Date</label>{hand('2 Dec 2026')}</div>
@@ -506,12 +487,15 @@ td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; 
 .chart td { height: 30.5mm; vertical-align: top; }
 .chart .st { width: 27mm; font-size: 8pt; }
 .st-img { display: block; width: 23mm; height: 17mm; object-fit: contain; margin-bottom: 1.5mm; }
-.pcard { display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 3.5mm 4.5mm; }
-.pc-img { width: 34mm; height: 25.5mm; object-fit: contain; }
-.pcard h3 { margin: 0 0 1.5mm; font-size: 11pt; font-weight: 800; letter-spacing: -.02em; }
-.pcard dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 1.2mm 3mm; font-size: 8.3pt; }
-.pcard dt { color: #1f7a52; font-weight: 700; }
-.pcard dd { margin: 0; }
+.pcard { display: grid; grid-template-columns: 30mm 1fr; column-gap: 6mm; border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 3.6mm 5mm 3mm; }
+.pc-img { width: 30mm; height: 22.5mm; object-fit: contain; grid-row: 1 / span 3; align-self: start; margin-top: 1mm; }
+.pc-name { font-size: 9.5pt; font-weight: 700; color: #41464d; }
+.pc-limit { font-size: 19pt; font-weight: 800; letter-spacing: -.035em; line-height: 1.08; color: #1f7a52; margin-top: .6mm; }
+.pc-detail { margin: 1.4mm 0 0; font-size: 9pt; color: #16181d; line-height: 1.4; }
+.pc-facts { grid-column: 2; margin: 3mm 0 0; padding-top: 2.6mm; border-top: .25mm solid #e3e6e4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+.pc-facts dt { font-size: 7.6pt; font-weight: 700; color: #1f7a52; margin-bottom: .8mm; }
+.pc-facts dd { margin: 0; font-size: 8.8pt; line-height: 1.4; color: #16181d; }
+.pc-rec { grid-column: 2; margin-top: 2.2mm; font-size: 7.6pt; color: #6a716b; }
 .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: auto; }
 .sign > div { border-bottom: .25mm solid #16181d; min-height: 12mm; padding-bottom: 1.5mm; }
 /* eho */
@@ -558,7 +542,7 @@ def build_html():
     PAGES.clear()
     parts = [cover(), how_to(TOC), quick_ref(), plan_about(), plan_chart_blank(),
              plan_filled(["delivery", "storage", "prep", "cooking"], "Your HACCP plan: a filled example"),
-             plan_filled(["cooling", "hot", "cleaning"], "Your HACCP plan: a filled example, continued", signoff=True),
+             plan_filled(["cooling", "hot", "cleaning"], "Your HACCP plan, continued", signoff=True),
              eho(), checks(False), checks(True), temp_log(False), temp_log(True), cleaning(False), cleaning(True),
              delivery(False), delivery(True), fixes(False), fixes(True), allergens(False), allergens(True), review(), closing()]
     got = {t: n for t, n in PAGES}
