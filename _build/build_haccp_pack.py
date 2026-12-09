@@ -183,7 +183,8 @@ def plan_about(filled=False):
     f = "".join(f'<div class="field"><label>{l}</label><div class="fv">{h(v)}</div>{lines(n)}</div>' for l, n, v in fields)
     kinds = [("Hot meals cooked to order", True), ("Food cooked ahead and cooled", True), ("Sandwiches, salads, cold food", True),
              ("Cakes and desserts", True), ("Takeaway or delivery", True), ("Food served to children or care homes", False)]
-    tick = lambda on: f'<span class="box">{hand("✓") if filled and on else ""}</span>'
+    mark = '<svg class="tk" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.8 5.6 4.2 8.1 8.9 1.4"/></svg>'
+    tick = lambda on: f'<span class="box">{mark if filled and on else ""}</span>'
     k = "".join(f"<li>{tick(on)}{x}</li>" for x, on in kinds)
     team = [("S. Mehta", "Owner", "Level 3, March 2025", "March 2025"), ("A. Kowalska", "Cook", "Level 2, January 2026", "January 2026"),
             ("J. Lewis", "Shift lead", "Level 2, September 2025", "September 2025")] if filled else []
@@ -493,7 +494,7 @@ td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; 
 .chart.filled .hand { font-size: 10.6pt; line-height: 1.08; display: block; }
 .chart .lim { display: block; margin-bottom: 1.2mm; text-decoration: underline; text-decoration-thickness: .25mm; text-underline-offset: .45mm; }
 .fv { min-height: 0; } .fv .hand { display: block; margin-bottom: -5.6mm; position: relative; top: 1.4mm; }
-.box .hand { display: block; font-size: 11pt; line-height: 1; margin: -1.6mm 0 0 .3mm; }
+.box { position: relative; } .box .tk { position: absolute; left: -.3mm; top: -1.5mm; width: 4.6mm; height: 4.6mm; overflow: visible; fill: none; stroke: #23439b; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
 .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: auto; }
 .sign > div { border-bottom: .25mm solid #16181d; min-height: 12mm; padding-bottom: 1.5mm; }
 /* eho */
