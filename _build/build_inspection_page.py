@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import build_cleaning_pages as P  # noqa: E402
+import inspection_design as D  # noqa: E402
 
 URL = "https://blueroll.app/restaurant-health-inspection-checklist.html"
 PDF = "blueroll-restaurant-health-inspection-checklist.pdf"
@@ -70,6 +71,10 @@ PAGE = {
          "Food temperatures, handwashing and bare-hand contact with ready-to-eat food, how food is stored and labeled, whether sanitizer is at the right strength, signs of pests, and paperwork such as your permit and a Certified Food Protection Manager. The checklist covers each of these."),
         ("How often should I do a self-inspection?",
          "Weekly works for most restaurants, plus one more when an inspection is due. Keep the completed sheets with your corrective action log."),
+        ("What are the FDA’s five risk factors for foodborne illness?",
+         "Food from unsafe sources, inadequate cooking, improper holding temperatures, contaminated equipment and poor personal hygiene. Inspectors look at these first, and violations here usually cost the most points."),
+        ("What temperature should cold and hot food be held at?",
+         "Cold TCS food at 41&deg;F or below and hot food at 135&deg;F or above. Cooked food must cool from 135&deg;F to 70&deg;F within 2 hours, and to 41&deg;F within 6 hours in total."),
         ("Is this checklist free?",
          "Yes. No charge, no account and no watermark. Enter your email, the PDF downloads, and you can print as many copies as you need."),
     ],
@@ -176,6 +181,8 @@ def add_city_forms():
 
 def main():
     P.build((PAGE,))
+    D.copy_assets()
+    D.apply(P.ROOT / PAGE["file"], PAGE["faq"], PAGE["sources"])
     if "--city-forms" in sys.argv:
         add_city_forms()
 
