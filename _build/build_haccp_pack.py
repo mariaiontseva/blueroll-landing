@@ -11,7 +11,7 @@ Temperatures and rules follow the FSA's Safer Food, Better Business and gov.uk f
 (England, Wales and Northern Ireland), with the Scottish reheating figure noted. Example data is invented
 for a demo café and says so on every filled page.
 """
-import html, os, shutil, subprocess, sys
+import html, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -121,6 +121,22 @@ def lines(n, cls="wl"):
     return "".join(f'<div class="{cls}"></div>' for _ in range(n))
 
 
+UNIT = re.compile(r"(\d) (?=(°C|s\b|min\b|seconds?\b|minutes?\b|hours?\b|days?\b|weeks?\b|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))")
+KEEP = ["use-by", "Use-by", "ready-to-eat", "Ready-to-eat", "out-of-date", "Out-of-date", "bain-marie", "Four-weekly", "four-weekly",
+        "one-minute", "BS EN 1276", "BS EN 13697", "St James’s"]
+
+
+def typo(doc):
+    """Number and unit never split, hyphenated words never broken, in every text node of the body."""
+    def fix(m):
+        t = UNIT.sub("\\1\u00a0", m.group(1))
+        for w in KEEP:
+            t = t.replace(w, f'<span class="nw">{w}</span>')
+        return ">" + t + "<"
+    i = doc.index("<body>")
+    return doc[:i] + re.sub(r">([^<>]+)<", fix, doc[i:])
+
+
 # ---------------------------------------------------------------------------------------------------------- pages
 def cover():
     flow = "".join(f"""<li><div class="cv-pic">{img(eng, alt=name)}</div><span class="cv-n">{i}</span><span class="cv-name">{E(name if i != 6 else 'Hot holding')}</span></li>"""
@@ -140,6 +156,13 @@ def cover():
 
 def how_to(toc):
     rows = "".join(f'<li><span>{E(t)}</span><span class="dots"></span><span>{n}</span></li>' for t, n in toc)
+    when = "".join(f'<tr><td class="u"><b>{a}</b></td><td class="u">{b}</td><td>{REF[k]}</td></tr>' for a, b, k in [
+        ("Every day, at opening and closing", "Opening and closing checks, fridge and freezer temperatures", "opening"),
+        ("Every day, during service", "Cooking, cooling and hot holding temperatures, cleaning schedule", "temp"),
+        ("Every delivery", "Delivery checks", "delivery"),
+        ("Whenever a check fails", "Corrective actions", "fix"),
+        ("When a dish, recipe or supplier changes", "Allergen matrix", "allergen"),
+        ("Every four weeks", "Four-weekly review", "review")])
     body = f"""<div class="two">
       <ol class="steps3">
         <li><b>Write your plan.</b> Pages 4 and 5. Go through the seven steps of your kitchen and say, for each one, what could go wrong, how you stop it and how you check. The filled plan on pages 6 and 7 shows the level of detail an inspector expects.</li>
@@ -147,6 +170,7 @@ def how_to(toc):
         <li><b>Review it.</b> Every four weeks, and whenever the menu, a supplier or a piece of equipment changes. Page 21 is the review sheet.</li>
       </ol>
       <div class="toc"><h2>In this pack</h2><ol>{rows}</ol></div></div>
+      <h2 class="sec">When to fill in what</h2><table class="grid when"><tr><th>When</th><th>What you fill in</th><th>Page</th></tr>{when}</table>
       <div class="note"><b>Where you are.</b> In England, Wales and Northern Ireland this pack works alongside the FSA’s Safer Food, Better Business. In Scotland the matching guide is CookSafe, and reheated food must reach 82°C.</div>"""
     return page("How to use this pack", body, "Every UK food business needs a written food safety system based on HACCP and records that show it works. This pack is both.")
 
@@ -158,14 +182,17 @@ def quick_ref():
         ("Cooking", "75°C for 30 s", "Core temperature, thickest part. Or 70°C for 2 minutes, 80°C for 6 seconds.", "cooking"),
         ("Hot holding", "63°C or above", "Out for display up to 2 hours, once. Then reheat or throw away.", "hot-holding"),
         ("Reheating", "75°C", "82°C in Scotland. Reheat once only.", "hot-holding"),
-        ("Cooling", "Below 8°C in 90 min", "Shallow trays, then into the fridge.", "cooling"),
+        ("Cooling", "8°C within 90 min", "Below 8°C within 90 minutes. Shallow trays, then into the fridge.", "cooling"),
     ]
-    c = "".join(f"""<div class="tcard"><div class="tc-top"><span class="tc-k">{k}</span>{img(e, 'tc-img')}</div>
-      <div class="tc-v">{v}</div><p>{d}</p></div>""" for k, v, d, e in cards)
+    c = "".join(f"""<div class="tcard"><span class="tc-k">{k}</span><div class="tc-v">{v}</div><p>{d}</p></div>""" for k, v, d, e in cards)
+    who = ["Manager", "Fridge and freezer engineer", "Pest control", "Council food safety team"]
+    nums = "".join(f'<tr><td class="u">{w}</td><td></td><td></td></tr>' for w in who)
     al = "".join(f"<li>{a}</li>" for a in ALLERGENS)
     body = f"""<div class="tgrid">{c}</div>
-      <div class="note"><b>Cold food on display.</b> It can be out of the fridge for up to four hours, once. After that it goes back below 8°C or in the bin.</div>
+      <div class="two tight"><div class="note"><b>Cold food on display.</b> It can be out of the fridge for up to four hours, once. After that it goes back below 8°C or in the bin.</div>
+      <div class="note"><b>Probe check.</b> In iced water it should read −1°C to 1°C, in boiling water 99°C to 101°C. If it does not, replace it.</div></div>
       <h2 class="sec">The 14 allergens you must declare</h2><ul class="algrid">{al}</ul>
+      <h2 class="sec">Useful numbers</h2><table class="grid nums"><tr><th>Who</th><th>Name</th><th>Phone</th></tr>{nums}</table>
       <p class="small">Keep this page on the kitchen wall. Figures for England, Wales and Northern Ireland from the FSA’s Safer Food, Better Business.</p>"""
     return page("Quick reference", body)
 
@@ -176,12 +203,14 @@ def plan_about():
     kinds = ["Hot meals cooked to order", "Food cooked ahead and cooled", "Sandwiches, salads, cold food", "Cakes and desserts",
              "Takeaway or delivery", "Food served to children or care homes"]
     k = "".join(f'<li><span class="box"></span>{x}</li>' for x in kinds)
+    team = '<tr><td></td><td></td><td></td><td></td></tr>' * 5
     flow = "".join(f"""<li>{img(eng, 'fl-img', name)}<div><b>{i}. {E(name)}</b><span class="box"></span> We do this</div></li>"""
                    for i, (_, eng, name, _) in enumerate(STEPS, 1))
     body = f"""<div class="two"><div>{f}</div><div><div class="field"><label>What you make and serve</label><ul class="ticks">{k}</ul></div>
       <div class="field"><label>Steps your kitchen has that are not listed</label>{lines(3)}</div></div></div>
-      <h2 class="sec">Your food flow</h2><ol class="flow">{flow}</ol>"""
-    return page("Your HACCP plan: your business", body, "Start with what you make and the route food takes through your kitchen. Tick every step you have.")
+      <h2 class="sec">Your food flow</h2><ol class="flow">{flow}</ol>
+      <h2 class="sec">Your team and their training</h2><table class="grid team"><tr><th>Name</th><th>Role</th><th>Food hygiene training, level and date</th><th>Allergen training, date</th></tr>{team}</table>"""
+    return page("Your HACCP plan: your business", body, "Start with what you make, who makes it, and the route food takes through your kitchen. Tick every step you have.")
 
 
 def plan_chart_blank():
@@ -224,7 +253,9 @@ def eho():
     rows = "".join(f'<li><span class="q-n">{i}</span><span class="q">“{E(q)}”</span><span class="q-a">{E(a)}{" &rarr; page " + str(REF[k]) if k else ""}</span></li>'
                    for i, (q, a, k) in enumerate(qs, 1))
     body = f"""<ol class="qlist">{rows}</ol>
-      <div class="note"><b>The one-minute test.</b> If anyone on shift can point to each answer within a minute, the inspection holds no surprises.</div>"""
+      <div class="note"><b>The one-minute test.</b> If anyone on shift can point to each answer within a minute, the inspection holds no surprises.</div>
+      <h2 class="sec">Your last inspection</h2><div class="meta"><div><label>Date</label></div><div><label>Food hygiene rating</label></div><div><label>Inspector</label></div></div>
+      <div class="field"><label>What they asked you to change, and the date you did it</label>{lines(4)}</div>"""
     return page("What the EHO will ask", body, "Ten questions inspectors open with, and where in this pack each answer lives. Pin it where the team can see it.")
 
 
@@ -406,6 +437,10 @@ body { font-family: 'Geist', -apple-system, 'Segoe UI', Roboto, Arial, sans-seri
 .body { flex: 1; padding-top: 5mm; display: flex; flex-direction: column; gap: 4.5mm; }
 .pf { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 7pt; color: #8a908c; border-top: .25mm solid #e3e6e4; padding-top: 2mm; }
 .hand { font-family: 'Caveat', cursive; font-size: 12.5pt; font-weight: 600; color: #23439b; line-height: 1; }
+.nw { white-space: nowrap; }
+p, dd, li, td, .note { text-wrap: pretty; }
+h1, h2, h3, .tc-v { text-wrap: balance; }
+table, .tc-v, .hand, .q-n { font-variant-numeric: tabular-nums; }
 .ph { display: inline-block; background: repeating-linear-gradient(45deg, #eef3ef 0 2mm, #fff 2mm 4mm); border-radius: 2mm; }
 .sec { font-size: 10pt; font-weight: 700; color: #1f7a52; margin: 0 0 2mm; letter-spacing: -.01em; }
 .small { font-size: 7.6pt; color: #6a716b; margin: 0; }
@@ -442,20 +477,28 @@ body { font-family: 'Geist', -apple-system, 'Segoe UI', Roboto, Arial, sans-seri
 .toc li { display: flex; gap: 2mm; font-size: 8.8pt; padding: 1.15mm 0; }
 .toc .dots { flex: 1; border-bottom: .3mm dotted #b9c0bb; margin-bottom: 1mm; }
 /* quick ref */
-.tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
-.tcard { border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 3mm 3.5mm; }
+.tgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5mm; }
+.tcard { border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 4mm 5mm 4.5mm; }
+.two.tight { gap: 3.5mm; }
+.nums td { height: 9mm; } .nums th:first-child { width: 58mm; }
+.when td { height: 8mm; } .when th:last-child, .when td:last-child { width: 14mm; }
+.team td { height: 8.5mm; }
+table.when th, table.nums th, table.team th, table.review th { text-align: left; } table.when th:last-child { text-align: center; }
+table.review th:nth-child(1) { width: 50%; } table.review th:nth-child(2) { width: 19mm; }
+.team th:nth-child(1) { width: 42mm; } .team th:nth-child(2) { width: 32mm; }
+.field + .field { margin-top: 5mm; }
 .tc-top { display: flex; justify-content: space-between; align-items: flex-start; height: 13mm; }
 .tc-k { font-weight: 700; font-size: 9pt; }
 .tc-img { width: 17mm; height: 12.75mm; object-fit: contain; }
-.tc-v { font-size: 17pt; font-weight: 800; letter-spacing: -.035em; color: #1f7a52; margin-top: 1mm; }
-.tcard p { margin: 1mm 0 0; font-size: 7.8pt; color: #41464d; }
+.tc-v { font-size: 27pt; font-weight: 800; letter-spacing: -.045em; line-height: 1.05; color: #1f7a52; margin-top: 1.5mm; }
+.tcard p { margin: 1.5mm 0 0; font-size: 8.6pt; color: #41464d; }
 .algrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; }
 .algrid li { border: .25mm solid #d5dbd7; border-radius: 2mm; padding: 2.2mm 1mm; text-align: center; font-size: 7.6pt; font-weight: 600; }
 /* plan */
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 2mm; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
 .flow li { border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 2.5mm; display: flex; flex-direction: column; gap: 1.5mm; }
-.fl-img { width: 100%; height: 22mm; object-fit: contain; }
+.fl-img { width: 100%; height: 18mm; object-fit: contain; }
 .flow b { display: block; font-size: 8.6pt; margin-bottom: 1.2mm; }
 table { border-collapse: collapse; width: 100%; }
 th { background: #eef3ef; font-size: 7.2pt; font-weight: 700; text-align: left; padding: 1.6mm 1.8mm; border: .25mm solid #cfd6d1; vertical-align: bottom; }
@@ -466,7 +509,7 @@ td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; 
 .pcard { display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; border: .25mm solid #d5dbd7; border-radius: 3mm; padding: 3.5mm 4.5mm; }
 .pc-img { width: 34mm; height: 25.5mm; object-fit: contain; }
 .pcard h3 { margin: 0 0 1.5mm; font-size: 11pt; font-weight: 800; letter-spacing: -.02em; }
-.pcard dl { margin: 0; display: grid; grid-template-columns: 30mm 1fr; gap: 1.2mm 3mm; font-size: 8.3pt; }
+.pcard dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 1.2mm 3mm; font-size: 8.3pt; }
 .pcard dt { color: #1f7a52; font-weight: 700; }
 .pcard dd { margin: 0; }
 .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: auto; }
@@ -489,7 +532,7 @@ td { border: .25mm solid #cfd6d1; padding: 1.2mm 1.8mm; vertical-align: middle; 
 .grid th { text-align: center; }
 .grid.small td { height: 7mm; }
 .grid.tall td { height: 19mm; text-align: left; vertical-align: top; }
-.grid.review td { height: 19mm; }
+.grid.review td { height: 29mm; }
 .yn { white-space: nowrap; font-size: 8pt; }
 .warn { background: #fdecea; }
 .clean td { height: 8.6mm; }
@@ -522,8 +565,8 @@ def build_html():
     for t, n in TOC:
         want = t if t != "A filled plan for a café" else "Your HACCP plan: a filled example"
         assert got.get(want) == n or (want in got and min(m for s, m in PAGES if s == want) == n), (t, n, got.get(want))
-    doc = f"""<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>HACCP plan template | Blueroll</title>
-      <meta name="author" content="Blueroll"><style>{CSS}</style></head><body>{''.join(parts)}</body></html>"""
+    doc = typo(f"""<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>HACCP plan template | Blueroll</title>
+      <meta name="author" content="Blueroll"><style>{CSS}</style></head><body>{''.join(parts)}</body></html>""")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "pack.html").write_text(doc, encoding="utf-8")
     return len(parts)
