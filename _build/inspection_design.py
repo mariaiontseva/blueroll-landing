@@ -44,95 +44,13 @@ CITIES = [
      "nyc-restaurant-grade.html", "How to get an A in NYC"),
     ("Los Angeles", [("A", "90&ndash;100"), ("B", "80&ndash;89"), ("C", "70&ndash;79")], "A score out of 100.",
      "la-restaurant-grade.html", "How to get an A in LA"),
-    ("San Francisco", [("90+", "out of 100")], "A score out of 100, published online.",
+    ("San Francisco", [("90+", "out of 100")], "A score out of 100.",
      "sf-restaurant-inspection.html", "How to score 90 or above"),
     ("Chicago", [("Pass", ""), ("Pass with Conditions", ""), ("Fail", "")], "One of three results.",
      "chicago-restaurant-inspection.html", "How to pass in Chicago"),
     ("Seattle", [("Excellent", ""), ("Good", ""), ("Okay", ""), ("Needs to Improve", "")], "A placard at the door.",
      "seattle-restaurant-inspection.html", "How to pass in Seattle"),
 ]
-
-
-INK = "#141414"
-
-ART_DEFS = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
-            '<pattern id="ip-hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-            f'<line x1="0" y1="0" x2="0" y2="3.4" stroke="{INK}" stroke-width=".9" stroke-opacity=".55"/></pattern>'
-            '<filter id="ip-ink" x="-5%" y="-5%" width="110%" height="110%">'
-            '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>'
-            '<feDisplacementMap in="SourceGraphic" scale=".7"/></filter></defs></svg>')
-
-
-def _card(x, y, w, h, rot, top, sub, best, top_size=30):
-    """One printed grade card: hatched shadow, ink frame, big grade and its range."""
-    cx, cy = x + w / 2, y + h / 2
-    fill, txt, subc = (INK, "#fff", "rgba(255,255,255,.78)") if best else ("#fff", INK, "#3d3d3d")
-    return (f'<g transform="rotate({rot} {cx} {cy})">'
-            f'<rect x="{x+3}" y="{y+4}" width="{w}" height="{h}" rx="5" fill="url(#ip-hatch)"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{fill}" stroke="{INK}" stroke-width="1.8" filter="url(#ip-ink)"/>'
-            f'<text x="{cx}" y="{y+h*.56}" text-anchor="middle" font-size="{top_size}" font-weight="800" fill="{txt}" letter-spacing="-1">{top}</text>'
-            f'<text x="{cx}" y="{y+h-9}" text-anchor="middle" font-size="11.5" font-weight="600" fill="{subc}">{sub}</text></g>')
-
-
-def _stamp(x, y, w, rot, label, best):
-    h = 26
-    cx, cy = x + w / 2, y + h / 2
-    fill, txt = (INK, "#fff") if best else ("#fff", INK)
-    return (f'<g transform="rotate({rot} {cx} {cy})">'
-            f'<rect x="{x+3}" y="{y+4}" width="{w}" height="{h}" rx="4" fill="url(#ip-hatch)"/>'
-            f'<g filter="url(#ip-ink)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{fill}" stroke="{INK}" stroke-width="2"/>'
-            f'<rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" rx="2.5" fill="none" stroke="{txt}" stroke-width=".8" stroke-opacity=".9"/></g>'
-            f'<text x="{cx}" y="{y+17.4}" text-anchor="middle" font-size="12" font-weight="800" fill="{txt}">{label}</text></g>')
-
-
-def _face(cx, cy, mouth, label, best):
-    r = 17
-    fill, line = (INK, "#fff") if best else ("#fff", INK)
-    m = {
-        "grin": f'<path d="M{cx-9} {cy+2} Q{cx} {cy+13} {cx+9} {cy+2} Z" fill="{line}"/>',
-        "smile": f'<path d="M{cx-7.5} {cy+4} Q{cx} {cy+10} {cx+7.5} {cy+4}" fill="none" stroke="{line}" stroke-width="2" stroke-linecap="round"/>',
-        "flat": f'<path d="M{cx-7} {cy+6} L{cx+7} {cy+6}" stroke="{line}" stroke-width="2" stroke-linecap="round"/>',
-        "grimace": (f'<rect x="{cx-8}" y="{cy+3}" width="16" height="7" rx="2" fill="#fff" stroke="{line}" stroke-width="1.7"/>'
-                    f'<path d="M{cx-8} {cy+6.5} H{cx+8} M{cx-3} {cy+3} V{cy+10} M{cx+3} {cy+3} V{cy+10}" stroke="{line}" stroke-width="1"/>'),
-    }[mouth]
-    eyes = (f'<circle cx="{cx-5.5}" cy="{cy-4}" r="1.9" fill="{line}"/>'
-            f'<circle cx="{cx+5.5}" cy="{cy-4}" r="1.9" fill="{line}"/>')
-    return (f'<circle cx="{cx+2.5}" cy="{cy+3.5}" r="{r}" fill="url(#ip-hatch)"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{INK}" stroke-width="1.8" filter="url(#ip-ink)"/>'
-            f'{eyes}{m}'
-            f'<text x="{cx}" y="{cy+r+15}" text-anchor="middle" font-size="12" font-weight="700" fill="{INK}">{label}</text>')
-
-
-def city_art(city):
-    """Black-and-white drawing of how the city shows its result: grade cards, a circled score, stamps or faces."""
-    if city in ("New York City", "Los Angeles"):
-        ranges = {"New York City": ["0&ndash;13", "14&ndash;27", "28+"],
-                  "Los Angeles": ["90&ndash;100", "80&ndash;89", "70&ndash;79"]}[city]
-        label = {"New York City": "Grade A for 0 to 13 violation points, B for 14 to 27, C for 28 or more",
-                 "Los Angeles": "Grade A for a score of 90 to 100, B for 80 to 89, C for 70 to 79"}[city]
-        body = "".join(_card(4 + i * 61, 18 + (0, 6, 3)[i], 52, 70, (-4, 2, -1.5)[i], g, ranges[i], i == 0)
-                       for i, g in enumerate("ABC"))
-    elif city == "San Francisco":
-        label = "A score of 90 or above out of 100 on the inspection report"
-        lines = "".join(f'<path d="M40 {28 + i * 11} H{78 if i % 2 else 88}" stroke="{INK}" stroke-width="1.6" stroke-opacity=".35"/>'
-                        for i in range(7))
-        body = (f'<g transform="rotate(-3 94 62)">'
-                f'<rect x="33" y="14" width="126" height="100" rx="3" fill="url(#ip-hatch)" transform="translate(3 4)"/>'
-                f'<rect x="30" y="12" width="126" height="100" rx="3" fill="#fff" stroke="{INK}" stroke-width="1.8" filter="url(#ip-ink)"/>'
-                f'{lines}'
-                f'<text x="124" y="65" text-anchor="middle" font-size="22" font-weight="800" fill="{INK}" letter-spacing="-.5">90+</text>'
-                f'<path d="M96 50 C100 33 152 33 154 55 C156 76 103 82 95 63 C92 55 100 41 121 38" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linecap="round" filter="url(#ip-ink)"/>'
-                f'<text x="124" y="94" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3d3d3d">out of 100</text></g>')
-    elif city == "Chicago":
-        label = "One of three results: Pass, Pass with Conditions, or Fail"
-        body = (_stamp(10, 14, 62, -5, "Pass", True)
-                + _stamp(18, 52, 152, 2, "Pass with Conditions", False)
-                + _stamp(96, 90, 58, -3, "Fail", False))
-    else:
-        label = "A placard with a face: Excellent, Good, Okay or Needs to Improve"
-        body = (_face(46, 22, "grin", "Excellent", True) + _face(137, 22, "smile", "Good", False)
-                + _face(46, 84, "flat", "Okay", False) + _face(137, 84, "grimace", "Needs to Improve", False))
-    return f'<svg class="ip-art" viewBox="0 0 188 128" role="img" aria-label="{label}">{body}</svg>'
 
 CSS = """
 <style>
@@ -178,9 +96,13 @@ CSS = """
 .ip-sheet figcaption { font-size: 13.5px; color: var(--mut); margin-top: 18px; }
 .ip-cities { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .ip-city { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; display: flex; flex-direction: column; }
-.ip-city h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; color: var(--ink); }
-.ip-art { display: block; width: 100%; max-width: 188px; height: auto; margin: 2px auto 18px; overflow: visible; }
-.ip-art text { font-family: inherit; font-variant-numeric: tabular-nums; }
+.ip-city h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+.ip-scale { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
+.ip-scale > span { display: inline-flex; flex-direction: column; justify-content: center; min-width: 38px; border-radius: 10px; padding: 6px 8px; background: #eef6f1; color: var(--leaf); font-weight: 800; font-size: 15px; line-height: 1.15; }
+.ip-scale > span small { font-size: 11.5px; font-weight: 600; color: #4d7a63; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.ip-scale > span:first-child { background: var(--leaf); color: #fff; }
+.ip-scale > span:first-child small { color: rgba(255,255,255,.75); }
+.ip-scale.words > span { font-size: 13px; font-weight: 700; min-width: 0; }
 .ip-city p { font-size: 14px; color: var(--mut); line-height: 1.5; margin: 0 0 14px; }
 .ip-city a { margin-top: auto; font-size: 14px; font-weight: 700; text-decoration: none; }
 .ip-city a:hover { text-decoration: underline; }
@@ -224,7 +146,6 @@ CSS = """
   .ip-sec { margin-top: 72px; }
   .ip-sec h2 { font-size: 29px; }
   .ip-risks, .ip-cities { grid-template-columns: 1fr; }
-  .ip-art { max-width: 224px; margin-bottom: 14px; }
   .ip-risk img { max-width: 260px; }
   .ip-route { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 18px; }
   .ip-route::before { display: none; }
@@ -286,9 +207,7 @@ def typo(h):
         for w in KEEP:
             t = t.replace(w, f'<span style="white-space: nowrap">{w}</span>')
         return ">" + t + "<"
-    # SVG text can't hold HTML spans, so drawings are left as they are
-    parts = re.split(r"(<svg\b.*?</svg>)", h, flags=re.S)
-    return "".join(x if x.startswith("<svg") else re.sub(r">([^<>]+)<", fix, x) for x in parts)
+    return re.sub(r">([^<>]+)<", fix, h)
 
 
 def balanced_div(s, start):
@@ -347,9 +266,14 @@ def apply(path, faq, sources, pages_n=3):
     route = "".join(f"<li><span>{i}</span>{stop}</li>" for i, stop in enumerate(ROUTE, 1))
     steps = "".join(f"<li>{t}</li>" for t in STEPS)
 
+    def scale(chips):
+        words = all(not sub for _, sub in chips)
+        inner = "".join(f"<span>{top}{f'<small>{sub}</small>' if sub else ''}</span>" for top, sub in chips)
+        return f'<div class="ip-scale{" words" if words else ""}">{inner}</div>'
+
     cities = "".join(f"""
-    <li class="ip-city">{city_art(city)}<h3>{city}</h3><p>{line}</p><a href="/{href}">{link}</a></li>"""
-        for city, _chips, line, href, link in CITIES)
+    <li class="ip-city"><h3>{city}</h3>{scale(chips)}<p>{line}</p><a href="/{href}">{link}</a></li>"""
+        for city, chips, line, href, link in CITIES)
     faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary><h3>{q}</h3></summary><p>{a_}</p></details>"
                        for i, (q, a_) in enumerate(faq))
     src_html = ", ".join(f'<a href="{u}">{t}</a> ({who})' for t, u, who in sources)
@@ -391,7 +315,7 @@ def apply(path, faq, sources, pages_n=3):
 
 <section class="ip-sec" aria-labelledby="ip-cities">
   <h2 id="ip-cities">How your city scores</h2>
-  {ART_DEFS}<ul class="ip-cities">{cities}
+  <ul class="ip-cities">{cities}
   </ul>
   <p class="ip-note">Your state or county may have adopted a different edition of the Food Code, and its rules come first.</p>
 </section>
