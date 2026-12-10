@@ -3,6 +3,7 @@
 <head>
 <meta name="br-hotjar" content="on">
 <meta charset="UTF-8">
+<meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/cookies.js?v=4"></script>
 <script>
@@ -13,181 +14,27 @@
 </script>
 <script src="/geo-analytics.js" defer></script>
 <link rel="canonical" href="https://blueroll.app/audit/allergens.html">
-<title>Restaurant Allergen Audit — Free EHO Readiness Check | Blueroll</title>
-<meta name="description" content="A 5-minute self-audit of how your kitchen handles the 14 allergens — matrix, staff knowledge, front-of-house answers. Free, no email. Built for UK restaurants.">
+<title>Allergens Self-Audit: Free SFBB Kitchen Check | Blueroll</title>
+<meta name="description" content="A free 11-question allergens self-audit for UK food businesses, based on SFBB (CookSafe in Scotland). See your score and fixes on the page; download the PDF action plan.">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blueroll.app/audit/allergens.html">
-<meta property="og:title" content="Restaurant Allergen Audit — Free EHO Readiness Check | Blueroll">
-<meta property="og:description" content="A 5-minute self-audit of how your kitchen handles the 14 allergens — matrix, staff knowledge, front-of-house answers. Free, no email. Built for UK restaurants.">
+<meta property="og:title" content="Allergens Self-Audit: Free SFBB Kitchen Check | Blueroll">
+<meta property="og:description" content="A free 11-question allergens self-audit for UK food businesses, based on SFBB (CookSafe in Scotland). See your score and fixes on the page; download the PDF action plan.">
 <meta property="og:image" content="https://blueroll.app/og-image.png">
+<meta property="og:site_name" content="Blueroll">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Allergens Self-Audit: Free SFBB Kitchen Check | Blueroll">
+<meta name="twitter:description" content="A free 11-question allergens self-audit for UK food businesses, based on SFBB (CookSafe in Scotland). See your score and fixes on the page; download the PDF action plan.">
+<meta name="twitter:image" content="https://blueroll.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* ============ base ============ */
-* { box-sizing: border-box; }
-body { margin: 0; background: #f6f7f8; color: #16181d; font-family: 'Geist', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: #1f7a52; text-decoration: none; }
-a:hover { color: #1f9d63; }
-img { max-width: 100%; }
-
-/* ============ keyframes (from design) ============ */
-@keyframes fg-cycle { 0%, 12% { opacity: 0; transform: translateY(4px); } 22%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes fg-tick { 0%, 15% { transform: scale(0); opacity: 0; } 26%, 90% { transform: scale(1); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
-@keyframes fg-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(210,69,63,.45); } 60% { box-shadow: 0 0 0 6px rgba(210,69,63,0); } }
-@keyframes fg-pulse-a { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,138,26,.5); } 60% { box-shadow: 0 0 0 6px rgba(217,138,26,0); } }
-@keyframes fg-fill { 0%, 12% { width: 6%; } 68%, 100% { width: 86%; } }
-@keyframes fg-shimmer { 0%, 10% { transform: translateX(-120%); } 55%, 100% { transform: translateX(240%); } }
-@keyframes pageIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes heroBlob { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(34px, -26px) scale(1.14); } }
-@keyframes heroBlob2 { 0%, 100% { transform: translate(0, 0) scale(1.1); } 50% { transform: translate(-30px, 22px) scale(1); } }
-@keyframes heroChip { 0%, 6% { opacity: 0; transform: translateY(30px); } 16%, 74% { opacity: .55; } 92%, 100% { opacity: 0; transform: translateY(-36px); } }
-@keyframes flowDot { 0%, 6% { top: 40px; opacity: 0; } 10% { opacity: 1; } 30%, 38% { top: 152px; } 58%, 66% { top: 264px; opacity: 1; } 74%, 100% { top: 264px; opacity: 0; } }
-@keyframes flowPing { 0%, 4% { box-shadow: 0 0 0 0 rgba(31,157,99,0); } 10% { box-shadow: 0 0 0 9px rgba(31,157,99,.2); } 18%, 100% { box-shadow: 0 0 0 0 rgba(31,157,99,0); } }
-@keyframes logoMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes ctaProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes ctaNode { from { background: #0f2b1e; border-color: rgba(255,255,255,.25); box-shadow: none; } to { background: #1f9d63; border-color: #1f9d63; box-shadow: 0 0 14px rgba(31,157,99,.5); } }
-.cta-live .cta-node { animation-play-state: running !important; }
-@media (prefers-reduced-motion: reduce) {
-  .cta-node { animation-duration: 0s !important; animation-delay: 0s !important; }
-  .hero-chip, [data-hero-blob] { animation: none !important; }
-}
-
-/* ============ interactive classes (design hover states) ============ */
-.navlink { color: #41464d; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-.navlink:hover { color: #16181d; }
-.dd { position: relative; height: 100%; display: flex; align-items: center; }
-.dd-menu { display: none; position: absolute; top: 50px; left: -8px; background: #fff; border: 1px solid #e7e9ec; border-radius: 14px; box-shadow: 0 16px 40px -20px rgba(16,24,40,.3); padding: 8px; cursor: default; z-index: 60; }
-.dd:hover .dd-menu, .dd:focus-within .dd-menu { display: block; }
-.dd-menu.dd-grid { width: 596px; display: none; }
-.dd:hover .dd-menu.dd-grid, .dd:focus-within .dd-menu.dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-.dd-item { display: flex; align-items: flex-start; gap: 11px; padding: 9px 10px; border-radius: 10px; }
-.dd-item:hover { background: #f4f8f5; }
-.dd-icon { width: 32px; height: 32px; border-radius: 9px; background: #eef6f1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.dd-title { display: block; font-size: 13.5px; font-weight: 600; color: #16181d; }
-.dd-sub { display: block; font-size: 12px; color: #7c828b; line-height: 1.4; margin-top: 1px; }
-.tag-new { background: #eaf4ee; color: #1f7a52; font-size: 9.5px; font-weight: 700; border-radius: 20px; padding: 1px 6px; font-family: 'Geist Mono', monospace; }
-.btn-green { background: #1f9d63; color: #fff; font-weight: 600; border-radius: 8px; white-space: nowrap; }
-.btn-green:hover { background: #1c8e5a; color: #fff; }
-.btn-cta-final:hover { background: #24ab6d !important; color: #fff; }
-.ghost-btn { border: 1px solid rgba(255,255,255,.22); color: #fff; }
-.ghost-btn:hover { border-color: rgba(255,255,255,.55); color: #fff; }
-.aud-card { color: #16181d; display: flex; flex-direction: column; background: #fff; border: 1px solid #e7e9ec; border-radius: 20px; padding: 26px 28px; box-shadow: 0 1px 2px rgba(16,24,40,.03); transition: border-color .15s, box-shadow .15s, transform .15s; }
-.aud-card:hover { color: #16181d; border-color: #bfe0cd; box-shadow: 0 20px 44px -28px rgba(31,122,82,.35); transform: translateY(-2px); }
-.feat-card { background: #fff; border: 1px solid #e7e9ec; border-radius: 18px; color: #16181d; box-shadow: 0 1px 2px rgba(16,24,40,.03); transition: border-color .18s; padding: 26px 28px; display: flex; flex-direction: column; }
-.feat-card:hover { border-color: #c9cfd6; color: #16181d; }
-a:hover .feat-arrow { transform: translateX(4px); }
-.feat-arrow { display: inline-block; transition: transform .2s; }
-.text-cta { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: #1f7a52; }
-.text-cta:hover { color: #1f9d63; }
-.foot-link { color: #9aa0a8; }
-.foot-link:hover { color: #fff; }
-.faq-q { display: flex; align-items: center; gap: 18px; padding: 19px 0; cursor: pointer; user-select: none; }
-.faq-q:hover { color: #1f7a52; }
-.faq-chev { width: 27px; height: 27px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .2s, background .2s; background: #f1f2f4; color: #5c626b; }
-.faq-item.open .faq-chev { background: #1f9d63; color: #fff; transform: rotate(180deg); }
-.faq-a { display: grid; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1); grid-template-rows: 0fr; }
-.faq-item.open .faq-a { grid-template-rows: 1fr; }
-.faq-a > div { overflow: hidden; }
-.faq-a p { font-size: 14px; color: #5c626b; line-height: 1.65; margin: -6px 0 0; padding: 0 45px 20px 0; text-wrap: pretty; transition: opacity .32s; opacity: 0; }
-.faq-item.open .faq-a p { opacity: 1; }
-.hero-chip { display: inline-flex; }
-
-/* ============ mobile (макетов нет — адаптация по здравому смыслу) ============ */
-.nav-burger { display: none; background: none; border: none; padding: 8px; margin-left: auto; cursor: pointer; color: #16181d; }
-.mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: #fff; z-index: 49; overflow-y: auto; padding: 8px 24px 40px; }
-.mobile-menu.open { display: block; }
-.mm-group { border-bottom: 1px solid #eef0f2; padding: 14px 0; }
-.mm-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #8a9099; text-transform: uppercase; margin-bottom: 6px; }
-.mm-link { display: flex; align-items: center; gap: 8px; padding: 9px 0; font-size: 15px; font-weight: 600; color: #16181d; }
-.mm-cta { display: block; text-align: center; margin-top: 18px; padding: 13px; font-size: 15px; }
-body.mm-lock { overflow: hidden; }
-@media (max-width: 960px) {
-  .nav-links { display: none !important; }
-  .nav-signin { display: none !important; }
-  .nav-burger { display: inline-flex; }
-  h1.hero-h1 { font-size: 44px !important; }
-  .hero-sub { font-size: 16.5px !important; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr !important; }
-  .feat-wide { grid-column: span 1 !important; grid-template-columns: 1fr !important; }
-  .case-grid { grid-template-columns: 1fr !important; }
-  .case-photo { min-height: 300px !important; }
-  .mobile-grid { grid-template-columns: 1fr !important; }
-  .pricing-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
-  .pricing-grid > div { border-left: none !important; padding-left: 0 !important; }
-  .footer-grid { grid-template-columns: 1fr 1fr !important; }
-  .cta-panel { padding: 44px 24px !important; }
-  .cta-panel h2 { font-size: 32px !important; }
-  .cta-timeline-labels { font-size: 10.5px !important; }
-  .cta-timeline .cta-tl-label { font-size: 10.5px !important; white-space: normal !important; }
-  .phone-float { display: none !important; }
-  .hero-chips { display: none; }
-}
-</style>
-<style>
-@keyframes qIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.q-card { background: #fff; border: 1px solid #e7e9ec; border-radius: 20px; padding: 34px 36px; margin-top: 16px; box-shadow: 0 1px 2px rgba(16,24,40,.03); animation: qIn .35s cubic-bezier(.2,.8,.2,1); }
-.q-opt { border: 1.5px solid #e2e4e8; background: #fafbfb; border-radius: 12px; padding: 14px 18px; font-size: 14.5px; font-weight: 600; color: #16181d; cursor: pointer; font-family: 'Geist', sans-serif; text-align: left; line-height: 1.45; transition: border-color .15s, background .15s; width: 100%; }
-.q-opt:hover { border-color: #1f9d63; background: #f5faf7; }
-.q-back { border: none; background: none; cursor: pointer; font-size: 13px; font-weight: 600; color: #8a9099; font-family: 'Geist', sans-serif; padding: 0; }
-.q-back:hover { color: #41464d; }
-.r-print { border: none; cursor: pointer; background: #16181d; color: #fff; font-size: 13.5px; font-weight: 600; font-family: 'Geist', sans-serif; border-radius: 9px; padding: 11px 22px; }
-.r-print:hover { background: #2a2e35; }
-.r-retake { border: 1px solid #e2e4e8; cursor: pointer; background: #fff; color: #16181d; font-size: 13.5px; font-weight: 600; font-family: 'Geist', sans-serif; border-radius: 9px; padding: 11px 22px; }
-.r-retake:hover { border-color: #1f9d63; }
-@media print { .no-print { display: none !important; } }
-</style>
+<link rel="stylesheet" href="/audit/audit.css?v=20261206">
 <link rel="stylesheet" href="/site-footer.css?v=20260813">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blueroll", "item": "https://blueroll.app/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://blueroll.app/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Self-Audit", "item": "https://blueroll.app/audit/"}, {"@type": "ListItem", "position": 4, "name": "Restaurant Allergen Audit", "item": "https://blueroll.app/audit/allergens.html"}]}</script>
-<style id="br-mobile-fix">
-@media (max-width: 960px) {
-  div[style*="grid-template-columns:"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
-  div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
-  div[style*="grid-template-columns: repeat(4, 1fr)"][style*="font-size"] { grid-template-columns: repeat(2, 1fr) !important; }
-  div[style*="grid-template-columns: 1fr 1.05fr"], div[style*="grid-template-columns: 1.05fr 1fr"],
-  div[style*="grid-template-columns: 1fr 1.1fr"], div[style*="grid-template-columns: 1.1fr 1fr"],
-  div[style*="grid-template-columns: 1fr 1.2fr"], div[style*="grid-template-columns: 1.35fr 1fr"],
-  div[style*="grid-template-columns: 1fr 1fr;"] { grid-template-columns: 1fr !important; gap: 28px !important; }
-  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; row-gap: 24px; }
-  div[style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; gap: 24px !important; }
-  div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
-  div[style*="max-width: 780px"] > span[style*="position: absolute"] { display: none !important; }
-  span[style*="white-space: nowrap"], div[style*="white-space: nowrap"] { white-space: normal !important; }
-  div[style*="justify-content: center"][style*="gap: 12px"] > a.btn-green { flex-basis: 100%; justify-content: center; text-align: center; }
-  div[style*="justify-content: center"][style*="gap: 12px"] > span[style*="width: 1px"] { display: none; }
-  div[style*="padding: 64px 56px"] { padding: 44px 22px !important; }
-  div[style*="padding: 56px;"] { padding: 40px 22px !important; }
-  div[style*="padding: 48px 52px"] { padding: 28px 20px !important; }
-  div[style*="border-radius: 20px; padding: 40px"] { padding: 22px !important; }
-  div[style*="border-radius: 20px; padding: 44px"] { padding: 22px !important; }
-  div[style*="max-width: 250px"][style*="margin-left: auto"] { margin: 0 auto !important; }
-  html, body { overflow-x: clip; }
-  a[href="#hero-demo"], a[href="/#hero-demo"] { display: none !important; }
-  input, select, textarea { font-size: 16px !important; }
-  /* тап-таргеты: ссылки футера, крошек и текстовые CTA */
-  .foot-link { display: inline-block; padding: 8px 0; }
-  a[href$="trail-alternative.html"], a[href$="tools.html"], a[href="/audit/"] { display: inline-block; padding: 8px 2px; }
-  .text-cta { padding: 8px 0; }
-  div[style*="margin: 22px auto 0"] a { display: inline-block; padding: 8px 2px; }
-  div[style*="background: #14161b"] a { display: inline-block; padding: 6px 0; }
-  div[style*="grid-template-columns"] > div:has(h2) { order: -1; }
-  div[style*="grid-template-columns"] > div:has(h1) { order: -1; }
-  table, table.compare { display: block !important; max-width: 100% !important; width: 100%; overflow-x: auto; }
-  h1 { font-size: 38px !important; }
-  h2 { font-size: 28px !important; }
-  /* кейс-стади: низ */
-  .case-grid > div:last-child { padding: 26px 20px 30px !important; }
-  .case-photo { min-height: 260px !important; }
-  .case-grid div[style*="font-size: 23px"] { font-size: 19px !important; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] { grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] > div { padding: 16px 4px 0 !important; border-left: none !important; text-align: center; }
-  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] > div > div { white-space: normal !important; }
-}
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Blueroll","item":"https://blueroll.app/"},{"@type":"ListItem","position":2,"name":"Free Tools","item":"https://blueroll.app/tools.html"},{"@type":"ListItem","position":3,"name":"Self-Audit","item":"https://blueroll.app/audit/"},{"@type":"ListItem","position":4,"name":"Allergens","item":"https://blueroll.app/audit/allergens.html"}]}</script>
 <link rel="stylesheet" href="/site-header-v3.css?v=20261130c">
 <script src="/site-header-v3.js?v=20261130c" defer></script>
 </head>
@@ -296,60 +143,100 @@ body.mm-lock { overflow: hidden; }
   </div>
   <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>
 </div>
-<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li><a href="/tools.html">Free Tools</a></li><li><a href="/audit/">Self-Audit</a></li><li aria-current="page">Restaurant Allergen Audit</li></ol></div>
+<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li><a href="/tools.html">Free Tools</a></li><li><a href="/audit/">Self-Audit</a></li><li aria-current="page">Allergens</li></ol></div>
 
-
-
-
-<div id="quiz-view">
-  <div style="max-width: 680px; margin: 56px auto 0; padding: 0 24px; text-align: center;">
-    <div style="display: inline-flex; align-items: center; gap: 7px; background: #eaf4ee; color: #1f7a52; font-size: 12.5px; font-weight: 700; border-radius: 20px; padding: 5px 14px;">Self-audit · Allergens</div>
-    <h1 style="font-size: 34px; line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; margin: 16px auto 0; text-wrap: balance;">Could your team survive an allergen question tonight?</h1>
+<main class="aud" id="main">
+<section class="aud-hero">
+  <div class="inner">
+    <p class="aud-eyebrow">Free self-audit · 11 questions · about 4 minutes</p>
+    <h1>Allergens self-audit</h1>
+    <p class="lede">By law you must give customers accurate information about the 14 allergens in the food and drink you serve, and handle allergens safely in the kitchen. These questions follow the allergen safe methods in SFBB and the FSA allergen guidance.</p>
+    <p class="lede" style="font-size:15px"><span data-nation-text="ew">Based on SFBB: Food hypersensitivity and Managing food allergen information, from the FSA's Safer Food, Better Business for caterers.</span><span data-nation-text="sc" hidden>Based on CookSafe: Allergen Management, from Food Standards Scotland's CookSafe manual.</span></p>
   </div>
-  <div style="max-width: 640px; margin: 32px auto 0; padding: 0 24px 96px;">
-    <div style="display: flex; align-items: center; gap: 14px;">
-      <div style="flex: 1; height: 6px; background: #e7e9ec; border-radius: 6px; overflow: hidden;"><div id="q-progress" style="height: 100%; border-radius: 6px; background: linear-gradient(90deg, #1f9d63, #3fbf82); transition: width .35s cubic-bezier(.2,.8,.2,1); width: 0%;"></div></div>
-      <span id="q-progress-label" style="font-size: 12px; color: #8a9099; font-family: 'Geist Mono', monospace; white-space: nowrap;"></span>
-    </div>
-    <div class="q-card" id="q-card">
-      <div id="q-name" style="font-size: 11px; letter-spacing: .1em; color: #1f7a52; font-family: 'Geist Mono', monospace; font-weight: 600; text-transform: uppercase;"></div>
-      <div id="q-text" style="font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.45; margin-top: 10px; text-wrap: pretty;"></div>
-      <div id="q-options" style="display: flex; flex-direction: column; gap: 9px; margin-top: 22px;"></div>
-      <div id="q-back-wrap" style="margin-top: 20px; display: none;"><button class="q-back" id="q-back">← Previous question</button></div>
-    </div>
-    <div style="text-align: center; font-size: 12.5px; color: #9aa0a8; margin-top: 16px;">Nothing is stored or emailed — the audit runs in your browser. <a href="/audit/">All audits</a></div>
-  </div>
-</div>
+</section>
 
-<div id="result-view" style="display: none;">
-  <div style="max-width: 680px; margin: 56px auto 0; padding: 0 24px 96px;">
-    <div style="background: #fff; border: 1px solid #e7e9ec; border-radius: 22px; padding: 44px 40px; box-shadow: 0 1px 2px rgba(16,24,40,.03); text-align: center;">
-      <svg width="120" height="120" viewBox="0 0 120 120" style="display: block; margin: 0 auto;">
-        <circle cx="60" cy="60" r="50" fill="none" stroke="#eef0f2" stroke-width="10"></circle>
-        <circle id="r-ring" cx="60" cy="60" r="50" fill="none" stroke="#1f9d63" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 314" transform="rotate(-90 60 60)"></circle>
-        <text x="60" y="64" text-anchor="middle" font-size="26" font-weight="800" fill="#16181d" font-family="Geist, sans-serif"><tspan id="r-score">0</tspan><tspan font-size="13" fill="#9aa0a8" font-weight="600">/10</tspan></text>
-      </svg>
-      <div id="r-band" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13.5px; font-weight: 700; border-radius: 20px; padding: 6px 16px;"></div>
-      <p id="r-summary" style="font-size: 14.5px; color: #5c626b; line-height: 1.6; margin: 14px auto 0; max-width: 440px; text-wrap: pretty;"></p>
-      <div class="no-print" style="display: flex; justify-content: center; gap: 10px; margin-top: 24px; flex-wrap: wrap;">
-        <button class="r-print" id="r-print">Print the report</button>
-        <button class="r-retake" id="r-retake">Retake the audit</button>
-      </div>
+<section class="aud-tool" aria-label="Allergens audit">
+  <div class="narrow">
+    <div id="br-audit" data-mode="section" data-section="allergens"><noscript><div class="aq-card"><p>The audit needs JavaScript to run. The questions and sources are listed below.</p></div></noscript></div>
+  </div>
+</section>
+
+<section class="aud-band alt" aria-labelledby="aud-topics-h">
+  <div class="inner">
+    <h2 id="aud-topics-h">What this audit covers</h2>
+    <p class="intro">The 14 allergens, written allergen information, menu and recipe changes, staff training, PPDS labels, phone and online orders and free-from claims.</p>
+    <ol class="aud-topics">
+      <li><b>Written allergen information.</b> Do you have accurate, written allergen information for every dish and drink, covering all 14 allergens, including sauces, dressings, oils, glazes and garnishes?</li>
+      <li><b>How customers get the information.</b> Can customers get allergen information easily: in writing (menu, chalkboard, matrix), or by asking staff with a clear sign telling them to ask?</li>
+      <li><b>Menu and recipe changes.</b> When a recipe, menu item or product changes, do you update the allergen information before the dish is served?</li>
+      <li><b>Substitutes and deliveries.</b> When a delivery brings a different product or you have to substitute an ingredient, do you check its label for allergens before using it?</li>
+      <li><b>Staff training on allergens.</b> Have all staff, front of house included, been trained on allergens, and do they know where the allergen information is kept and how to answer a question?</li>
+      <li><b>Allergy orders from table to kitchen.</b> When a customer tells you about an allergy, is it passed to the kitchen clearly, and is the right dish taken to the right person?</li>
+      <li><b>Labelled containers.</b> Are ingredients kept in their original packaging or in labelled, closed containers, so allergen information is not lost when food is decanted?</li>
+      <li><b>PPDS labels (Natasha's Law).</b> If you sell food you pack on the premises before it is ordered (such as sandwiches or salads in a grab-and-go fridge), does each pack show the name of the food and a full ingredients list with allergens emphasised? (Answer Yes if you do not sell PPDS food.)</li>
+      <li><b>Phone and online orders.</b> If you take orders by phone or online, do customers get allergen information before they order and again when the food is delivered, with allergy orders clearly labelled? (Answer Yes if you do not take remote orders.)</li>
+      <li><b>Free-from and gluten-free claims.</b> Do you only call dishes &quot;free from&quot; or &quot;gluten-free&quot; when you control the ingredients and can rule out cross-contamination, and tell customers when you cannot?</li>
+      <li><b>If a customer has a reaction.</b> Do staff know what to do if a customer has a severe allergic reaction: call 999, say it could be anaphylaxis, do not move them, and help them use their adrenaline auto-injector if they have one?</li>
+    </ol>
+  </div>
+</section>
+
+<section class="aud-band" aria-labelledby="aud-score-h">
+  <div class="inner">
+    <h2 id="aud-score-h">How the score works</h2>
+    <p class="intro">Yes scores 2 points, Partly 1 and No 0. Your fixes are sorted with direct food safety risks first. Each gap is linked to the part of the inspection it affects most:</p>
+    <div class="aud-elements">
+      <div><b>Hygienic food handling</b>how food is prepared, cooked, reheated, cooled and stored.</div>
+      <div><b>Cleanliness and condition of the premises</b>cleanliness, layout, lighting, ventilation, pest control and other facilities.</div>
+      <div><b>Confidence in management</b>the processes, training and systems that keep standards up.</div>
     </div>
-    <div id="r-gaps-block" style="display: none;">
-      <h2 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 40px 0 0;">Your gaps — what the inspector sees</h2>
-      <div id="r-gaps" style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;"></div>
-    </div>
-    <div class="no-print" style="position: relative; background: linear-gradient(105deg, #14382a, #0f2b1e 55%, #0a1f15); border-radius: 20px; padding: 36px 38px; color: #fff; overflow: hidden; margin-top: 40px;">
-      <span aria-hidden="true" style="position: absolute; top: 50%; right: -16px; transform: translateY(-52%); font-size: 200px; font-weight: 800; line-height: 1; color: rgba(255,255,255,.045); user-select: none; pointer-events: none;">5</span>
-      <div style="position: relative;">
-        <div style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em;">Want the gaps closed for you?</div>
-        <p style="font-size: 13.5px; color: rgba(255,255,255,.6); line-height: 1.6; margin: 8px 0 0; max-width: 420px; text-wrap: pretty;">Blueroll auto-generates HACCP plans, allergen matrices, temperature logs and cleaning schedules — everything this audit flags. £24.99/site/month after a 14-day free trial.</p>
-        <a href="/" class="btn-green btn-cta-final" style="display: inline-block; margin-top: 18px; font-size: 14px; font-weight: 700; padding: 11px 22px;">Try Blueroll free →</a>
-      </div>
+    <p class="intro"><span data-nation-text="ew">The score is an estimate from your own answers, not an official inspection, and it cannot predict your food hygiene rating. Ratings run from 0 to 5 and are given by a food safety officer from your local council. Display of the rating is required by law in Wales and Northern Ireland and voluntary in England.</span><span data-nation-text="sc" hidden>The score is an estimate from your own answers, not an official inspection, and it cannot predict your result. In Scotland, a food safety officer from your local authority gives a Food Hygiene Information Scheme result: Pass or Improvement Required.</span></p>
+  </div>
+</section>
+
+<section class="aud-band" aria-labelledby="aud-cta-h">
+  <div class="inner">
+    <div class="aud-cta">
+      <h2 id="aud-cta-h">Keep the checks going every day</h2>
+      <p>A self-audit shows where you stand today. Blueroll puts your opening and closing checks, temperature logs, cleaning schedule and allergen matrix on your team's phones, so the records an officer asks for are filled in as you work.</p>
+      <a href="https://app.blueroll.app/onboarding" class="aq-btn" data-cta-location="audit">Start for free</a>
     </div>
   </div>
-</div>
+</section>
+
+<section class="aud-band alt" aria-labelledby="aud-more-h">
+  <div class="inner">
+    <h2 id="aud-more-h">Other self-audits</h2>
+    <div class="aud-more"><a href="/audit/">Full mock inspection (40 questions)</a><a href="/audit/cross-contamination.html">Cross-contamination</a><a href="/audit/cleaning.html">Cleaning</a><a href="/audit/chilling.html">Chilling</a><a href="/audit/cooking.html">Cooking</a><a href="/audit/management.html">Management</a><a href="/audit/documents.html">Documents and records</a></div>
+  </div>
+</section>
+
+<section class="aud-band alt aud-sources" aria-labelledby="aud-sources-h">
+  <div class="inner">
+    <h2 id="aud-sources-h">Sources</h2>
+    <p>Every question is based on official guidance. Where the guidance says something is required by law, the audit says so; everything else is official guidance or good practice.</p>
+    <h3 style="margin-top:18px">England, Wales and Northern Ireland</h3>
+    <ul>
+      <li><a href="https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses" rel="noopener">FSA, Allergen guidance for food businesses</a>: Sections 2 and 5.1: 14 allergens, allergen ingredient recording; Section 3.5: Non-prepacked (loose) foods; Section 5.1; Section 1; Sections 5.1 and 5.2; Section 3.4; Section 4.2: Food delivery and takeaway food; Section 3.6: Free-from, gluten-free and vegan claims</li>
+      <li><a href="https://www.gov.uk/government/publications/safer-food-better-business-for-caterers" rel="noopener">FSA, Safer food, better business for caterers (full pack)</a>: Management: Managing food allergen information; Management: Managing food allergen information; Opening and closing checks; Management: Managing food allergen information (Deliveries); Stock control; Cross-contamination: Food hypersensitivity (Service and take away orders); Cross-contamination: Food hypersensitivity (Storage); Management: Managing food allergen information (Take away); Cross-contamination: Food hypersensitivity (What to do if things go wrong)</li>
+      <li><a href="https://www.gov.uk/government/publications/introduction-to-allergen-labelling-for-ppds-food" rel="noopener">FSA, Introduction to allergen labelling for PPDS food (Natasha's Law)</a>: Introduction to allergen labelling for PPDS food</li>
+      <li><a href="https://www.gov.uk/government/publications/food-hygiene-rating-scheme/food-hygiene-rating-scheme" rel="noopener">FSA, Food Hygiene Rating Scheme</a>: How inspections are scored</li>
+    </ul>
+    <h3 style="margin-top:18px">Scotland</h3>
+    <ul>
+      <li><a href="https://www.foodstandards.gov.scot/business-guidance/running-a-food-business/managing-allergens" rel="noopener">Food Standards Scotland, Safely managing allergens in your food business</a>: 14 major food allergens; Providing food allergen information to customers; Managing food allergens; Free allergen training for food businesses; Providing food allergen information to customers (Prepacked for Direct Sale)</li>
+      <li><a href="https://www.foodstandards.gov.scot/business-guidance/running-a-food-business/publications/cooksafe-guide" rel="noopener">Food Standards Scotland, CookSafe manual</a>: House Rules: Allergen Management; House Rules: Allergen Management (Communicate with customers); House Rules: Allergen Management (Identify allergens in your business); House Rules: Allergen Management (Train your staff); House Rules: Allergen Management (Manage allergen risk); House Rules: Stock Control (decanted food); House Rules: Allergen Management (Low gluten and gluten free)</li>
+      <li><a href="https://www.gov.uk/government/publications/safer-food-better-business-for-caterers" rel="noopener">FSA, Safer food, better business for caterers (full pack)</a>: Management: Managing food allergen information (Take away). FSA guidance for England, Wales and Northern Ireland; Cross-contamination: Food hypersensitivity. FSA guidance for England, Wales and Northern Ireland</li>
+      <li><a href="https://www.foodstandards.gov.scot/consumers/food-safety/buying-food-eating-out/food-hygiene-information-scheme" rel="noopener">Food Standards Scotland, Food Hygiene Information Scheme</a>: How inspections are scored</li>
+    </ul>
+    <p>Last checked against these sources: December 2026.</p>
+  </div>
+</section>
+</main>
+
+<script src="/audit/audit-data.js?v=20261206" defer></script>
+<script src="/audit/audit-pdf.js?v=20261206" defer></script>
+<script src="/audit/audit.js?v=20261206" defer></script>
 <!-- ============ FOOTER ============ -->
 <footer id="br-site-footer" class="br-foot">
   <div class="bf-wrap">
@@ -425,97 +312,15 @@ body.mm-lock { overflow: hidden; }
 <script>
 (function () {
   var btn = document.getElementById('nav-burger'), menu = document.getElementById('mobile-menu');
-  if (btn && menu) {
-    var set = function (open) {
-      menu.classList.toggle('open', open);
-      document.body.classList.toggle('mm-lock', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-    btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
-    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-  }
-})();
-
-(function () {
-  var QUESTIONS = [{"id": "matrix", "name": "Allergen matrix", "text": "A guest asks what's in the special. Is there a written matrix covering every dish — including sauces and marinades?", "eho": "Written allergen information is the expected standard since the FSA's 2025 guidance; a verbal-only system scores against you.", "options": [["Full matrix, every dish × 14 allergens, updated with the menu", "yes"], ["Matrix exists but the specials never make it on", "partial"], ["We tell staff verbally", "no"]]}, {"id": "fourteen", "name": "The 14 allergens", "text": "Your newest floor hire — can they name the 14 statutory allergens, or at least know where the list lives?", "eho": "EHOs quiz staff directly. \"Ask the chef\" is only half an answer — the member of staff must know where written information is.", "options": [["Yes — trained on day 1, list posted at the pass", "yes"], ["Most know most of them", "partial"], ["Honestly, no", "no"]]}, {"id": "hidden", "name": "Hidden allergens", "text": "Does your matrix catch the sneaky ones — sulphites in the wine vinegar, celery in the stock cube, sesame in the burger bun?", "eho": "Most allergen incidents come from ingredients nobody thought about. Inspectors look for evidence you worked from labels, not memory.", "options": [["Yes — built from ingredient labels, not memory", "yes"], ["Main ingredients only", "partial"], ["We've never checked the labels", "no"]]}, {"id": "foh", "name": "Front-of-house answers", "text": "30 seconds: guest with a nut allergy at table 6. What does your server actually do?", "eho": "The inspector wants a defined process: check the written matrix, confirm with the kitchen, flag the ticket. Improvisation is a finding.", "options": [["Check matrix → confirm with kitchen → mark the ticket", "yes"], ["Ask the chef and hope", "partial"], ["Guess from the menu description", "no"]]}, {"id": "tickets", "name": "Allergy orders in the kitchen", "text": "How does the kitchen know ticket 14 is the nut allergy? Is it marked, called out, cooked separately?", "eho": "Service-time communication is where allergen controls fail. EHOs ask to see how an allergy order is flagged end-to-end.", "options": [["Marked on the ticket, called out, separate prep", "yes"], ["Server mentions it at the pass", "partial"], ["No system — depends who's on", "no"]]}, {"id": "updates", "name": "Menu changes", "text": "Chef swaps the tahini brand mid-week. Who updates the allergen information, and when?", "eho": "An out-of-date matrix is worse than none — it's confidently wrong. Inspectors check the matrix date against menu changes.", "options": [["Same day — recipe change triggers the update", "yes"], ["At the next menu refresh", "partial"], ["The matrix never changes", "no"]]}, {"id": "training_rec", "name": "Allergen training records", "text": "Can you show a signed record that every current member of staff was trained on allergens — and when?", "eho": "Training that isn't documented didn't happen, as far as an inspection is concerned.", "options": [["Signed form per person, refreshed every 6 months", "yes"], ["Trained but nothing signed", "partial"], ["They pick it up on the job", "no"]]}, {"id": "ppds", "name": "Prepacked items (Natasha’s Law)", "text": "Anything you pack on site and sell later — sandwiches, salads, cakes? Full ingredient label with allergens emphasised?", "eho": "PPDS labelling is statutory since October 2021. Missing labels on grab-and-go items are an easy enforcement win for the EHO.", "options": [["Yes, full labels on everything packed on site", "yes"], ["Labels on some items", "partial"], ["We don't label — didn't know we had to", "no"], ["We don't sell prepacked items", "yes"]]}, {"id": "substitutions", "name": "Supplier substitutions", "text": "Delivery arrives with a different pesto brand. Does anyone check the new label before it goes in the fridge?", "eho": "Supplier swaps are a classic route for undeclared allergens. Inspectors like to see goods-in checks that include labels.", "options": [["Yes — labels checked at goods-in, matrix updated", "yes"], ["Sometimes, if someone notices", "partial"], ["It goes straight in the fridge", "no"]]}, {"id": "incident", "name": "If it goes wrong", "text": "A guest reacts. Right now. Does everyone on shift know the first three things to do — and where that reaction gets recorded?", "eho": "EHOs ask \"what would you do?\" A documented incident procedure plus a written record of past incidents scores; a shrug does not.", "options": [["Defined procedure, incident logged with follow-up", "yes"], ["We'd call 999 but nothing gets written down", "partial"], ["Hasn't happened, haven't thought about it", "no"]]}];
-  var KEY = 'br-audit-allergens';
-  var state = { current: 0, answers: {}, done: false };
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && typeof saved.current === 'number' && saved.answers) state = { current: saved.current, answers: saved.answers, done: !!saved.done };
-  } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  function score() {
-    var s = 0;
-    QUESTIONS.forEach(function (q) { var a = state.answers[q.id]; if (a === 'yes') s += 1; else if (a === 'partial') s += 0.5; });
-    return Math.round(s);
-  }
-  var el = function (id) { return document.getElementById(id); };
-  function render() {
-    var n = QUESTIONS.length;
-    el('quiz-view').style.display = state.done ? 'none' : '';
-    el('result-view').style.display = state.done ? '' : 'none';
-    if (!state.done) {
-      var q = QUESTIONS[Math.min(state.current, n - 1)];
-      el('q-progress').style.width = Math.round(state.current / n * 100) + '%';
-      el('q-progress-label').textContent = 'Question ' + Math.min(state.current + 1, n) + ' of ' + n;
-      el('q-name').textContent = q.name;
-      el('q-text').textContent = q.text;
-      var card = el('q-card');
-      card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
-      var opts = el('q-options');
-      opts.innerHTML = '';
-      q.options.forEach(function (o) {
-        var b = document.createElement('button');
-        b.className = 'q-opt'; b.type = 'button'; b.textContent = o[0];
-        b.addEventListener('click', function () {
-          state.answers[q.id] = o[1];
-          if (state.current >= n - 1) state.done = true; else state.current += 1;
-          save(); render(); window.scrollTo({ top: 0 });
-        });
-        opts.appendChild(b);
-      });
-      el('q-back-wrap').style.display = state.current > 0 ? '' : 'none';
-      return;
-    }
-    var sc = score();
-    var band = sc >= 8 ? 'green' : sc >= 4 ? 'amber' : 'red';
-    var bands = {
-      green: ['Pretty tight', '#1f9d63', '#eaf4ee', '#1f7a52', 'Your paperwork would hold up. Close the last gaps below and the inspection is a formality.'],
-      amber: ["You'd be sweating", '#d98a1a', '#fbf1e1', '#b07d1e', "The kitchen may be spotless, but the records wouldn't prove it. The gaps below are what an inspector would find in minutes."],
-      red: ['Not ready', '#d2453f', '#fbecec', '#c0403a', "An unannounced visit today would go badly — not because of the food, but because nothing is written down. Start with the first three gaps."]
-    };
-    var b = bands[band];
-    el('r-score').textContent = String(sc);
-    el('r-ring').setAttribute('stroke', b[1]);
-    el('r-ring').setAttribute('stroke-dasharray', (sc / 10 * 314).toFixed(0) + ' 314');
-    var chip = el('r-band'); chip.textContent = b[0]; chip.style.background = b[2]; chip.style.color = b[3];
-    el('r-summary').textContent = b[4];
-    var gaps = QUESTIONS.filter(function (x) { return state.answers[x.id] && state.answers[x.id] !== 'yes'; });
-    el('r-gaps-block').style.display = gaps.length ? '' : 'none';
-    var wrap = el('r-gaps'); wrap.innerHTML = '';
-    gaps.forEach(function (x) {
-      var missing = state.answers[x.id] === 'no';
-      var d = document.createElement('div');
-      d.style.cssText = 'background:#fff;border:1px solid #e7e9ec;border-radius:14px;padding:18px 20px;';
-      d.innerHTML = '<div style="display:flex;align-items:center;gap:9px;">' +
-        '<span style="width:8px;height:8px;border-radius:50%;background:' + (missing ? '#d2453f' : '#d98a1a') + ';flex-shrink:0;"></span>' +
-        '<span style="font-size:14.5px;font-weight:700;"></span>' +
-        '<span style="margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.05em;color:' + (missing ? '#c0403a' : '#b07d1e') + ';background:' + (missing ? '#fbecec' : '#fbf1e1') + ';border-radius:20px;padding:3px 9px;">' + (missing ? 'MISSING' : 'PARTIAL') + '</span></div>' +
-        '<p style="font-size:13px;color:#5c626b;line-height:1.6;margin:8px 0 0 17px;text-wrap:pretty;"></p>';
-      d.querySelector('span + span').textContent = x.name;
-      d.querySelector('p').textContent = x.eho;
-      wrap.appendChild(d);
-    });
-  }
-  el('q-back').addEventListener('click', function () { state.current -= 1; state.done = false; save(); render(); });
-  el('r-print').addEventListener('click', function () { window.print(); });
-  el('r-retake').addEventListener('click', function () { state = { current: 0, answers: {}, done: false }; save(); render(); window.scrollTo({ top: 0 }); });
-  render();
+  if (!btn || !menu) return;
+  var set = function (open) {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('mm-lock', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
 })();
 </script>
-<!-- ============ FOOTER ============ -->
-
-
 </body>
 </html>
