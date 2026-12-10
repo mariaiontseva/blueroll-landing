@@ -12,7 +12,7 @@
   gtag('js', new Date());
   gtag('config', 'G-ZFY0GPZYYQ');
 </script>
-<title>Your food hygiene rating, score by score | Blueroll</title>
+<title>Free setup of your daily food safety checks | Blueroll</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,13 +21,22 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #f6f7f8; color: #16181d; font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: #1f7a52; }
-.wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 20px 20px 48px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; color: #16181d; text-decoration: none; }
 .brand img { width: 26px; height: 26px; border-radius: 6px; }
-.venue { margin: 34px 0 6px; font-size: 15px; color: #5c626b; }
-h1 { margin: 0; font-size: 34px; line-height: 1.12; letter-spacing: -0.025em; font-weight: 800; text-wrap: balance; }
-.lead { margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: #41464d; }
-.scores { margin: 26px 0 0; background: #fff; border: 1px solid #e3e6e9; border-radius: 14px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 48px; align-items: center; margin-top: 34px; }
+.venue { margin: 0 0 8px; font-size: 15px; color: #5c626b; min-height: 1.4em; }
+h1 { margin: 0; font-size: 38px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 800; text-wrap: balance; }
+.lead { margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #41464d; max-width: 34em; }
+.btn { display: block; margin: 24px 0 0; padding: 15px 20px; border-radius: 10px; background: #1f7a52; color: #fff; font-size: 16.5px; font-weight: 700; text-align: center; text-decoration: none; max-width: 340px; }
+.btn:hover { background: #1b6b48; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #9bd3b8; outline-offset: 2px; }
+.small { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: #5c626b; max-width: 340px; text-align: center; }
+.phone { display: block; width: 250px; height: auto; border-radius: 30px; border: 1px solid #dfe3e6; background: #f4f3ec; box-shadow: 0 18px 40px -24px rgba(22, 24, 29, 0.35); }
+.rating { max-width: 560px; margin-top: 56px; padding-top: 8px; }
+h2 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 750; text-wrap: balance; }
+.rating .intro { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #41464d; }
+.scores { margin: 20px 0 0; background: #fff; border: 1px solid #e3e6e9; border-radius: 14px; }
 .row { padding: 16px 18px; border-top: 1px solid #eceef0; }
 .row:first-child { border-top: 0; }
 .row .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -36,51 +45,46 @@ h1 { margin: 0; font-size: 34px; line-height: 1.12; letter-spacing: -0.025em; fo
 .row .note { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #5c626b; }
 .row.cost .val { color: #9a3412; font-weight: 600; }
 .row.cost .note { color: #41464d; }
-h2 { margin: 34px 0 0; font-size: 21px; letter-spacing: -0.015em; font-weight: 700; }
-p.body { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #41464d; }
-.btn { display: block; margin: 18px 0 0; padding: 15px 20px; border-radius: 10px; background: #1f7a52; color: #fff; font-size: 16.5px; font-weight: 700; text-align: center; text-decoration: none; }
-.btn:hover { background: #1b6b48; }
-.btn:focus-visible, a:focus-visible { outline: 3px solid #9bd3b8; outline-offset: 2px; }
-.small { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: #5c626b; text-align: center; }
-.src { margin: 40px 0 0; padding-top: 16px; border-top: 1px solid #e3e6e9; font-size: 13px; line-height: 1.55; color: #7a808a; }
+p.body { margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #41464d; }
+.mail { margin: 22px 0 0; font-size: 15px; line-height: 1.5; color: #5c626b; }
+.src { max-width: 560px; margin: 44px 0 0; padding-top: 16px; border-top: 1px solid #e3e6e9; font-size: 13px; line-height: 1.55; color: #7a808a; }
 .hide { display: none; }
-.checks { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 18px; font-size: 15px; line-height: 1.4; color: #16181d; }
-.checks li { position: relative; padding-left: 24px; }
-.checks li::before { content: "✓"; position: absolute; left: 3px; top: 0; color: #1f7a52; font-weight: 700; }
-@media (max-width: 440px) { .checks { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; margin-top: 28px; }
+  h1 { font-size: 31px; }
+  .lead { font-size: 16px; }
+  .btn, .small { max-width: none; }
+  .phone { width: 230px; margin: 0 auto; }
+  .rating { margin-top: 44px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="brand" href="https://blueroll.app/"><img src="/app_icon.png" alt="">Blueroll</a>
 
-  <p class="venue" id="venue">Reading the Food Standards Agency register.</p>
-  <h1 id="h1"></h1>
-  <p class="lead" id="lead"></p>
-
-  <div class="scores hide" id="scores"></div>
-
-  <div id="next" class="hide">
-    <h2 id="h2"></h2>
-    <p class="body" id="move"></p>
-    <ul class="checks" aria-label="Daily checks">
-      <li>Opening and closing</li>
-      <li>Fridge and freezer temperatures</li>
-      <li>Cooking and reheating</li>
-      <li>Cooling hot food</li>
-      <li>Hot holding</li>
-      <li>Deliveries</li>
-      <li>Cleaning and cross-contamination</li>
-      <li>Weekly deep clean</li>
-    </ul>
-    <a class="btn" id="start" href="https://app.blueroll.app/onboarding?from=r">Start with these checks</a>
-    <p class="small">14 days free. No card needed.</p>
-    <p class="small">Or email <a id="setup" href="mailto:hello@getblueroll.com">hello@getblueroll.com</a> and we set it up for you, free.</p>
+  <div class="hero">
+    <div>
+      <p class="venue" id="venue"></p>
+      <h1 id="h1">Free setup of your daily food safety checks</h1>
+      <p class="lead" id="lead">Fridge and freezer temperatures, cooking, cleaning, opening and closing. Your team ticks them off on their phones instead of the paper diary, and everything is saved for the inspector.</p>
+      <a class="btn" id="start" href="https://app.blueroll.app/onboarding?from=r">Set up my checks</a>
+      <p class="small">14 days free, no card. Then £24.99 a month.</p>
+    </div>
+    <img class="phone" src="/uploads/haccp/app-phone.webp" width="520" height="1129" alt="Blueroll on a phone: the day's opening, service and closing checks, ticked off one by one">
   </div>
+
+  <section class="rating hide" id="rating" aria-labelledby="h2">
+    <h2 id="h2"></h2>
+    <p class="intro" id="intro"></p>
+    <div class="scores hide" id="scores"></div>
+    <p class="body" id="move"></p>
+    <a class="btn" id="start2" href="https://app.blueroll.app/onboarding?from=r">Set up my checks</a>
+    <p class="mail">Rather we did it? Email <a id="setup" href="mailto:hello@getblueroll.com">hello@getblueroll.com</a> and we set it up for you, free.</p>
+  </section>
 
   <p class="src">Scores and rating come from the Food Standards Agency register. Only your council's food safety officer sets your rating. Blueroll has no link with the FSA or your council.</p>
 </div>
-
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
@@ -102,31 +106,40 @@ p.body { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #41464d; }
     fetch('https://web-production-54cc.up.railway.app/api/business/' + id + '/public').catch(function () {});
   }
 
+  // The offer and the button show at once; the venue's name and rating come from the register.
+  var startHref = 'https://app.blueroll.app/onboarding?' + (id ? 'fhrs=' + id + '&' : '') + 'from=rating&src=' + encodeURIComponent(src || 'web') + (tpl ? '&t=' + tpl : '');
+  $('start').href = startHref; $('start2').href = startHref;
+
   function show(v) {
-    var name = v.name || 'Your business', rating = String(v.rating == null ? '' : v.rating);
+    var name = v.name || '', rating = String(v.rating == null ? '' : v.rating);
     var h = num(v.h), s = num(v.s), m = num(v.m), n = num(rating);
     // New venues: on the register, not inspected yet (Scotland writes it with a space).
     var first = /^awaiting ?inspection$/i.test(rating);
-    document.title = name + ': your food hygiene rating, score by score | Blueroll';
-    $('venue').textContent = name;
-    if (first) {
-      document.title = name + ': ready for the first inspection | Blueroll';
-      $('h1').textContent = 'Waiting for its first inspection';
-      $('lead').textContent = 'Your council\u2019s food safety officer will visit to give the first rating, usually without calling ahead.';
-    } else if (n === null) {
-      $('h1').textContent = rating ? 'Inspection result: ' + rating : 'No rating on the register yet';
-      $('lead').textContent = v.date ? 'Last inspected on ' + day(v.date) + '.' : '';
-    } else {
-      $('h1').textContent = 'Rated ' + n + (v.date ? ' on ' + day(v.date) : '');
-      $('lead').textContent = 'The inspector gives three scores. Lower is better, and a 5 needs every one of them at 5 or below.';
+    if (name) {
+      document.title = 'Free setup of daily checks for ' + name + ' | Blueroll';
+      $('venue').textContent = name;
+      $('setup').href = 'mailto:hello@getblueroll.com?subject=' + encodeURIComponent('Set up ' + name);
     }
+    if (first) $('h1').textContent = 'Free setup of your daily checks, before the first inspection';
+    var intro;
+    if (first) {
+      $('h2').textContent = 'Waiting for its first inspection';
+      intro = 'Your council’s food safety officer will visit to give the first rating, usually without calling ahead.';
+    } else if (n === null) {
+      $('h2').textContent = rating ? 'Inspection result: ' + rating : 'No rating on the register yet';
+      intro = v.date ? 'Last inspected on ' + day(v.date) + '.' : '';
+    } else {
+      $('h2').textContent = 'Rated ' + n + (v.date ? ' on ' + day(v.date) : '');
+      intro = 'The inspector gives three scores. Lower is better, and a 5 needs every one of them at 5 or below.';
+    }
+    $('intro').textContent = intro;
     var rows = [
       ['Food handling', h, 'How food is prepared, cooked, cooled and stored on the day.'],
       ['Building and cleanliness', s, 'Layout, cleaning, ventilation, pest control and the state of the premises.'],
       ['Management of food safety', m, 'Your written system, staff training and the records that show daily control.']
     ];
     var known = rows.filter(function (r) { return r[1] !== null; });
-    if (known.length === 3) {
+    if (!first && known.length === 3) {
       var box = $('scores'); box.textContent = '';
       rows.forEach(function (r) {
         var cost = n !== null && n < 5 && r[1] > 5;
@@ -142,44 +155,34 @@ p.body { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #41464d; }
       box.classList.remove('hide');
     }
     var others = (h !== null && h > 5) || (s !== null && s > 5);
-    var h2, move;
+    var move;
     if (first) {
-      h2 = 'Ready for the first visit';
-      move = 'The management score rests on your records: a food safety system, trained staff and daily checks. Blueroll puts these checks on your team\u2019s phones from day one, so the records are there when the inspector comes.';
+      move = 'The management score rests on your records: a food safety system, trained staff and daily checks. With Blueroll the checks are on your team’s phones from day one, so the records are there when the inspector comes.';
     } else if (n === 5) {
-      h2 = 'Keeping the 5';
-      move = 'A 5 is re-earned at every visit, and inspectors do not call ahead. The management score rests on records for every day since the last one. Blueroll puts these checks on your team\u2019s phones:';
+      move = 'A 5 is re-earned at every visit, and inspectors do not call ahead. The management score rests on records for every day since the last one, and those are the checks Blueroll puts on your team’s phones.';
     } else if (m !== null && m > 5) {
-      h2 = 'What moves the management score';
-      move = 'It is marked on proof: a written food safety system, trained staff, and records that show control every day. Blueroll puts these checks on your team\u2019s phones, so the records are there when the inspector comes back.'
+      move = 'The management score is marked on proof: a written food safety system, trained staff, and records that show control every day. Blueroll keeps those records on your team’s phones, so they are there when the inspector comes back.'
         + (others ? ' The other scores are about the kitchen itself on the day, and no app fixes those.' : '');
     } else if (others) {
-      h2 = 'What Blueroll can and cannot move';
-      move = 'Food handling and the building are about the kitchen itself on the day, and no app fixes those. What Blueroll covers is the management score: daily checks on your team\u2019s phones, so the records are there when the inspector comes back.';
+      move = 'Food handling and the building are about the kitchen itself on the day, and no app fixes those. What Blueroll covers is the management score: daily checks on your team’s phones, so the records are there when the inspector comes back.';
     } else {
-      h2 = 'Being ready for the next visit';
-      move = 'Inspectors do not call ahead. Blueroll puts these daily checks on your team\u2019s phones, so the records are there when they come.';
+      move = 'Inspectors do not call ahead. Blueroll keeps the daily checks on your team’s phones, so the records are there when they come.';
     }
-    $('h2').textContent = h2; $('move').textContent = move;
-    $('setup').href = 'mailto:hello@getblueroll.com?subject=' + encodeURIComponent('Set up ' + name);
-    // Sign-up opens with this venue already picked: one screen, name, email and password.
-    if (id) $('start').href = 'https://app.blueroll.app/onboarding?fhrs=' + id + '&from=rating&src=' + encodeURIComponent(src || 'web') + (tpl ? '&t=' + tpl : '');
-    $('next').classList.remove('hide');
-    track('rating_page_view', { fhrs_id: id, rating: rating, src: src, tpl: tpl });
+    $('move').textContent = move;
+    $('rating').classList.remove('hide');
+    track('rating_page_view', { fhrs_id: id, rating: rating, src: src, tpl: tpl, v: 2 });
   }
 
-  $('start').addEventListener('click', function () { track('rating_page_start_click', { fhrs_id: id, src: src, tpl: tpl }); });
+  $('start').addEventListener('click', function () { track('rating_page_start_click', { fhrs_id: id, src: src, tpl: tpl, at: 'top', v: 2 }); });
+  $('start2').addEventListener('click', function () { track('rating_page_start_click', { fhrs_id: id, src: src, tpl: tpl, at: 'rating', v: 2 }); });
   $('setup').addEventListener('click', function () { track('rating_page_setup_click', { fhrs_id: id, src: src, tpl: tpl }); });
 
   // Old links carried the figures in the address; new ones carry only the FSA number and read the register.
   var old = { name: p.get('name'), rating: p.get('rating'), h: p.get('h'), s: p.get('s'), m: p.get('m'), date: null };
+  // No answer from the register: the offer and the button stay, only the rating section is left out.
   function fallback() {
     if (old.name || old.rating) return show(old);
-    $('venue').textContent = '';
-    $('h1').textContent = 'The register did not answer';
-    $('lead').textContent = 'Try again in a minute, or look your venue up on the rating checker.';
-    var a = document.createElement('a'); a.className = 'btn'; a.href = '/check-food-hygiene-rating.html'; a.textContent = 'Open the rating checker';
-    $('lead').parentNode.insertBefore(a, $('scores'));
+    track('rating_page_view', { fhrs_id: id, rating: 'unknown', src: src, tpl: tpl, v: 2 });
   }
   if (!id) return fallback();
   fetch('https://api.ratings.food.gov.uk/Establishments/' + id, { headers: { 'x-api-version': '2', 'Accept': 'application/json' } })
