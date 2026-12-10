@@ -6,6 +6,7 @@ forms are taken from the built page, so their wiring stays the shared one.
 
 Drawings come from ~/Projects/blueroll-engravings/out/inspection/print/<name>.png (set INSPECTION_ENGRAVINGS to
 use another folder). When that folder is missing, the copies already in uploads/inspection/ are used.
+City drawings come the same way from out/cities/print/ (CITY_ENGRAVINGS) into uploads/inspection/city-<name>.webp.
 """
 import os
 import re
@@ -15,6 +16,15 @@ ROOT = Path(__file__).resolve().parent.parent
 UP = ROOT / "uploads" / "inspection"
 ENGRAVINGS = Path(os.environ.get("INSPECTION_ENGRAVINGS") or Path.home() / "Projects" / "blueroll-engravings" / "out" / "inspection")
 DRAWINGS = ["clipboard", "unsafe-sources", "undercooking", "holding", "equipment", "handwashing"]
+CITY_ENGRAVINGS = Path(os.environ.get("CITY_ENGRAVINGS") or Path.home() / "Projects" / "blueroll-engravings" / "out" / "cities")
+# Black-ink engravings of how each city shows its result (blueroll-engravings set `cities`).
+CITY_DRAWINGS = {
+    "New York City": ("nyc", "A letter grade card A posted in a restaurant window"),
+    "Los Angeles": ("la", "A letter grade card A on a restaurant entrance door"),
+    "San Francisco": ("sf", "An inspection report on a clipboard with a score of 94 out of 100"),
+    "Chicago": ("chicago", "An inspection report stamped Pass, with the rubber stamp"),
+    "Seattle": ("seattle", "A food safety rating placard with faces on a restaurant door"),
+}
 
 RISKS = [
     ("unsafe-sources", "Food from unsafe sources", "90 days",
@@ -44,7 +54,7 @@ CITIES = [
      "nyc-restaurant-grade.html", "How to get an A in NYC"),
     ("Los Angeles", [("A", "90&ndash;100"), ("B", "80&ndash;89"), ("C", "70&ndash;79")], "A score out of 100.",
      "la-restaurant-grade.html", "How to get an A in LA"),
-    ("San Francisco", [("90+", "out of 100")], "A score out of 100.",
+    ("San Francisco", [("90+", "out of 100")], "A score out of 100, published online.",
      "sf-restaurant-inspection.html", "How to score 90 or above"),
     ("Chicago", [("Pass", ""), ("Pass with Conditions", ""), ("Fail", "")], "One of three results.",
      "chicago-restaurant-inspection.html", "How to pass in Chicago"),
@@ -95,13 +105,14 @@ CSS = """
 .ip-sheet img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 30px 60px -32px rgba(16,24,40,.45); transform: rotate(1.5deg); }
 .ip-sheet figcaption { font-size: 13.5px; color: var(--mut); margin-top: 18px; }
 .ip-cities { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.ip-city { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; display: flex; flex-direction: column; }
-.ip-city h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+.ip-city { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 20px; display: flex; flex-direction: column; }
+.ip-city img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; margin: 0 0 14px; }
+.ip-city h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; color: var(--ink); }
 .ip-scale { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
-.ip-scale > span { display: inline-flex; flex-direction: column; justify-content: center; min-width: 38px; border-radius: 10px; padding: 6px 8px; background: #eef6f1; color: var(--leaf); font-weight: 800; font-size: 15px; line-height: 1.15; }
-.ip-scale > span small { font-size: 11.5px; font-weight: 600; color: #4d7a63; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.ip-scale > span:first-child { background: var(--leaf); color: #fff; }
-.ip-scale > span:first-child small { color: rgba(255,255,255,.75); }
+.ip-scale > span { display: inline-flex; flex-direction: column; justify-content: center; min-width: 38px; border-radius: 6px; padding: 5px 8px; background: #fff; color: #141414; box-shadow: inset 0 0 0 1px #141414; font-weight: 800; font-size: 15px; line-height: 1.15; }
+.ip-scale > span small { font-size: 11.5px; font-weight: 600; color: #4a4d52; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.ip-scale > span:first-child { background: #141414; color: #fff; }
+.ip-scale > span:first-child small { color: rgba(255,255,255,.72); }
 .ip-scale.words > span { font-size: 13px; font-weight: 700; min-width: 0; }
 .ip-city p { font-size: 14px; color: var(--mut); line-height: 1.5; margin: 0 0 14px; }
 .ip-city a { margin-top: auto; font-size: 14px; font-weight: 700; text-decoration: none; }
@@ -146,6 +157,7 @@ CSS = """
   .ip-sec { margin-top: 72px; }
   .ip-sec h2 { font-size: 29px; }
   .ip-risks, .ip-cities { grid-template-columns: 1fr; }
+  .ip-city img { max-width: 280px; margin-left: auto; margin-right: auto; }
   .ip-risk img { max-width: 260px; }
   .ip-route { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 18px; }
   .ip-route::before { display: none; }
@@ -225,9 +237,9 @@ def copy_assets():
     """Drawings and page previews into uploads/inspection/."""
     from PIL import Image
     UP.mkdir(parents=True, exist_ok=True)
-    for name in DRAWINGS:
-        src = ENGRAVINGS / "print" / f"{name}.png"
-        dst = UP / f"{name}.webp"
+    jobs = [(ENGRAVINGS / "print" / f"{n}.png", UP / f"{n}.webp") for n in DRAWINGS]
+    jobs += [(CITY_ENGRAVINGS / "print" / f"{n}.png", UP / f"city-{n}.webp") for n, _ in CITY_DRAWINGS.values()]
+    for src, dst in jobs:
         if not src.exists():
             if not dst.exists():
                 print("drawing missing:", src)
@@ -272,7 +284,7 @@ def apply(path, faq, sources, pages_n=3):
         return f'<div class="ip-scale{" words" if words else ""}">{inner}</div>'
 
     cities = "".join(f"""
-    <li class="ip-city"><h3>{city}</h3>{scale(chips)}<p>{line}</p><a href="/{href}">{link}</a></li>"""
+    <li class="ip-city"><img src="/uploads/inspection/city-{CITY_DRAWINGS[city][0]}.webp" alt="{CITY_DRAWINGS[city][1]}" width="600" height="450" loading="lazy" decoding="async"><h3>{city}</h3>{scale(chips)}<p>{line}</p><a href="/{href}">{link}</a></li>"""
         for city, chips, line, href, link in CITIES)
     faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary><h3>{q}</h3></summary><p>{a_}</p></details>"
                        for i, (q, a_) in enumerate(faq))

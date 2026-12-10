@@ -344,13 +344,14 @@ body.mm-lock { overflow: hidden; }
 .ip-sheet img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 30px 60px -32px rgba(16,24,40,.45); transform: rotate(1.5deg); }
 .ip-sheet figcaption { font-size: 13.5px; color: var(--mut); margin-top: 18px; }
 .ip-cities { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.ip-city { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; display: flex; flex-direction: column; }
-.ip-city h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+.ip-city { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 20px; display: flex; flex-direction: column; }
+.ip-city img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; margin: 0 0 14px; }
+.ip-city h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; color: var(--ink); }
 .ip-scale { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
-.ip-scale > span { display: inline-flex; flex-direction: column; justify-content: center; min-width: 38px; border-radius: 10px; padding: 6px 8px; background: #eef6f1; color: var(--leaf); font-weight: 800; font-size: 15px; line-height: 1.15; }
-.ip-scale > span small { font-size: 11.5px; font-weight: 600; color: #4d7a63; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.ip-scale > span:first-child { background: var(--leaf); color: #fff; }
-.ip-scale > span:first-child small { color: rgba(255,255,255,.75); }
+.ip-scale > span { display: inline-flex; flex-direction: column; justify-content: center; min-width: 38px; border-radius: 6px; padding: 5px 8px; background: #fff; color: #141414; box-shadow: inset 0 0 0 1px #141414; font-weight: 800; font-size: 15px; line-height: 1.15; }
+.ip-scale > span small { font-size: 11.5px; font-weight: 600; color: #4a4d52; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.ip-scale > span:first-child { background: #141414; color: #fff; }
+.ip-scale > span:first-child small { color: rgba(255,255,255,.72); }
 .ip-scale.words > span { font-size: 13px; font-weight: 700; min-width: 0; }
 .ip-city p { font-size: 14px; color: var(--mut); line-height: 1.5; margin: 0 0 14px; }
 .ip-city a { margin-top: auto; font-size: 14px; font-weight: 700; text-decoration: none; }
@@ -395,6 +396,7 @@ body.mm-lock { overflow: hidden; }
   .ip-sec { margin-top: 72px; }
   .ip-sec h2 { font-size: 29px; }
   .ip-risks, .ip-cities { grid-template-columns: 1fr; }
+  .ip-city img { max-width: 280px; margin-left: auto; margin-right: auto; }
   .ip-risk img { max-width: 260px; }
   .ip-route { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 18px; }
   .ip-route::before { display: none; }
@@ -496,11 +498,11 @@ body.mm-lock { overflow: hidden; }
 <section class="ip-sec" aria-labelledby="ip-cities">
   <h2 id="ip-cities">How your city scores</h2>
   <ul class="ip-cities">
-    <li class="ip-city"><h3>New York City</h3><div class="ip-scale"><span>A<small>0&ndash;13</small></span><span>B<small>14&ndash;27</small></span><span>C<small>28+</small></span></div><p>Violation points. Fewer is better.</p><a href="/nyc-restaurant-grade.html">How to get an A in NYC</a></li>
-    <li class="ip-city"><h3>Los Angeles</h3><div class="ip-scale"><span>A<small>90&ndash;100</small></span><span>B<small>80&ndash;89</small></span><span>C<small>70&ndash;79</small></span></div><p>A score out of 100.</p><a href="/la-restaurant-grade.html">How to get an A in LA</a></li>
-    <li class="ip-city"><h3>San Francisco</h3><div class="ip-scale"><span>90+<small>out of 100</small></span></div><p>A score out of 100.</p><a href="/sf-restaurant-inspection.html">How to score 90 or above</a></li>
-    <li class="ip-city"><h3>Chicago</h3><div class="ip-scale words"><span>Pass</span><span><span style="white-space: nowrap">Pass with Conditions</span></span><span>Fail</span></div><p>One of three results.</p><a href="/chicago-restaurant-inspection.html">How to pass in Chicago</a></li>
-    <li class="ip-city"><h3>Seattle</h3><div class="ip-scale words"><span>Excellent</span><span>Good</span><span>Okay</span><span><span style="white-space: nowrap">Needs to Improve</span></span></div><p>A placard at the door.</p><a href="/seattle-restaurant-inspection.html">How to pass in Seattle</a></li>
+    <li class="ip-city"><img src="/uploads/inspection/city-nyc.webp" alt="A letter grade card A posted in a restaurant window" width="600" height="450" loading="lazy" decoding="async"><h3>New York City</h3><div class="ip-scale"><span>A<small>0&ndash;13</small></span><span>B<small>14&ndash;27</small></span><span>C<small>28+</small></span></div><p>Violation points. Fewer is better.</p><a href="/nyc-restaurant-grade.html">How to get an A in NYC</a></li>
+    <li class="ip-city"><img src="/uploads/inspection/city-la.webp" alt="A letter grade card A on a restaurant entrance door" width="600" height="450" loading="lazy" decoding="async"><h3>Los Angeles</h3><div class="ip-scale"><span>A<small>90&ndash;100</small></span><span>B<small>80&ndash;89</small></span><span>C<small>70&ndash;79</small></span></div><p>A score out of 100.</p><a href="/la-restaurant-grade.html">How to get an A in LA</a></li>
+    <li class="ip-city"><img src="/uploads/inspection/city-sf.webp" alt="An inspection report on a clipboard with a score of 94 out of 100" width="600" height="450" loading="lazy" decoding="async"><h3>San Francisco</h3><div class="ip-scale"><span>90+<small>out of 100</small></span></div><p>A score out of 100, published online.</p><a href="/sf-restaurant-inspection.html">How to score 90 or above</a></li>
+    <li class="ip-city"><img src="/uploads/inspection/city-chicago.webp" alt="An inspection report stamped Pass, with the rubber stamp" width="600" height="450" loading="lazy" decoding="async"><h3>Chicago</h3><div class="ip-scale words"><span>Pass</span><span><span style="white-space: nowrap">Pass with Conditions</span></span><span>Fail</span></div><p>One of three results.</p><a href="/chicago-restaurant-inspection.html">How to pass in Chicago</a></li>
+    <li class="ip-city"><img src="/uploads/inspection/city-seattle.webp" alt="A food safety rating placard with faces on a restaurant door" width="600" height="450" loading="lazy" decoding="async"><h3>Seattle</h3><div class="ip-scale words"><span>Excellent</span><span>Good</span><span>Okay</span><span><span style="white-space: nowrap">Needs to Improve</span></span></div><p>A placard at the door.</p><a href="/seattle-restaurant-inspection.html">How to pass in Seattle</a></li>
   </ul>
   <p class="ip-note">Your state or county may have adopted a different edition of the Food Code, and its rules come first.</p>
 </section>
