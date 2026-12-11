@@ -144,6 +144,9 @@ body.mm-lock { overflow: hidden; }
 .tp-table td { color: #41464d; }
 .tp-table td:first-child { width: 32%; font-weight: 600; color: #16181d; }
 .tp-table th:last-child, .tp-table td:last-child { padding-right: 0; }
+.tp-more { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+.tp-more.tp-m4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tp-more figcaption { font-size: 16px; line-height: 1.4; font-weight: 600; color: #16181d; margin-top: 14px; }
 .tp-faq { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 80px; }
 .tp-faq .tp-qa h3:first-child { margin-top: 0; }
 .tp-faq .tp-qa h3 { margin-top: 36px; }
@@ -166,6 +169,7 @@ body.mm-lock { overflow: hidden; }
   .tp-split.tp-left .tp-media { order: 0; }
   .tp-cards, .tp-cards.tp-c4, .tp-cards.tp-c5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tp-faq { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tp-more, .tp-more.tp-m4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; margin-top: 48px; }
   .g-row { flex-direction: column; }
   .g-row .g-email, .g-row .g-send { flex: 0 0 auto !important; width: 100%; }
   .g-row .g-email { font-size: 16px; padding: 12px !important; }
@@ -309,7 +313,7 @@ body.mm-lock { overflow: hidden; }
 <div class="tp-hero">
   <div>
     <h1>Free restaurant cleaning checklist</h1>
-    <p class="tp-lede">A printable daily cleaning checklist for the kitchen, front of house and restrooms, plus a filled-in example and a weekly, monthly and sanitizer log, built on the FDA Food Code.</p>
+    <p class="tp-lede">Eight printable sheets for the kitchen, front of house and restrooms: daily, weekly, monthly and deep cleaning, a sanitizer log and a filled-in example, built on the FDA Food Code.</p>
     <div class="tp-cta">
       <div data-gate="hero">
         <div class="g-idle" style="display: flex; justify-content: flex-start;">
@@ -363,12 +367,19 @@ body.mm-lock { overflow: hidden; }
   <div class="tp-wrap">
     <div class="tp-head">
       <h2>How often each task comes round</h2>
-      <p>The checklist already lists these tasks. Move them to suit your volume and your equipment.</p>
+      <p>The PDF has a sheet for each one, with these tasks already written in.</p>
     </div>
     <div class="tp-scale">
       <div class="tp-stop"><h3>Every shift and daily</h3><ul><li>Prep tables and food-contact surfaces</li><li>Cutting boards and utensils</li><li>Sanitizer buckets</li><li>Handwashing sinks</li><li>Flat-top, grill and fryer</li><li>Reach-in handles and gaskets</li><li>Dish machine</li><li>Floors, drains and trash</li><li>Dining room, drink station and restrooms</li></ul></div>
       <div class="tp-stop"><h3>Weekly</h3><ul><li>Walk-in shelves, floor and door gasket</li><li>Hood filters</li><li>Oven interiors</li><li>Walls behind the line</li><li>Coffee equipment</li></ul></div>
       <div class="tp-stop"><h3>Monthly or less often</h3><ul><li>Ice machine</li><li>Freezers</li><li>Behind and under equipment</li><li>Grease trap, on your hauler&rsquo;s schedule</li><li>Hood and ducts, on the NFPA 96 schedule for your cooking volume</li></ul></div>
+    </div>
+    <div class="tp-more">
+      <figure class="tp-sheet"><img src="/uploads/cleaning-us-page-4.png" width="1240" height="1605" alt="Blank daily kitchen cleaning checklist for a restaurant: cooking line, cold storage, dish area and floors, with a box for each day" loading="lazy"><figcaption>Daily kitchen cleaning</figcaption></figure>
+      <figure class="tp-sheet"><img src="/uploads/cleaning-us-page-5.png" width="1240" height="1605" alt="Blank weekly restaurant cleaning checklist with a box for each week of the month" loading="lazy"><figcaption>Weekly cleaning</figcaption></figure>
+      <figure class="tp-sheet"><img src="/uploads/cleaning-us-page-6.png" width="1240" height="1605" alt="Blank monthly restaurant cleaning checklist with a box for each month of the year" loading="lazy"><figcaption>Monthly cleaning</figcaption></figure>
+      <figure class="tp-sheet"><img src="/uploads/cleaning-us-page-7.png" width="1240" height="1605" alt="Blank commercial kitchen deep cleaning checklist in six areas, with done and note columns" loading="lazy"><figcaption>Deep cleaning</figcaption></figure>
+      <figure class="tp-sheet"><img src="/uploads/cleaning-us-page-8.png" width="1240" height="1605" alt="Blank restroom cleaning checklist: time, toilets, sinks, supplies, floor, trash and initials" loading="lazy"><figcaption>Restrooms</figcaption></figure>
     </div>
   </div>
 </section>

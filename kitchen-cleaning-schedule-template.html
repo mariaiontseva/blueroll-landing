@@ -143,6 +143,9 @@ body.mm-lock { overflow: hidden; }
 .tp-table td { color: #41464d; }
 .tp-table td:first-child { width: 32%; font-weight: 600; color: #16181d; }
 .tp-table th:last-child, .tp-table td:last-child { padding-right: 0; }
+.tp-more { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+.tp-more.tp-m4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tp-more figcaption { font-size: 16px; line-height: 1.4; font-weight: 600; color: #16181d; margin-top: 14px; }
 .tp-faq { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 80px; }
 .tp-faq .tp-qa h3:first-child { margin-top: 0; }
 .tp-faq .tp-qa h3 { margin-top: 36px; }
@@ -165,6 +168,7 @@ body.mm-lock { overflow: hidden; }
   .tp-split.tp-left .tp-media { order: 0; }
   .tp-cards, .tp-cards.tp-c4, .tp-cards.tp-c5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tp-faq { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tp-more, .tp-more.tp-m4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; margin-top: 48px; }
   .g-row { flex-direction: column; }
   .g-row .g-email, .g-row .g-send { flex: 0 0 auto !important; width: 100%; }
   .g-row .g-email { font-size: 16px; padding: 12px !important; }
@@ -311,7 +315,7 @@ body.mm-lock { overflow: hidden; }
 <div class="tp-hero">
   <div>
     <h1>Free kitchen cleaning schedule template</h1>
-    <p class="tp-lede">A printable A4 weekly cleaning schedule for UK kitchens, with the jobs, methods and frequencies already written in, plus a filled-in example and a monthly deep-clean log.</p>
+    <p class="tp-lede">A printable A4 cleaning schedule for UK kitchens, with the jobs, methods and frequencies already written in, a filled-in example, and sheets for daily, weekly, monthly, deep and toilet cleaning.</p>
     <p style="font-size: 14px; color: #5c626b; line-height: 1.65; margin: 14px 0 0;">Want to change the jobs before printing? <a href="/kitchen-cleaning-schedule-generator.html" style="font-weight: 600; color: #1f7a52; text-decoration: underline;">Build your own cleaning schedule online</a>, with CSV export and no email or account.</p>
     <div class="tp-cta">
       <div data-gate="hero">
@@ -359,12 +363,18 @@ body.mm-lock { overflow: hidden; }
   <div class="tp-wrap">
     <div class="tp-head">
       <h2>HACCP cleaning schedule: daily, weekly and monthly jobs</h2>
-      <p>The schedule already lists these jobs. Move them to suit how busy you are.</p>
+      <p>The schedule already lists these jobs, and the PDF has a sheet for each kind of cleaning.</p>
     </div>
     <div class="tp-scale">
       <div class="tp-stop"><h3>After use and daily</h3><ul><li>Work surfaces and chopping boards</li><li>Handles, taps and the till</li><li>Handwash basins and sinks</li><li>Hobs, fryer and microwave</li><li>Fridge seals</li><li>Floors and bins</li></ul></div>
       <div class="tp-stop"><h3>Weekly</h3><ul><li>Fridge interiors and shelves</li><li>Extractor hood and filters</li><li>Walls and splashbacks</li><li>Dry store shelves</li><li>Dishwasher</li></ul></div>
       <div class="tp-stop"><h3>Monthly or less often</h3><ul><li>Defrosting freezers</li><li>Behind and under equipment</li><li>Drains</li><li>Light fittings and fly screens</li><li>Whole-kitchen deep clean</li><li>Extraction ductwork, on your insurer&rsquo;s TR19 schedule</li></ul></div>
+    </div>
+    <div class="tp-more tp-m4">
+      <figure class="tp-sheet"><img src="/uploads/cleaning-uk-page-4.png" width="1240" height="1755" alt="Blank daily kitchen cleaning checklist: during service and at close, with a box for each day" loading="lazy"><figcaption>Daily kitchen cleaning</figcaption></figure>
+      <figure class="tp-sheet"><img src="/uploads/cleaning-uk-page-5.png" width="1240" height="1755" alt="Blank weekly kitchen cleaning checklist with a box for each week of the month" loading="lazy"><figcaption>Weekly cleaning</figcaption></figure>
+      <figure class="tp-sheet"><img src="/uploads/cleaning-uk-page-6.png" width="1240" height="1755" alt="Blank commercial kitchen deep clean checklist in six areas, with done and note columns" loading="lazy"><figcaption>Deep clean</figcaption></figure>
+      <figure class="tp-sheet"><img src="/uploads/cleaning-uk-page-7.png" width="1240" height="1755" alt="Blank toilet cleaning checklist: time, toilets, basins, soap and towels, floor, bins and initials" loading="lazy"><figcaption>Toilets</figcaption></figure>
     </div>
   </div>
 </section>

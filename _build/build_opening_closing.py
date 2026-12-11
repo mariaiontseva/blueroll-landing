@@ -142,8 +142,9 @@ def extra():
 
 def build_pdf():
     out = W.ROOT / PDF
-    P.render([weekly(False), weekly(True), extra()], "A4", "210mm", "297mm", out,
-             "Opening and closing checks template (UK) | Blueroll", extra_css=SHEET_CSS)
+    import build_cleaning_extra as X  # the closing checklist on a sheet of its own
+    P.render([weekly(False), weekly(True), extra(), X.closing()], "A4", "210mm", "297mm", out,
+             "Opening and closing checks template (UK) | Blueroll", extra_css=SHEET_CSS + X.CSS)
     P.previews(out, STEM)
 
 

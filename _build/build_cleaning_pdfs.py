@@ -4,6 +4,8 @@
   blueroll-kitchen-cleaning-schedule.pdf    UK, A4: weekly schedule, filled example, monthly + deep-clean log
   blueroll-restaurant-cleaning-checklist.pdf US, Letter: daily checklist, filled example, weekly/monthly + sanitizer log
 
+Both go on with one sheet for each job (build_cleaning_extra.py).
+
 This file also holds the shared look of the printable templates (cleaning, temperature
 logs, allergen matrix): a green band with the white wordmark, a title large enough to read
 in Google Images, one short line under it, a tinted header row, tall writing rows that
@@ -405,12 +407,13 @@ def us_periodic() -> str:
 
 
 def main() -> None:
+    import build_cleaning_extra as X  # the sheets after the first three
     uk = ROOT / "blueroll-kitchen-cleaning-schedule.pdf"
-    render([uk_weekly(False), uk_weekly(True), uk_monthly()], "A4", "210mm", "297mm", uk,
-           "Kitchen cleaning schedule (UK) | Blueroll")
+    render([uk_weekly(False), uk_weekly(True), uk_monthly(), *X.uk()], "A4", "210mm", "297mm", uk,
+           "Kitchen cleaning schedule (UK) | Blueroll", extra_css=X.CSS)
     us = ROOT / "blueroll-restaurant-cleaning-checklist.pdf"
-    render([us_daily(False), us_daily(True), us_periodic()], "letter", "8.5in", "11in", us,
-           "Restaurant cleaning checklist (US) | Blueroll", lang="en-US", pad=US_PAD)
+    render([us_daily(False), us_daily(True), us_periodic(), *X.us()], "letter", "8.5in", "11in", us,
+           "Restaurant cleaning checklist (US) | Blueroll", lang="en-US", pad=US_PAD, extra_css=X.CSS)
     previews(uk, "cleaning-uk-page")
     previews(us, "cleaning-us-page")
 
