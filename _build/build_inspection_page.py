@@ -36,7 +36,7 @@ PAGE = {
     "note": "The PDF downloads right away. We also email you a copy, once. Unsubscribe anytime.",
     "chip": ("Self-inspection &middot; DL", "21/24"),
     "bridge": "This same checklist ticks itself off in Blueroll",
-    "alts": ["Blank 24-point restaurant self-inspection checklist with yes and no columns and space for the fix",
+    "alts": ["Blank 24-point restaurant health inspection checklist with yes and no columns and space for the fix",
              "Filled-in self-inspection checklist with three fixes written in",
              "Corrective action log with how five US cities score"],
     "sections": [

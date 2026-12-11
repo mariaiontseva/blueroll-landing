@@ -300,7 +300,7 @@ def apply(path, faq, sources, pages_n=3):
   </div>
   <div class="ip-desk" aria-hidden="true">
     <img class="d1" src="/uploads/inspection/page-03.webp" alt="Blank corrective action log for a restaurant health inspection" width="909" height="1177" fetchpriority="high">
-    <img class="d2" src="/uploads/inspection/page-02.webp" alt="Filled-in restaurant self-inspection checklist with yes and no ticks and notes" width="909" height="1177" fetchpriority="high">
+    <img class="d2" src="/uploads/inspection/page-02.webp" alt="Filled-in restaurant health inspection checklist with yes and no ticks and notes" width="909" height="1177" fetchpriority="high">
   </div>
 </div>
 
@@ -321,7 +321,7 @@ def apply(path, faq, sources, pages_n=3):
       <ol class="ip-steps">{steps}</ol>
       <p class="ip-records">The <a href="/food-temperature-log.html">food temperature log</a> and the <a href="/restaurant-cleaning-checklist.html">restaurant cleaning checklist</a> are the daily records behind most of these checks.</p>
     </div>
-    <figure class="ip-sheet"><img src="/uploads/inspection/page-01.webp" alt="Blank 24-point restaurant self-inspection checklist with yes and no columns and space for the fix" width="909" height="1177" loading="lazy" decoding="async"><figcaption>24 checks, grouped the way an inspector walks the kitchen.</figcaption></figure>
+    <figure class="ip-sheet"><img src="/uploads/inspection/page-01.webp" alt="Blank 24-point restaurant health inspection checklist with yes and no columns and space for the fix" width="909" height="1177" loading="lazy" decoding="async"><figcaption>24 checks, grouped the way an inspector walks the kitchen.</figcaption></figure>
   </div>
 </section>
 

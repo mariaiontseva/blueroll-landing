@@ -29,6 +29,7 @@ PAGES = {
     "hot-holding-temperature-record-sheet.html": ("hot-holding-uk-page-1.png", True),
     "opening-closing-checks-template.html": ("opening-closing-uk-page-1.png", True),
     "sfbb-diary-template.html": ("sfbb-diary-uk-page-1.png", True),
+    "restaurant-opening-checklist.html": ("opening-checklist-uk-page-1.png", True),
     "allergen-matrix.html": ("allergen-matrix-template-1.webp", False),
     "free-haccp-template.html": ("haccp/page-06.webp", False),
     "restaurant-health-inspection-checklist.html": ("inspection/page-01.webp", False),
