@@ -299,8 +299,8 @@ def apply(path, faq, sources, pages_n=3):
     {hero_cta}
   </div>
   <div class="ip-desk" aria-hidden="true">
-    <img class="d1" src="/uploads/inspection/page-03.webp" alt="" width="909" height="1177" fetchpriority="high">
-    <img class="d2" src="/uploads/inspection/page-02.webp" alt="" width="909" height="1177" fetchpriority="high">
+    <img class="d1" src="/uploads/inspection/page-03.webp" alt="Blank corrective action log for a restaurant health inspection" width="909" height="1177" fetchpriority="high">
+    <img class="d2" src="/uploads/inspection/page-02.webp" alt="Filled-in restaurant self-inspection checklist with yes and no ticks and notes" width="909" height="1177" fetchpriority="high">
   </div>
 </div>
 
@@ -349,6 +349,6 @@ def apply(path, faq, sources, pages_n=3):
     main = "<!-- hero -->\n" + CSS + "\n" + typo(body) + BRX + "\n"
     s = s[:a] + main + s[b:]
     # share image: uploads/inspection/og.png from _build/inspection_og.py
-    s = re.sub(r"https://blueroll\.app/uploads/inspection-us-page-\d\.png", "https://blueroll.app/uploads/inspection/og.png", s)
+    s = re.sub(r"https://blueroll\.app/uploads/inspection-us-page-\d\.png(?:\?v=\w+)?", "https://blueroll.app/uploads/inspection/og.png", s)
     path.write_text(s, encoding="utf-8")
     return s

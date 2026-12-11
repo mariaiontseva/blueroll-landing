@@ -116,7 +116,7 @@ def build_pdf():
 CFG = {
     "file": "hot-holding-temperature-record-sheet.html", "url": URL, "lang": "en-GB", "hreflang": False,
     "slug": "hot-holding", "source": "haccp-template:hot-holding", "subject": "New hot holding record download (UK)",
-    "pdf": PDF, "img": STEM, "hero_sheet": 2,
+    "pdf": PDF, "img": STEM,
     "title": "Hot Holding Temperature Record Sheet: Free PDF | Blueroll",
     "desc": "Free hot holding temperature record sheet for UK kitchens: probe checks at 63°C or above, a filled-in example and a cooking and reheating log. Printable A4.",
     "doc_name": "Hot holding temperature record sheet (UK)",
@@ -132,7 +132,7 @@ CFG = {
              "Filled-in hot holding record from a cafe, with a chilli at 58&deg;C reheated and put back once",
              "Blank cooking and reheating log with the FSA's safe time and temperature combinations and the two-hour display rule"],
     "sections": [
-        {"type": "split", "sheet": 1, "h2": "How to use the record sheet", "blocks": [
+        {"type": "split", "sheet": 2, "h2": "How to use the record sheet", "blocks": [
             ("ol", ["Preheat the bain-marie, soup kettle or hot cupboard before any food goes in.",
                     "Only put in food that is cooked thoroughly and steaming hot. Hot holding equipment does not cook or reheat.",
                     "Probe each dish with a clean, disinfected probe when it goes in and at each check, and write the time and the temperature.",

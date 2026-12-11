@@ -112,7 +112,7 @@ def build_pdf():
 CFG = {
     "file": "cooling-log-template.html", "url": URL, "lang": "en-GB", "hreflang": False,
     "slug": "cooling", "source": "haccp-template:cooling", "subject": "New cooling log download (UK)",
-    "pdf": PDF, "img": STEM, "hero_sheet": 2,
+    "pdf": PDF, "img": STEM,
     "title": "Cooling Log Template UK: Free Printable PDF | Blueroll",
     "desc": "Free cooling log template for UK kitchens: probe cooked food as it chills and goes into the fridge, a filled-in example and the FSA's ways to chill down food.",
     "doc_name": "Cooling log template (UK)",
@@ -128,7 +128,7 @@ CFG = {
              "Filled-in cooling log from a cafe, with a curry that chilled too slowly thrown away and the method changed",
              "Blank chilling methods sheet with the FSA's ways to chill down hot food and a method trial table"],
     "sections": [
-        {"type": "split", "sheet": 1, "h2": "How to use the cooling log", "blocks": [
+        {"type": "split", "sheet": 2, "h2": "How to use the cooling log", "blocks": [
             ("ol", ["Write the food and how much, and how you are chilling it.",
                     "Probe the centre or the thickest part as it comes off the heat, and write the time and temperature.",
                     "Probe again at a check, and once more as it goes into the fridge.",

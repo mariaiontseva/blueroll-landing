@@ -182,7 +182,9 @@ def add_city_forms():
 def main():
     P.build((PAGE,))
     D.copy_assets()
-    D.apply(P.ROOT / PAGE["file"], PAGE["faq"], PAGE["sources"])
+    page = P.ROOT / PAGE["file"]
+    D.apply(page, PAGE["faq"], PAGE["sources"])
+    page.write_text(P.stamp(PAGE["file"], page.read_text()))
     if "--city-forms" in sys.argv:
         add_city_forms()
 

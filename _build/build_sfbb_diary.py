@@ -116,7 +116,7 @@ def build_pdf():
 CFG = {
     "file": "sfbb-diary-template.html", "url": URL, "lang": "en-GB", "hreflang": False,
     "slug": "sfbb-diary", "source": "haccp-template:sfbb-diary", "subject": "New SFBB diary download (UK)",
-    "pdf": PDF, "img": STEM, "hero_sheet": 2,
+    "pdf": PDF, "img": STEM,
     "title": "SFBB Diary Template: Free Printable PDF | Blueroll",
     "desc": "Free SFBB diary template: a week of the Safer Food Better Business diary on one A4 page, a filled-in example and the 4-weekly review with the FSA's checklist.",
     "doc_name": "SFBB diary template (UK)",
@@ -132,7 +132,7 @@ CFG = {
              "Filled-in SFBB diary week from a cafe, with a fridge problem, a rejected delivery and a new starter trained",
              "Blank SFBB 4-weekly review: problems found, what was done, and the twelve safe method checklist questions"],
     "sections": [
-        {"type": "split", "sheet": 1, "h2": "How to fill in the SFBB diary", "blocks": [
+        {"type": "split", "sheet": 2, "h2": "How to fill in the SFBB diary", "blocks": [
             ("ol", ["Print one sheet per week and keep it with your SFBB pack.",
                     "Each day, tick when the opening checks and the closing checks are done.",
                     "If anything goes wrong or changes, write what happened and what you did about it.",

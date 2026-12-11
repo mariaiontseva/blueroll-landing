@@ -61,7 +61,7 @@ UK = {
             ("p", "The third sheet records core temperatures for cooking, cooling, reheating and hot holding.")]},
         {"type": "split", "shot": "checklists", "h2": "How Blueroll does it", "blocks": [
             ("p", 'In Blueroll the same checks are on your team&rsquo;s phones. Every check has a safe range, so a reading outside it is flagged the moment it is logged, the manager is notified, and the corrective action is recorded on the same entry. See <a href="haccp-checklists.html">how the checklists work</a>.'),
-            ("p", 'It costs &pound;24.99 per site per month after a 14-day free trial, with no card needed, and we set it up for you, free. <a href="https://app.blueroll.app/">Start the free trial</a>.')]},
+            ("p", 'It costs &pound;24.99 per site per month after a 14-day free trial, with no card needed, and we set it up for you, free. <a href="https://app.blueroll.app/onboarding">Start the free trial</a>.')]},
     ],
     "faq": [
         ("How often should I record fridge temperatures?",
@@ -123,7 +123,7 @@ US = {
             ("p", f"Your log should show a real reading for every unit, who took it, and what you did when a reading was out of range. How inspections are scored in {P.CITY_LINKS}.")]},
         {"type": "split", "shot": "checklists", "h2": "How Blueroll does it", "blocks": [
             ("p", 'In Blueroll the same checks are on your team&rsquo;s phones. Every check has a safe range, so a reading outside it is flagged the moment it is logged, the manager is notified, and the corrective action is recorded on the same entry. See <a href="haccp-checklists.html">how the checklists work</a>.'),
-            ("p", 'Try it free for 14 days, no card needed. <a href="https://app.blueroll.app/">Start the free trial</a>.')]},
+            ("p", 'Try it free for 14 days, no card needed. <a href="https://app.blueroll.app/onboarding">Start the free trial</a>.')]},
     ],
     "faq": [
         ("What temperature should a walk-in cooler be?",

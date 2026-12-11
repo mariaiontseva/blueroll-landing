@@ -151,7 +151,7 @@ def build_pdf():
 CFG = {
     "file": "opening-closing-checks-template.html", "url": URL, "lang": "en-GB", "hreflang": False,
     "slug": "opening-closing", "source": "haccp-template:opening-closing", "subject": "New opening and closing checks download (UK)",
-    "pdf": PDF, "img": STEM, "hero_sheet": 2,
+    "pdf": PDF, "img": STEM,
     "title": "Opening and Closing Checks Template: Free PDF | Blueroll",
     "desc": "Free opening and closing checks template for UK kitchens, with the Safer Food Better Business checks written in, a filled-in example and an extra checks log.",
     "doc_name": "Opening and closing checks template (UK)",
@@ -167,7 +167,7 @@ CFG = {
              "Filled-in opening and closing checks sheet, with ticks, one failed fridge check and the note of what was done",
              "Blank extra checks log: deep clean, maintenance, dishwasher, probe thermometer and pest control"],
     "sections": [
-        {"type": "split", "sheet": 1, "h2": "How to use the sheet", "blocks": [
+        {"type": "split", "sheet": 2, "h2": "How to use the sheet", "blocks": [
             ("ol", ["Pin the week&rsquo;s sheet up by the kitchen door.",
                     "The first person in ticks the opening checks before any food prep starts.",
                     "The last person out ticks the closing checks.",

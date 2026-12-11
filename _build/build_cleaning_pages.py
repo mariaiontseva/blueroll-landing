@@ -31,6 +31,7 @@ import json
 import re
 from pathlib import Path
 from crumbs import unify  # shared breadcrumb component
+from image_seo import stamp  # names the blank sheet as the page's main image
 
 ROOT = Path(__file__).resolve().parent.parent
 SKELETON = (ROOT / "free-haccp-template.html").read_text()
@@ -413,9 +414,8 @@ def build_head(cfg):
     title = cfg["title"]
     og_title = title.replace(" | Blueroll", "")
     desc = cfg["desc"]
-    # The page's share card (_build/og_cards.py) when it has one, else the PDF page image.
-    from og_cards import card_or
-    img = card_or(cfg["url"], f'https://blueroll.app/uploads/{cfg["img"]}-{cfg.get("og_page", 2)}.png')
+    # The blank sheet, never a title card: these pages are found in Google Images (see _build/image_seo.py).
+    img = f'https://blueroll.app/uploads/{cfg["img"]}-1.png?v={IMG_V}'
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}}
         for q, a in cfg["faq"]]}
@@ -624,7 +624,10 @@ def build(configs):
     for cfg in configs:
         page = build_head(cfg) + build_body(cfg) + "\n" + build_tail(cfg)
         title, desc = check(cfg, page)
-        (ROOT / cfg["file"]).write_text(unify(page))
+        page = unify(page)
+        if cfg["pdf"] != "blueroll-restaurant-health-inspection-checklist.pdf":  # that page stamps itself after its redesign
+            page = stamp(cfg["file"], page)
+        (ROOT / cfg["file"]).write_text(page)
         print(f"built {cfg['file']}\n  title ({len(title)}): {title}\n  desc ({len(desc)}): {desc}")
 
 
@@ -677,7 +680,7 @@ UK = {
          "after": [("p", 'A schedule nobody signs, a week initialled in one pen, sanitiser mixed by guesswork and one cloth for raw and ready-to-eat areas all lose marks. <a href="food-hygiene-ratings-explained.html">Food hygiene ratings explained</a> shows how the scores add up.')]},
         {"type": "split", "shot": "checklists", "h2": "How Blueroll does it", "blocks": [
             ("p", 'Blueroll puts the same schedule on your team&rsquo;s phones. Each job is ticked with a name and a time, a manager signs off the finished list, and the record files itself, ready for an inspection. See <a href="haccp-checklists.html">how the checklists work</a>.'),
-            ("p", 'It costs &pound;24.99 per site per month after a 14-day free trial, with no card needed, and we set it up for you, free. <a href="https://app.blueroll.app/">Start the free trial</a>.')]},
+            ("p", 'It costs &pound;24.99 per site per month after a 14-day free trial, with no card needed, and we set it up for you, free. <a href="https://app.blueroll.app/onboarding">Start the free trial</a>.')]},
     ],
     "faq": [
         ("How often should a commercial kitchen be cleaned?",
@@ -754,7 +757,7 @@ US = {
                    (None, "No record of cleaning", "Initials on every task show it happens every day, not only on inspection day.")]},
         {"type": "split", "shot": "checklists", "h2": "How Blueroll does it", "blocks": [
             ("p", 'Blueroll puts the same checklist on your team&rsquo;s phones. Every task is ticked with a name and a time, a manager signs off the finished list, and the record is ready to show your health inspector. See <a href="haccp-checklists.html">how the checklists work</a>.'),
-            ("p", 'Try it free for 14 days, no card needed. <a href="https://app.blueroll.app/">Start the free trial</a>.')]},
+            ("p", 'Try it free for 14 days, no card needed. <a href="https://app.blueroll.app/onboarding">Start the free trial</a>.')]},
     ],
     "faq": [
         ("How often should a restaurant be cleaned?",

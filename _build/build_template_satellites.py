@@ -17,9 +17,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from template_satellites_config import SEGMENTS, PAGES_COUNT  # noqa: E402
 from crumbs import unify  # shared breadcrumb component
+from image_seo import LD  # the main page's own image block, not for the satellites
 
 ROOT = Path(__file__).resolve().parent.parent
-SKELETON = (ROOT / "free-haccp-template.html").read_text()
+SKELETON = LD.sub("", (ROOT / "free-haccp-template.html").read_text())
 
 MAIN_URL = "https://blueroll.app/free-haccp-template.html"
 MAIN_TITLE = "Free HACCP Plan Template UK: PDF &amp; Cleaning Schedule"
