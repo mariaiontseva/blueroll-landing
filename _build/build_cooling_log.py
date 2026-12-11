@@ -53,7 +53,7 @@ th.sub2 { font-size: 7.6pt; font-weight: 600; color: #454b53; text-align: center
 .box { display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid #6b727b; border-radius: .7mm; vertical-align: middle; }
 """
 
-COLS = (17, 19, 6, 5, 6, 5, 6, 5, 25, 6)
+COLS = (17, 19, 6, 5, 6, 5, 6, 5, 24, 7)
 
 
 def log_sheet(example):

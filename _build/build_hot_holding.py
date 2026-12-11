@@ -49,13 +49,13 @@ th.sub2 { font-size: 7.6pt; font-weight: 600; color: #454b53; text-align: center
 .rule { display: flex; gap: 6mm; margin-top: 3mm; flex: none; }
 .rule > div { flex: 1; border: 1px solid #d9dedb; border-radius: 2mm; padding: 2.5mm 3mm; font-size: 8.3pt; line-height: 1.4; color: #2e333a; }
 .rule b { display: block; font-size: 8.8pt; color: #16181d; margin-bottom: .8mm; }
-.combo { width: 100%; border-collapse: collapse; margin-top: 1mm; }
+.combo { border: none; margin-top: 1mm; }
 .combo td { height: auto; padding: .6mm 0; border: none; font-size: 8.3pt; }
 """
 
 
 def hot_sheet(example):
-    cols = '<colgroup>' + ''.join(f'<col style="width:{w}%">' for w in (14, 12.5, 6.5, 5.5, 5, 5.5, 5, 5.5, 5, 29.5, 6)) + '</colgroup>'
+    cols = '<colgroup>' + ''.join(f'<col style="width:{w}%">' for w in (14, 13, 7, 6, 5, 6, 5, 6, 5, 26, 7)) + '</colgroup>'
     th = ('<tr><th rowspan="2">Food</th><th rowspan="2" class="v">Equipment</th>'
           '<th rowspan="2" class="c v">Time in</th>'
           '<th colspan="6" class="c v" style="padding-bottom:1mm">Probe checks: time and &deg;C</th>'

@@ -5,10 +5,9 @@
   blueroll-restaurant-cleaning-checklist.pdf US, Letter: daily checklist, filled example, weekly/monthly + sanitizer log
 
 This file also holds the shared look of the printable templates (cleaning, temperature
-logs, allergen matrix): small logo top-left, large title, one short line under it,
-a light header row, tall writing rows that fill the page, one quiet footer line.
-Black text on white, so the sheets print well in black and white. The filled
-examples are written in a handwriting font. HTML is printed with headless Chrome,
+logs, allergen matrix): a green band with the white wordmark, a title large enough to read
+in Google Images, one short line under it, a tinted header row, tall writing rows that
+fill the page, one quiet footer line. The filled examples are written in a handwriting font. HTML is printed with headless Chrome,
 previews come from pdftoppm. Run from the repo root:
 
     python3 _build/build_cleaning_pdfs.py
@@ -31,6 +30,7 @@ E = html.escape
 
 INK, SOFT, QUIET = "#16181d", "#454b53", "#8a9099"
 HAND = "#1d3a8a"
+DEEP, TINT, PALE = "#11523a", "#d9e9e0", "#eff6f2"  # the logo's dark green: band; header row; section rows
 
 CSS = Template("""
 @page { size: $size; margin: 0; }
@@ -40,35 +40,35 @@ body { font-family: 'Geist', -apple-system, sans-serif; color: #16181d; font-siz
        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: $w; height: $h; padding: $pad; display: flex; flex-direction: column; page-break-after: always; overflow: hidden; }
 .page:last-child { page-break-after: auto; }
-.brand { display: flex; align-items: center; gap: 1.5mm; font-size: 10pt; font-weight: 700; letter-spacing: -0.01em; flex: none; }
-.brand svg { height: 5mm; width: auto; display: block; }
-h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; margin: 5mm 0 0; flex: none; }
-.lead { font-size: 9.5pt; color: #454b53; margin: 2mm 0 0; flex: none; white-space: nowrap; }
-.fields { display: flex; gap: 9mm; margin-top: 4.5mm; flex: none; }
+.band { background: #11523a; color: #fff; margin: calc(-1 * $pt) calc(-1 * $px) 0; padding: 8mm $px 6.5mm; flex: none; }
+.wm svg { height: 4mm; width: auto; display: block; }
+h1 { font-size: 35pt; font-weight: 700; letter-spacing: -0.035em; line-height: 1; margin: 4.4mm 0 0; white-space: nowrap; }
+.lead { font-size: 9.5pt; color: #d3e5db; margin: 2.6mm 0 0; white-space: nowrap; }
+.fields { display: flex; gap: 9mm; margin-top: 3.2mm; flex: none; }
 .field { flex: 1; display: flex; align-items: flex-end; gap: 2.2mm; min-width: 0; }
 .field > span { font-size: 9pt; font-weight: 600; white-space: nowrap; padding-bottom: 1.1mm; }
-.field .line { flex: 1; min-width: 0; border-bottom: 1px solid #8a9099; height: 8mm; padding-left: 1.5mm;
+.field .line { flex: 1; min-width: 0; border-bottom: 1px solid #5d6a64; height: 8mm; padding-left: 1.5mm;
                font-family: 'Caveat', cursive; font-size: 15pt; line-height: 9.2mm; color: #1d3a8a; white-space: nowrap; }
-.grow { flex: 1 1 auto; min-height: 0; margin-top: 5mm; }
+.grow { flex: 1 1 auto; min-height: 0; margin-top: 4.2mm; }
 .fixed { flex: none; }
-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-th { background: #f1f4f2; color: #16181d; font-size: 8.5pt; font-weight: 700; text-align: left; line-height: 1.2;
-     padding: 2.2mm 2mm; vertical-align: bottom; border-bottom: 1px solid #9aa19d; }
-th.c { text-align: center; padding-left: .5mm; padding-right: .5mm; }
-td { height: 9mm; padding: 0 2mm; border-bottom: 1px solid #c9cfcb; vertical-align: middle; line-height: 1.25; }
-th.v, td.v { border-left: 1px solid #d9dedb; }
-td.item { font-weight: 500; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1.2px solid #11523a; }
+th { background: #d9e9e0; color: #0a3d2c; font-size: 9pt; font-weight: 700; text-align: left; line-height: 1.2;
+     padding: 2mm; vertical-align: middle; border-bottom: 1.2px solid #11523a; }
+th.c { text-align: center; font-size: 8.5pt; letter-spacing: -.01em; padding-left: .3mm; padding-right: .3mm; }
+td { height: 7.4mm; padding: 0 2mm; border-bottom: 1px solid #b5c3bb; vertical-align: middle; line-height: 1.25; }
+th.v, td.v { border-left: 1px solid #a9b9b0; }
+td.item { font-weight: 600; letter-spacing: -.012em; }
 td.sub { color: #454b53; font-size: 8.5pt; }
 td.cell { text-align: center; padding: 0; font-family: 'Caveat', cursive; font-size: 14pt; color: #1d3a8a; white-space: nowrap; }
 td.hand { font-family: 'Caveat', cursive; font-size: 13.5pt; color: #1d3a8a; white-space: nowrap; overflow: hidden; }
-tr.sec td { height: 6.5mm; font-size: 8.5pt; font-weight: 700; vertical-align: bottom; padding-bottom: 1.3mm; }
+tr.sec td { background: #eff6f2; color: #11523a; height: 6.4mm; font-size: 9.5pt; font-weight: 700; }
 .note { font-size: 8.5pt; color: #454b53; margin: 2mm 0 0; flex: none; }
 .note b { color: #16181d; font-weight: 600; }
 h2 { font-size: 10.5pt; font-weight: 700; letter-spacing: -0.01em; margin: 6mm 0 0; flex: none; }
 .write { margin-top: 4mm; flex: none; }
 .write > span { font-size: 9pt; font-weight: 600; }
 .ruled { position: relative; }
-.ruled .r { height: 8.6mm; border-bottom: 1px solid #c9cfcb; }
+.ruled .r { height: 8.6mm; border-bottom: 1px solid #8e9c95; }
 .ruled .hand { position: absolute; left: 1.5mm; right: 0; top: 2.1mm; font-family: 'Caveat', cursive; font-size: 13.5pt;
                line-height: 8.6mm; color: #1d3a8a; }
 .text { font-size: 8.5pt; color: #2e333a; line-height: 1.45; }
@@ -83,12 +83,16 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700'
          '&family=Caveat:wght@500&display=block" rel="stylesheet">')
 
-# After the fonts load, each .grow block is filled: tables marked data-extend get
+# After the fonts load, a title too long for one line is made smaller. Each .grow block is filled: tables marked data-extend get
 # more blank rows while a whole row still fits, then the space left over is shared
 # between the writing rows (tr.w), so the table always reaches the footer.
 # A red outline marks a table that does not fit, so it shows in the check renders.
 FILL_JS = """<script>
 document.fonts.ready.then(function () {
+  document.querySelectorAll('.band h1').forEach(function (h) {
+    var s = parseFloat(getComputedStyle(h).fontSize), r = document.createRange(); r.selectNodeContents(h);
+    while (r.getBoundingClientRect().width > h.clientWidth && s > 20) { s -= .5; h.style.fontSize = s + 'px'; }
+  });
   document.querySelectorAll('.lead').forEach(function (l) {
     if (l.scrollWidth > l.clientWidth + 1) { l.style.outline = '3px solid red'; l.setAttribute('data-extra', 'lead too long'); }
   });
@@ -110,21 +114,13 @@ document.fonts.ready.then(function () {
 </script>"""
 
 
-def _logo_path() -> str:
-    svg = (ROOT / "blueroll-logo.svg").read_text()
-    return re.search(r' d="([^"]+)"', svg).group(1)
-
-
-LOGO = ('<svg viewBox="154 97 261 360" xmlns="http://www.w3.org/2000/svg">'
-        '<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0" stop-color="#006A4C"/><stop offset="1" stop-color="#003526"/></linearGradient></defs>'
-        f'<path d="{_logo_path()}" fill="url(#lg)"/></svg>')
+WORDMARK = re.sub(r"<title>.*?</title>", "", (ROOT / "assets" / "blueroll-wordmark-white.svg").read_text())
 
 
 def head(title: str, lead: str = "") -> str:
-    """Logo, title, and at most one short line under it. `title` is HTML."""
-    out = f'<div class="brand">{LOGO}<span>Blueroll</span></div><h1>{title}</h1>'
-    return out + (f'<p class="lead">{lead}</p>' if lead else "")
+    """The green band: wordmark, title, and at most one short line under it. `title` is HTML."""
+    return (f'<div class="band"><div class="wm">{WORDMARK}</div><h1>{title}</h1>'
+            + (f'<p class="lead">{lead}</p>' if lead else "") + '</div>')
 
 
 def fields(*pairs) -> str:
@@ -155,7 +151,8 @@ def page(*parts: str) -> str:
 
 def render(pages, size, w, h, out_pdf: Path, title: str, lang: str = "en-GB",
            pad: str = "10mm 13mm 8mm", extra_css: str = "") -> None:
-    css = CSS.substitute(size=size, w=w, h=h, pad=pad) + extra_css
+    top, side = pad.split()[:2]
+    css = CSS.substitute(size=size, w=w, h=h, pad=pad, pt=top, px=side) + extra_css
     doc = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{E(title)}</title>{FONTS}'
            f'<style>{css}</style></head><body>{"".join(pages)}{FILL_JS}</body></html>')
     with tempfile.TemporaryDirectory() as tmp:
@@ -168,13 +165,14 @@ def render(pages, size, w, h, out_pdf: Path, title: str, lang: str = "en-GB",
 
 
 def page_images(pdf: Path, width: int, first: int = 1, last: int = 0):
-    """Each page of the PDF as an RGB image `width` px wide (sharp on 2x screens)."""
+    """Each page of the PDF as an RGB image `width` px wide (sharp on 2x screens). Drawn twice as large first: even lines."""
     with tempfile.TemporaryDirectory() as tmp:
-        cmd = ["pdftoppm", "-png", "-scale-to-x", str(width), "-scale-to-y", "-1", "-f", str(first)]
+        cmd = ["pdftoppm", "-png", "-scale-to-x", str(width * 2), "-scale-to-y", "-1", "-f", str(first)]
         if last:
             cmd += ["-l", str(last)]
         subprocess.run(cmd + [str(pdf), f"{tmp}/p"], check=True)
-        return [Image.open(p).convert("RGB") for p in sorted(Path(tmp).glob("p-*.png"))]
+        big = [Image.open(p).convert("RGB") for p in sorted(Path(tmp).glob("p-*.png"))]
+        return [im.resize((width, round(im.height / 2)), Image.LANCZOS) for im in big]
 
 
 def previews(pdf: Path, stem: str, width: int = 1240) -> None:
@@ -277,7 +275,7 @@ def uk_monthly() -> str:
           '<th class="v" style="width:12%">Date done</th><th class="v" style="width:11%">Done by</th>'
           '<th class="v" style="width:12%">Checked by</th><th class="v">Notes</th></tr>')
     rows = "".join(
-        f'<tr class="w"><td class="item">{job}</td><td class="sub">{freq}</td>' + '<td class="hand v"></td>' * 4 + '</tr>'
+        f'<tr class="w" style="height:9mm"><td class="item">{job}</td><td class="sub">{freq}</td>' + '<td class="hand v"></td>' * 4 + '</tr>'
         for job, freq in UK_MONTHLY)
     table = f'<table><thead>{th}</thead><tbody>{rows}</tbody></table>'
     text = ('<div class="cols">'
@@ -307,7 +305,7 @@ US_ROWS = [
     ("Prep tables &amp; food-contact surfaces", "Every 4 hrs in use", "Wash, rinse, sanitize"),
     ("Cutting boards &amp; utensils", "After each task", "Wash, rinse, sanitize"),
     ("Sanitizer buckets &amp; wiping cloths", "Every shift", "Fresh solution; test strip"),
-    ("Handwashing sinks", "Every shift", "Clean; soap and towels stocked"),
+    ("Handwashing sinks", "Every shift", "Clean; restock soap, towels"),
     ("Flat-top, grill &amp; fryer", "At close", "Scrape, degrease"),
     ("Reach-ins: handles &amp; gaskets", "At close", "Wash, sanitize"),
     ("Dish machine", "At close", "Drain, clean screens and arms"),
@@ -336,7 +334,7 @@ US_FILLED = [
 
 
 def us_daily(example: bool) -> str:
-    th = ('<tr><th style="width:31%">Task</th><th style="width:15%">When</th>'
+    th = ('<tr><th style="width:32%">Task</th><th style="width:15%">When</th>'
           '<th style="width:24%">How</th>' + day_heads() + '</tr>')
     rows = []
     for i, r in enumerate(US_ROWS):
@@ -365,7 +363,7 @@ def us_daily(example: bool) -> str:
     rule = ('<p class="note"><b>Clean, rinse, sanitize:</b> food-contact surfaces in constant use with TCS food '
             'get cleaned and sanitized at least every 4 hours (FDA Food Code 4-602.11). '
             'Keep wiping cloths in sanitizer between uses.</p>')
-    return page(head("Daily restaurant cleaning checklist", lead), top, grow(table), rule, notes, sign, foot(US_NAME))
+    return page(head("Restaurant cleaning checklist", lead), top, grow(table), rule, notes, sign, foot(US_NAME))
 
 
 US_PERIODIC = [
@@ -384,7 +382,7 @@ US_PERIODIC = [
 
 
 def us_periodic() -> str:
-    th = ('<tr><th style="width:41%">Task</th><th style="width:23%">How often</th><th class="v">Date done</th>'
+    th = ('<tr><th style="width:38%">Task</th><th style="width:26%">How often</th><th class="v">Date done</th>'
           '<th class="v">By</th><th class="v">Checked</th></tr>')
     rows = "".join(
         f'<tr><td class="item">{t}</td><td class="sub">{f}</td>' + '<td class="hand v"></td>' * 3 + '</tr>'

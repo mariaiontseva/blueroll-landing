@@ -17,10 +17,10 @@ import build_cleaning_pdfs as B  # noqa: E402
 EXTRA_CSS = """
 td.yn { text-align: center; padding: 0; font-family: 'Caveat', cursive; font-size: 14pt; line-height: 1; color: #1d3a8a; }
 td.num { color: #5c626b; font-size: 8pt; text-align: right; padding: 0 1.5mm 0 0; }
-td.chk { font-size: 8.5pt; font-weight: 500; padding-top: .6mm; padding-bottom: .6mm; }
-td.fix { font-family: 'Caveat', cursive; font-size: 11.5pt; line-height: 1; color: #1d3a8a; padding-top: .4mm; padding-bottom: .4mm; }
-table.chkl td { height: 6.2mm; }
-table.chkl tr.sec td { height: 6mm; }
+td.chk { font-size: 8.5pt; font-weight: 500; padding-top: 0; padding-bottom: 0; }
+td.fix { font-family: 'Caveat', cursive; font-size: 11pt; line-height: .95; color: #1d3a8a; padding-top: .2mm; padding-bottom: .2mm; }
+table.chkl td { height: 5.6mm; }
+table.chkl tr.sec td { height: 5.6mm; }
 .ref2 { margin-top: 2mm; font-size: 8.5pt; }
 .ref2 div { display: grid; grid-template-columns: 38mm 1fr; gap: 3mm; border-bottom: 1px solid #d9dedb; padding: 1.3mm 0; }
 .ref2 b { font-weight: 600; }
@@ -96,7 +96,7 @@ def checklist(example: bool) -> str:
         top = B.fields(("Date and time", ""), ("Done by", ""))
     score = ('<p class="note"><b>Score:</b> count the yes answers out of 24. Fix the first four sections first: they match '
              'the FDA&rsquo;s five risk factors for foodborne illness and usually cost the most points.</p>')
-    return B.page(B.head("Restaurant self-inspection checklist", lead), top, B.grow(table), score, B.foot(NAME))
+    return B.page(B.head("Health inspection checklist", lead), top, B.grow(table), score, B.foot(NAME))
 
 
 def log_page() -> str:

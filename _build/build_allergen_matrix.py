@@ -18,7 +18,9 @@ Run from the repo root:
 
     python3 _build/build_allergen_matrix.py
 """
+import base64
 import html
+import io
 import sys
 from pathlib import Path
 
@@ -85,17 +87,22 @@ NAME = "allergen matrix template"
 PAD = "10mm 12mm 8mm"
 
 EXTRA_CSS = """
-.matrix th.al { padding: 1.8mm 0; }
-.matrix th.al div { writing-mode: vertical-rl; transform: rotate(180deg); height: 26mm; margin: 0 auto;
-                    font-size: 8.5pt; line-height: 1.12; text-align: left; white-space: normal; }
-.matrix th.notes span { display: block; font-weight: 400; color: #454b53; margin-top: .8mm; }
+.matrix th.ic { background: #fff; border-bottom: 0; padding: 1.4mm .6mm .6mm; height: 13mm; }
+.matrix th.ic img { max-width: 11.6mm; max-height: 10.6mm; display: block; margin: 0 auto; }
+.matrix th.al { padding: 1.5mm 0; }
+.matrix th.al div { writing-mode: vertical-rl; transform: rotate(180deg); height: 27mm; margin: 0 auto;
+                    font-size: 9pt; line-height: 1.12; text-align: left; white-space: normal; }
+.matrix th.dish, .matrix th.notes { vertical-align: bottom; font-size: 10.5pt; }
+.matrix th.notes span { display: block; font-size: 8pt; font-weight: 400; letter-spacing: 0; margin-top: .8mm; }
+.matrix td.hand { font-size: 12.5pt; line-height: .95; white-space: normal; }
 .matrix td.cell { font-size: 15pt; }
-.split { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 116mm 1fr; grid-template-rows: minmax(0, 1fr);
-         column-gap: 10mm; margin-top: 5mm; }
+.matrix td.cell:nth-child(odd) { background: #f3f8f5; }
+.split { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 124mm 1fr; grid-template-rows: minmax(0, 1fr);
+         column-gap: 9mm; margin-top: 4.5mm; }
 .split .grow { margin-top: 0; }
-.split .text { display: flex; flex-direction: column; gap: 4.2mm; }
+.split .text { display: flex; flex-direction: column; gap: 3mm; font-size: 8pt; line-height: 1.38; }
 .split .text ul.two { columns: 2; column-gap: 6mm; }
-.split .text li { break-inside: avoid; }
+.split .text li { break-inside: avoid; margin-bottom: .5mm; }
 .split .src { font-size: 8pt; color: #5c626b; margin-top: 1.4mm; }
 """
 
@@ -105,12 +112,28 @@ def fields(vals=("", "", "")) -> str:
     return B.fields(*zip(labels, vals))
 
 
+def engraving(name: str, px: int = 220) -> str:
+    """The allergen's engraving from Natasha's Law, cropped and printed in the logo's dark green, as a data URI."""
+    stem = {"Soybeans": "soya", "Tree nuts": "nuts"}.get(name, name.lower().replace(" ", "-"))
+    im = Image.open(ROOT / "assets" / "natasha" / "allergens" / f"{stem}.webp").convert("RGBA")
+    grey = Image.alpha_composite(Image.new("RGBA", im.size, "#fff"), im).convert("L")
+    ink = grey.point(lambda v: min(255, round((255 - v) * 1.15)))
+    ink = ink.crop(ink.point(lambda v: 255 if v > 46 else 0).getbbox())
+    ink.thumbnail((px, px), Image.LANCZOS)
+    out = Image.new("RGBA", ink.size, "#073828")
+    out.putalpha(ink)
+    buf = io.BytesIO()
+    out.save(buf, "PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
 def matrix_table(rows) -> str:
-    # 273 mm wide: dish 58 mm, 14 x 11.4 mm, notes the rest
-    cols = '<colgroup><col style="width:58mm">' + '<col style="width:11.4mm">' * 14 + '<col></colgroup>'
-    th = ('<tr><th>Dish, drink, sauce or side</th>'
-          + "".join(f'<th class="al v"><div>{E(n)}</div></th>' for n in NAMES)
-          + '<th class="notes v">Notes<span>Which cereal or nut? Why may contain?</span></th></tr>')
+    # 273 mm wide: dish 52 mm, 14 x 12.9 mm, notes the rest
+    cols = '<colgroup><col style="width:52mm">' + '<col style="width:12.9mm">' * 14 + '<col></colgroup>'
+    th = ('<tr><th rowspan="2" class="dish">Dish, drink,<br>sauce or side</th>'
+          + "".join(f'<th class="ic v"><img src="{engraving(n)}" alt=""></th>' for n in NAMES)
+          + '<th rowspan="2" class="notes v">Notes<span>Which cereal or nut? Why may contain?</span></th></tr><tr>'
+          + "".join(f'<th class="al v"><div>{E(n)}</div></th>' for n in NAMES) + '</tr>')
     body = []
     for dish, marks, note in rows:
         cells = "".join(f'<td class="cell v">{E(marks.get(n, ""))}</td>' for n in NAMES)
@@ -121,7 +144,7 @@ def matrix_table(rows) -> str:
 def sheet_blank() -> str:
     lead = ("One row per dish, drink, sauce or side. Tick &#10003; each allergen it contains, write M for may contain "
             "(cross-contact you cannot rule out), leave the rest blank.")
-    return B.page(B.head("Allergen matrix", lead), fields(), B.grow(matrix_table([("", {}, "")]), extend=True),
+    return B.page(B.head("Allergen matrix template", lead), fields(), B.grow(matrix_table([("", {}, "")]), extend=True),
                   B.foot(NAME))
 
 

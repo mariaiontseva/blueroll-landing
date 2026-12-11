@@ -16,7 +16,7 @@ import build_cleaning_pdfs as B  # noqa: E402
 
 EXTRA_CSS = """
 td.read { text-align: center; padding: 0; font-family: 'Caveat', cursive; font-size: 14pt; color: #1d3a8a; white-space: nowrap; }
-.circ { display: inline-block; border: 1.3px solid #1d3a8a; border-radius: 50%; padding: 0 1.2mm; line-height: 1.1; }
+.circ { display: inline-block; border: 1.3px solid #1d3a8a; border-radius: 50%; padding: 0 .8mm; line-height: 1.1; }
 .ref { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; margin-top: 2mm; font-size: 8.5pt; }
 .ref div { display: flex; justify-content: space-between; gap: 3mm; border-bottom: 1px solid #d9dedb; padding: 1.3mm 0; }
 .ref b { font-weight: 600; }
@@ -39,7 +39,7 @@ def weekly(title, lead, units, extra_rows, filled, top, notes, sign, rule_note, 
 
 
 def circ(bad, good):
-    return f'<span style="font-size:12.5pt"><span class="circ">{bad}</span> &rarr; {good}</span>'
+    return f'<span style="font-size:11.5pt;letter-spacing:-.03em"><span class="circ">{bad}</span>&rarr;{good}</span>'
 
 
 # ---------------------------------------------------------------- UK (A4, C)

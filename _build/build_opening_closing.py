@@ -57,7 +57,6 @@ EX_CROSS = {("open", 0, 1)}  # Tuesday: fridge 2 too warm at opening
 SHEET_CSS = """
 td { height: 7mm; }
 td.item { font-size: 8.4pt; }
-tr.sec td { background: #f6f8f7; }
 td.own { color: #8a9099; font-style: italic; font-weight: 400; }
 tr.x td { height: 11.5mm; }
 """
