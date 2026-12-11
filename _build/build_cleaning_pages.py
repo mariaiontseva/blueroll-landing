@@ -413,7 +413,9 @@ def build_head(cfg):
     title = cfg["title"]
     og_title = title.replace(" | Blueroll", "")
     desc = cfg["desc"]
-    img = f'https://blueroll.app/uploads/{cfg["img"]}-{cfg.get("og_page", 2)}.png'
+    # The page's share card (_build/og_cards.py) when it has one, else the PDF page image.
+    from og_cards import card_or
+    img = card_or(cfg["url"], f'https://blueroll.app/uploads/{cfg["img"]}-{cfg.get("og_page", 2)}.png')
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}}
         for q, a in cfg["faq"]]}

@@ -40,7 +40,14 @@ CHROME_FOOTER = _SRC[_SRC.rindex("<!-- ============ FOOTER ============ -->"):_S
 assert "nav-burger" in CHROME_NAV and "mobile-menu" in CHROME_NAV, "nav extraction broke"
 assert "br-site-footer" in CHROME_FOOTER and "getElementById('nav-burger')" in CHROME_FOOTER, "footer extraction broke"
 
-UPDATED = date.today().strftime("%-d %B %Y")
+# The day the FSA data was fetched (the weekly workflow fetches and builds on the same day).
+def og_image(slug: str) -> str:
+    """The page's share card from _build/og_cards.py (uploads/og/<slug>.jpg), or the site-wide image."""
+    card = Path(__file__).resolve().parent.parent / "uploads" / "og" / f"{slug}.jpg"
+    return f"https://blueroll.app/uploads/og/{slug}.jpg" if card.exists() else "https://blueroll.app/og-image.png"
+
+
+UPDATED = date.fromisoformat(DATA["fetched"][:10]).strftime("%-d %B %Y")
 
 # The pages owners land on from search. Same four links on every area page and the hub.
 OWNER_LINKS = """<div class="rel">
@@ -111,10 +118,15 @@ def build_page(slug: str) -> str:
         if counts[r] and w < 0.5:
             widths[r] = 0.5
 
-    title = f"Food Hygiene Ratings in {name}: {fmt_n(rated)} Kitchens Rated 0&ndash;5 | Blueroll"
+    # Titles within 60 characters (10.12.2026): the count goes first, then the brand, for long area names.
+    title = next(t for t in (f"Food Hygiene Ratings in {name}: {fmt_n(rated)} Kitchens | Blueroll",
+                             f"Food Hygiene Ratings in {name} | Blueroll",
+                             f"Food Hygiene Ratings in {name}") if len(t) <= 60 or t.endswith(name))
     og_title = f"Food Hygiene Ratings in {name}"
     desc = (f"Every rated food business in {name}: {b['pct5']}% hold a 5 and {b['low']} need improvement. "
             f"Live map, this month's changes and the full 0-1 list. Updated weekly.")
+    if len(desc) > 160:
+        desc = desc.removesuffix(" Updated weekly.")
     assert len(strip_tags(desc)) < 175, f"{slug}: description too long"
 
     worst = b["worst"]
@@ -161,7 +173,7 @@ def build_page(slug: str) -> str:
     s = TEMPLATE
     subs = {
         "{{TITLE}}": title, "{{OG_TITLE}}": og_title, "{{DESC}}": esc(desc).replace("&amp;", "&"),
-        "{{SLUG}}": slug, "{{NAME}}": name, "{{COUNCIL}}": council,
+        "{{SLUG}}": slug, "{{NAME}}": name, "{{COUNCIL}}": council, "{{OG_IMAGE}}": og_image(f"food-hygiene-ratings-{slug}"),
         "{{CHROME_NAV}}": CHROME_NAV, "{{CHROME_FOOTER}}": CHROME_FOOTER,
         "{{UPDATED}}": UPDATED, "{{TOTAL}}": fmt_n(b["total"]), "{{RATED}}": fmt_n(rated),
         "{{PCT5}}": str(b["pct5"]), "{{LOW}}": fmt_n(b["low"]),
@@ -209,11 +221,11 @@ def build_hub() -> str:
     rows = table_rows(s for s in BOROUGHS if s in DATA["boroughs"])
     city_rows = table_rows(s for s in CITIES if s in DATA["boroughs"])
 
-    title = "Food Hygiene Ratings: London Boroughs and Major UK Cities | Blueroll"
-    desc = (f"Food hygiene ratings for all {fmt_n(tot)} registered food businesses across London's 33 boroughs "
-            f"and {len(CITIES)} major UK cities: share of 5s, kitchens needing improvement, weekly updates.")
+    title = "Food Hygiene Ratings in London and UK Cities | Blueroll"
+    desc = (f"Food hygiene ratings for all {fmt_n(tot)} food businesses in London's 33 boroughs "
+            f"and {len(CITIES)} UK cities: share of 5s, kitchens needing improvement, weekly updates.")
     head = head.replace("{{TITLE}}", title).replace("{{OG_TITLE}}", "Food Hygiene Ratings: London and Major UK Cities")
-    head = head.replace("{{DESC}}", desc)
+    head = head.replace("{{DESC}}", desc).replace("{{OG_IMAGE}}", og_image("food-hygiene-ratings-index"))
     head = head.replace('<link rel="canonical" href="https://blueroll.app/food-hygiene-ratings/{{SLUG}}.html">',
                         '<link rel="canonical" href="https://blueroll.app/food-hygiene-ratings/">')
     head = head.replace('<meta property="og:url" content="https://blueroll.app/food-hygiene-ratings/{{SLUG}}.html">',
@@ -277,7 +289,7 @@ SM_END = "<!-- borough-pages:end -->"
 def update_sitemap() -> None:
     p = ROOT / "sitemap.xml"
     s = p.read_text()
-    today = date.today().isoformat()
+    today = datetime.utcnow().date().isoformat()  # UTC, so the sitemap never dates a page tomorrow
     urls = [f'  <url><loc>https://blueroll.app/food-hygiene-ratings/</loc><lastmod>{today}</lastmod></url>'] + [
         f'  <url><loc>https://blueroll.app/food-hygiene-ratings/{slug}.html</loc><lastmod>{today}</lastmod></url>'
         for slug in sorted(AREAS)]

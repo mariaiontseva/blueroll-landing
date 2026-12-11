@@ -22,6 +22,7 @@ import sys
 from datetime import date
 from pathlib import Path
 from crumbs import unify  # shared breadcrumb component
+from og_cards import card_or  # the page's share card from _build/og_cards.py, or og-image.png
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "food-hygiene-ratings"
@@ -508,7 +509,7 @@ def build(as_of, csv_path, nat, councils) -> str:
                               "Below 5: share with hygienic food handling score 10 or more",
                               "Median days since inspection"],
          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": csv_url}]},
-        {"@type": "Article", "headline": h1, "description": desc, "image": f"{SITE}/og-image.png",
+        {"@type": "Article", "headline": h1, "description": desc, "image": card_or(URL),
          "datePublished": PUBLISHED, "dateModified": as_of, "inLanguage": "en-GB",
          "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"},
          "mainEntityOfPage": {"@type": "WebPage", "@id": URL}},
@@ -539,13 +540,13 @@ def build(as_of, csv_path, nat, councils) -> str:
 <meta property="og:url" content="{URL}">
 <meta property="og:title" content="{esc(h1)}">
 <meta property="og:description" content="{esc(og_desc)}">
-<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image" content="{card_or(URL)}">
 <meta property="article:published_time" content="{PUBLISHED}">
 <meta property="article:modified_time" content="{as_of}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(h1)}">
 <meta name="twitter:description" content="{esc(og_desc)}">
-<meta name="twitter:image" content="{SITE}/og-image.png">
+<meta name="twitter:image" content="{card_or(URL)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/site-chrome.css?v=20260720-solutions-v1">

@@ -37,6 +37,14 @@ function crumbs(items) {
   return { html, ld: JSON.stringify(ld) };
 }
 
+// The page's share card from _build/og_cards.py (uploads/og/<slug>.jpg), or the site-wide image if it has none.
+function ogImage(canonical) {
+  let p = canonical.replace(SITE + '/', '');
+  if (p === '' || p.endsWith('/')) p += 'index';
+  const slug = p.replace(/\.html$/, '').replace(/\//g, '-');
+  return existsSync(join(ROOT, 'uploads', 'og', slug + '.jpg')) ? `${SITE}/uploads/og/${slug}.jpg` : `${SITE}/og-image.png`;
+}
+
 function head({ title, description, canonical, robots, ld, refresh, analytics }) {
   return `<!DOCTYPE html>
 <html lang="en-GB">
@@ -61,13 +69,13 @@ ${analytics ? '<script src="/geo-analytics.js" defer></script>\n' : ''}<link rel
 <meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${ogImage(canonical)}">
 <meta property="og:site_name" content="Blueroll">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}/og-image.png">
+<meta name="twitter:image" content="${ogImage(canonical)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -179,8 +187,10 @@ function sectionPage(s) {
   const url = `${SITE}/audit/${s.file}`;
   const c = crumbs([['Blueroll', '/'], ['Free Tools', '/tools.html'], ['Self-Audit', '/audit/'], [s.title, `/audit/${s.file}`]]);
   const mins = Math.max(3, Math.round(s.questions.length / 3));
-  const title = `${s.title} Self-Audit: Free SFBB Kitchen Check | Blueroll`;
-  const description = `A free ${s.questions.length}-question ${s.title.toLowerCase()} self-audit for UK food businesses, based on SFBB (CookSafe in Scotland). See your score and fixes on the page; download the PDF action plan.`;
+  // Titles stay within 60 characters (10.12.2026): the longer section names drop the word "Kitchen".
+  let title = `${s.title} Self-Audit: Free SFBB Kitchen Check | Blueroll`;
+  if (title.length > 60) title = `${s.title} Self-Audit: Free SFBB Check | Blueroll`;
+  const description = `Free ${s.questions.length}-question ${s.title.toLowerCase()} self-audit for UK kitchens, based on SFBB and CookSafe. Your score, the fixes and a PDF action plan.`;
   const topics = s.questions.map((q) => `<li><b>${esc(q.topic)}.</b> ${esc(fillEw(q.q))}</li>`).join('\n      ');
   return head({ title, description, canonical: url, robots: 'index, follow', ld: [c.ld], analytics: true }) +
 `${c.html}
@@ -226,8 +236,8 @@ ${tail(true)}`;
 function hubPage() {
   const url = `${SITE}/audit/`;
   const c = crumbs([['Blueroll', '/'], ['Free Tools', '/tools.html'], ['Self-Audit', '/audit/']]);
-  const title = 'Free Kitchen Self-Audits and Mock Inspection, Based on SFBB | Blueroll';
-  const description = `Free food hygiene self-audits for UK kitchens, organised by Safer Food, Better Business (CookSafe in Scotland): seven sections and a ${mockCount}-question mock inspection, with a prioritised fix list.`;
+  const title = 'Free Kitchen Self-Audits and Mock Inspection | Blueroll';
+  const description = `Free food hygiene self-audits for UK kitchens, based on SFBB and CookSafe: seven sections and a ${mockCount}-question mock inspection, with a fix list.`;
   const cards = DATA.sections.map((s) => `<a class="aud-card" href="/audit/${s.file}">
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.summary)}</p>

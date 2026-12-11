@@ -345,6 +345,13 @@ PAGES = [
 ]
 
 
+
+def og_image(canonical):
+    """The page's share card from _build/og_cards.py (uploads/og/<slug>.jpg), or the site-wide image."""
+    slug = canonical.replace("https://blueroll.app/", "").removesuffix(".html").replace("/", "-") or "index"
+    card = Path(__file__).resolve().parent.parent / "uploads" / "og" / f"{slug}.jpg"
+    return f"https://blueroll.app/uploads/og/{slug}.jpg" if card.exists() else "https://blueroll.app/og-image.png"
+
 def render_demo(data: tuple) -> str:
     title, badge, stats, rows = data
     stat_html = "".join(f'<div class="sp-demo-stat"><b>{value}</b><small>{label}</small></div>' for value, label in stats)
@@ -376,7 +383,7 @@ def render_page(page: dict) -> str:
 <title>{page['title']}</title>
 <meta name="description" content="{page['description']}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en-gb" href="{canonical}">
-<meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{page['title']}"><meta property="og:description" content="{page['description']}"><meta property="og:image" content="https://blueroll.app/og-image.png">
+<meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{page['title']}"><meta property="og:description" content="{page['description']}"><meta property="og:image" content="{og_image(canonical)}">
 <link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site-chrome.css?v={STAMP}"><link rel="stylesheet" href="/solution-pages.css?v={STAMP}">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFY0GPZYYQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZFY0GPZYYQ');</script>

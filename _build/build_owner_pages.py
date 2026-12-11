@@ -11,6 +11,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 from crumbs import unify  # shared breadcrumb component
+from og_cards import card_or  # the page's share card from _build/og_cards.py, or og-image.png
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "_build" / "owner_pages"
@@ -108,13 +109,13 @@ def head(name: str) -> str:
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(m['og_title'])}">
 <meta property="og:description" content="{esc(m['og_desc'])}">
-<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image" content="{card_or(url)}">
 <meta property="article:published_time" content="{m['published']}">
 <meta property="article:modified_time" content="{MODIFIED}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(m['og_title'])}">
 <meta name="twitter:description" content="{esc(m['og_desc'])}">
-<meta name="twitter:image" content="{SITE}/og-image.png">
+<meta name="twitter:image" content="{card_or(url)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>"""
 
@@ -134,7 +135,7 @@ def structured_data(name: str, html: str) -> str:
            "logo": {"@type": "ImageObject", "url": f"{SITE}/app_icon.png"}}
     graph = [
         org,
-        {"@type": "Article", "headline": h1, "description": m["desc"], "image": f"{SITE}/og-image.png",
+        {"@type": "Article", "headline": h1, "description": m["desc"], "image": card_or(url),
          "datePublished": m["published"], "dateModified": MODIFIED, "inLanguage": "en-GB",
          "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"},
          "mainEntityOfPage": {"@type": "WebPage", "@id": url}},
