@@ -30,11 +30,12 @@ PAGES = {
     "opening-closing-checks-template.html": ("opening-closing-uk-page-1.png", True),
     "sfbb-diary-template.html": ("sfbb-diary-uk-page-1.png", True),
     "restaurant-opening-checklist.html": ("opening-checklist-uk-page-1.png", True),
+    "14-allergens-uk.html": ("14-allergens-poster-uk-page-1.png", True),
     "allergen-matrix.html": ("allergen-matrix-template-1.webp", False),
     "free-haccp-template.html": ("haccp/page-06.webp", False),
     "restaurant-health-inspection-checklist.html": ("inspection/page-01.webp", False),
 }
-SHEET = re.compile(r"^/uploads/(?:[a-z-]+-page-\d+\.png|allergen-matrix-template-\d\.webp|(?:haccp|inspection)/page-\d+\.webp)(?:\?v=\w+)?$")
+SHEET = re.compile(r"^/uploads/(?:[a-z0-9-]+-page-\d+\.png|allergen-matrix-template-\d\.webp|(?:haccp|inspection)/page-\d+\.webp)(?:\?v=\w+)?$")
 LD = re.compile(r'<script type="application/ld\+json" data-image-seo>.*?</script>\n', re.S)
 ROBOTS = '<meta name="robots" content="max-image-preview:large">\n'
 
