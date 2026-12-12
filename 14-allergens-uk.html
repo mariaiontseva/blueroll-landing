@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>14 Allergens List UK, With a Free Poster (PDF) | Blueroll</title>
-<meta name="description" content="The 14 allergens UK food law makes you declare, where each one hides, and a free printable poster for the kitchen wall (A3 or A4 PDF, no email).">
+<meta name="description" content="The 14 allergens UK food law makes you declare, where each one hides, and a free printable poster for the kitchen wall (PDF, A3 or A4).">
 <meta name="keywords" content="14 allergens, food allergens UK, allergen list UK, Natasha's Law, allergen matrix, restaurant allergens, PPDS labelling">
 <link rel="canonical" href="https://blueroll.app/14-allergens-uk.html">
 <link rel="alternate" hreflang="en-gb" href="https://blueroll.app/14-allergens-uk.html">
@@ -123,6 +123,20 @@ body { margin: 0; background: #fff; }
 .al-hero .al-btn { background: var(--deep); color: #fff; }
 .al-hero .al-btn:hover { background: #0c3f2c; }
 .al-hero small { color: var(--text); }
+.al-get { scroll-margin-top: 120px; }
+.al-get [hidden] { display: none; }
+.al-get button { border: 0; font-family: inherit; cursor: pointer; }
+.al-get .g-row { display: flex; gap: 8px; max-width: 480px; padding: 8px; border-radius: 18px; background: #fff; }
+.al-get .g-row .al-btn { min-height: 52px; padding: 0 26px; border-radius: 11px; font-size: 18px; flex: none; }
+.al-get input { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 14px; border: 0; border-radius: 11px; background: none; color: var(--ink); font: 500 18px/1.2 'Geist', sans-serif; }
+.al-get input::placeholder { color: #6b8378; }
+.al-get input:focus { outline: 3px solid #2b7cff; outline-offset: -1px; }
+.al-get input.bad { outline: 2px solid #c93a3a; outline-offset: -1px; }
+.al-get small { max-width: 480px; }
+.al-get small a { color: var(--deep); text-underline-offset: 3px; }
+.al-get .g-sent p { margin: 0; max-width: 25em; font-size: 19px; }
+.al-get .g-sent p + p { margin-top: 10px; }
+.al-get .g-sent b { color: var(--ink); font-weight: 700; }
 .al-poster { display: block; margin: 56px 0 -120px; scroll-margin-top: 100px; }
 .al-poster img { width: 100%; border-radius: 3px; box-shadow: 0 1px 2px rgba(6,30,20,.25), 0 34px 60px -28px rgba(6,30,20,.6); }
 
@@ -196,6 +210,7 @@ body { margin: 0; background: #fff; }
   .al-say { padding: 44px 0 0; }
   .al-hero p { font-size: 18px; margin: 22px 0 26px; }
   .al-btn { width: 100%; }
+  .al-get .g-row .al-btn { width: auto; padding: 0 20px; }
   .al-poster { margin: 40px 0 -90px; }
   .al-list { padding: 130px 0 72px; } .al-head { min-height: 0; } .al-head p { margin-top: 14px; }
   .al .al-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 30px -24px 0; }
@@ -333,10 +348,25 @@ body { margin: 0; background: #fff; }
     <div class="al-say">
       <h1><span>The 14 allergens</span> <span>in UK food law</span></h1>
       <p>If a dish contains one, you must tell the customer. Here is the full list, and the foods each one hides in.</p>
-      <a class="al-btn" href="/blueroll-14-allergens-poster.pdf" download>Download the poster</a>
-      <small>Free A3 PDF, prints on A4 too. No email needed.</small>
+      <div class="al-get" id="get-poster">
+        <div class="g-idle">
+          <button class="al-btn" type="button">Download the poster</button>
+          <small>Free A3 PDF, prints on A4 too.</small>
+        </div>
+        <form class="g-form" novalidate hidden>
+          <div class="g-row">
+            <input type="email" name="email" placeholder="Your work email" autocomplete="email" aria-label="Your work email">
+            <button class="al-btn" type="submit">Download</button>
+          </div>
+          <small>The poster downloads straight away. We also email you our allergen matrix template, once. Unsubscribe anytime. <a href="/privacy.html">Privacy</a></small>
+        </form>
+        <div class="g-sent" role="status" hidden>
+          <p><b>Your poster is downloading.</b> Not there? <a class="nb" href="/blueroll-14-allergens-poster.pdf" download>Download it again</a>.</p>
+          <p>Next, fill in the allergen matrix for your own dishes: <a href="/blueroll-allergen-matrix-template.pdf" download>PDF</a> or <a class="g-xlsx" href="/blueroll-allergen-matrix-template.xlsx" download>Excel</a>.</p>
+        </div>
+      </div>
     </div>
-    <a class="al-poster" id="poster" href="/blueroll-14-allergens-poster.pdf"><img src="/uploads/14-allergens-poster-uk-page-1.png" alt="UK poster of the 14 allergens with drawings and the foods each one is often found in" width="1240" height="1754" decoding="async" fetchpriority="high"></a>
+    <a class="al-poster" id="poster" href="#get-poster"><img src="/uploads/14-allergens-poster-uk-page-1.png" alt="UK poster of the 14 allergens with drawings and the foods each one is often found in" width="1240" height="1754" decoding="async" fetchpriority="high"></a>
   </div>
 </section>
 
@@ -525,6 +555,44 @@ body { margin: 0; background: #fff; }
   };
   btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+})();
+</script>
+<script>
+// The poster, the same way as our other templates: the email goes to template_leads (source allergen-matrix:poster,
+// the drip function sends it one letter with the allergen matrix) and to hello@, and the PDF downloads at once.
+(function () {
+  var SB = 'https://rszrggreuarvodcqeqrj.supabase.co';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzenJnZ3JldWFydm9kY3FlcXJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1NzY2NzYsImV4cCI6MjA4OTE1MjY3Nn0.dwD1MJcMOc9w1IP4T15ep1mYHVARW6eJPNArn4oGmH0';
+  var PDF = '/blueroll-14-allergens-poster.pdf', SOURCE = 'allergen-matrix:poster';
+  var box = document.getElementById('get-poster'), poster = document.getElementById('poster');
+  if (!box) return;
+  var idle = box.querySelector('.g-idle'), form = box.querySelector('.g-form'), sent = box.querySelector('.g-sent'), input = form.querySelector('input');
+  function track(name, params) { if (typeof gtag === 'function') gtag('event', name, params || {}); }
+  function open() {
+    if (!sent.hidden) return;
+    if (form.hidden) { idle.hidden = true; form.hidden = false; track('haccp_form_open', { placement: SOURCE }); }
+    input.focus();
+  }
+  function post(url, headers, body) {
+    fetch(url, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) }).catch(function () {});
+  }
+  idle.querySelector('button').addEventListener('click', open);
+  poster.addEventListener('click', function () { setTimeout(open, 0); });
+  input.addEventListener('input', function () { input.classList.remove('bad'); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { input.classList.add('bad'); input.focus(); return; }
+    form.hidden = true; sent.hidden = false;
+    post(SB + '/rest/v1/template_leads', { apikey: ANON, Authorization: 'Bearer ' + ANON, Prefer: 'return=minimal' },
+      { email: email, source: SOURCE, page: location.pathname, user_agent: navigator.userAgent.slice(0, 250) });
+    post('https://formsubmit.co/ajax/hello@blueroll.app', { Accept: 'application/json' },
+      { email: email, _subject: 'New allergen poster download: ' + email, source: SOURCE, page: location.href });
+    track('haccp_template_download', { placement: SOURCE, email_domain: email.split('@')[1] });
+    var a = document.createElement('a');
+    a.href = PDF; a.download = PDF.slice(1); document.body.appendChild(a); a.click(); a.remove();
+  });
+  box.querySelector('.g-xlsx').addEventListener('click', function () { track('allergen_xlsx_download', { placement: SOURCE }); });
 })();
 </script>
 </body>
