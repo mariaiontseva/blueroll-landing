@@ -132,8 +132,8 @@ body { margin: 0; background: #fff; }
 .al .al-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 44px; box-shadow: 0 0 0 1px var(--tint); }
 .al-grid li { padding: 26px 20px 28px 22px; min-width: 0; }
 .al-grid li:nth-child(odd) { background: var(--tint); }
-.al-grid .im { display: flex; align-items: flex-end; height: 118px; margin-bottom: 18px; }
-.al-grid .im img { width: auto; max-height: 100%; object-fit: contain; object-position: left bottom; }
+.al-grid .im { display: block; margin: 0 -8px 16px; }
+.al-grid .im img { width: 100%; }
 .al-grid h3 { font-size: 21px; line-height: 1.06; }
 .al-grid p { margin-top: 8px; font-size: 15px; line-height: 1.38; }
 .al-grid p b { display: block; margin-bottom: 3px; font-weight: 600; color: var(--ink); }
@@ -142,12 +142,12 @@ body { margin: 0; background: #fff; }
 .al-grid .ask p { color: #d9e9e0; font-size: 16px; }
 
 .al-tell { padding: 0 0 112px; }
-.al-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 44px; }
-.al-three img { width: auto; height: 220px; object-fit: contain; object-position: left bottom; margin-bottom: 26px; }
+.al-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
+.al-three img { width: 100%; margin-bottom: 24px; background: var(--tint); }
 .al-three p { margin-top: 10px; }
 
 .al-apart { background: var(--tint); padding: 100px 0 104px; }
-.al-apart .al-three img { height: 190px; }
+.al-apart .al-three img { background: #fff; }
 .al-apart .al-oil { margin-top: 56px; max-width: 33em; font-size: 24px; line-height: 1.34; font-weight: 600; letter-spacing: -.022em; color: var(--ink); }
 
 .al-may { padding: 112px 0; }
@@ -185,7 +185,7 @@ body { margin: 0; background: #fff; }
   .al-hero .al-w { grid-template-columns: minmax(0, 1fr) 320px; gap: 44px; }
   .al-poster { margin-bottom: -60px; }
   .al .al-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .al-three { gap: 32px; }
+  .al-three { gap: 24px; }
   .al-app .al-w { gap: 40px; } .al-may .al-w, .al-faq .al-w { gap: 48px; }
   .al-faq .al-w { grid-template-columns: 240px minmax(0, 1fr); }
 }
@@ -202,13 +202,13 @@ body { margin: 0; background: #fff; }
   .al-grid li { padding: 22px 14px 24px 18px; }
   .al-grid li:nth-child(odd) { background: none; }
   .al-grid li:nth-child(4n+1), .al-grid li:nth-child(4n) { background: var(--tint); }
-  .al-grid .im { height: 92px; margin-bottom: 14px; }
+  .al-grid .im { margin: 0 -4px 12px; }
   .al-grid h3 { font-size: 19px; overflow-wrap: break-word; } .al-grid p { font-size: 14.5px; }
   .al-grid li.ask { grid-column: 1 / -1; background: var(--deep); padding: 28px 24px 30px; gap: 12px; }
   .al-grid .ask h3 { font-size: 34px; }
   .al-tell { padding-bottom: 72px; }
   .al-three { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 26px; }
-  .al-three img { height: 190px; margin-bottom: 18px; } .al-apart .al-three img { height: 150px; }
+  .al-three img { margin-bottom: 18px; }
   .al-apart { padding: 72px 0; } .al-apart .al-oil { margin-top: 44px; font-size: 21px; }
   .al-may { padding: 72px 0; } .al-tags { margin-top: 30px; } .al-tags p { font-size: 27px; padding: 20px 22px 22px; }
   .al-app .al-w > div { padding: 72px 0 44px; } .al-shot { margin-right: -24px; padding-top: 0; }
@@ -347,20 +347,20 @@ body { margin: 0; background: #fff; }
       <p>These foods often contain it. Recipes change, so read the label every time.</p>
     </div>
     <ul class="al-grid">
-      <li><span class="im"><img src="/assets/allergens/celery.webp" alt="Celery stalks with their leaves" width="400" height="278" loading="lazy" decoding="async"></span><h3>Celery</h3><p>Celery salt, stock cubes, soups, salads, some meat products</p></li>
-      <li><span class="im"><img src="/assets/allergens/cereals-containing-gluten.webp" alt="Ears of wheat and loose grains" width="400" height="356" loading="lazy" decoding="async"></span><h3>Cereals containing gluten</h3><p><b>Wheat, rye, barley, oats</b>Batter, breadcrumbs, pasta, couscous, sauces, soups</p></li>
-      <li><span class="im"><img src="/assets/allergens/crustaceans.webp" alt="A prawn" width="400" height="271" loading="lazy" decoding="async"></span><h3>Crustaceans</h3><p><b>Prawns, crab, lobster, scampi</b>Shrimp paste in Thai and south-east Asian curries</p></li>
-      <li><span class="im"><img src="/assets/allergens/eggs.webp" alt="Two eggs and a cracked one" width="400" height="283" loading="lazy" decoding="async"></span><h3>Eggs</h3><p>Mayonnaise, mousses, pasta, quiche, sauces, glazed pastry</p></li>
-      <li><span class="im"><img src="/assets/allergens/fish.webp" alt="A whole fish" width="400" height="171" loading="lazy" decoding="async"></span><h3>Fish</h3><p>Worcestershire sauce, stock cubes, salad dressings, pizzas, relishes</p></li>
-      <li><span class="im"><img src="/assets/allergens/lupin.webp" alt="A lupin flower and lupin beans" width="400" height="301" loading="lazy" decoding="async"></span><h3>Lupin</h3><p>Lupin flour in some breads, pastries and pasta</p></li>
-      <li><span class="im"><img src="/assets/allergens/milk.webp" alt="A bottle and a glass of milk and a wedge of cheese" width="400" height="338" loading="lazy" decoding="async"></span><h3>Milk</h3><p>Butter, milk powder, powdered soups and sauces, glazed foods</p></li>
-      <li><span class="im"><img src="/assets/allergens/molluscs.webp" alt="A scallop shell and mussels" width="400" height="243" loading="lazy" decoding="async"></span><h3>Molluscs</h3><p><b>Mussels, oysters, squid, whelks</b>Oyster sauce, fish stews</p></li>
-      <li><span class="im"><img src="/assets/allergens/mustard.webp" alt="A pot of mustard and mustard seeds" width="400" height="371" loading="lazy" decoding="async"></span><h3>Mustard</h3><p>Marinades, curries, dressings, sauces, soups, meat products</p></li>
-      <li><span class="im"><img src="/assets/allergens/peanuts.webp" alt="Peanuts, one shell open" width="400" height="248" loading="lazy" decoding="async"></span><h3>Peanuts</h3><p>Satay sauce, curries, groundnut oil, biscuits, cakes, desserts</p></li>
-      <li><span class="im"><img src="/assets/allergens/sesame.webp" alt="Sesame seeds in a wooden scoop" width="400" height="143" loading="lazy" decoding="async"></span><h3>Sesame</h3><p>Burger buns, breadsticks, houmous, tahini, sesame oil</p></li>
-      <li><span class="im"><img src="/assets/allergens/soya.webp" alt="Soya bean pods and beans" width="400" height="252" loading="lazy" decoding="async"></span><h3>Soybeans</h3><p>Tofu, miso paste, edamame, desserts, ice cream, meat products</p></li>
-      <li><span class="im"><img src="/assets/allergens/sulphur-dioxide-and-sulphites.webp" alt="A glass of wine and dried apricots" width="400" height="378" loading="lazy" decoding="async"></span><h3>Sulphur dioxide and sulphites</h3><p><b>Above ten parts per million</b>Dried fruit, wine, beer, soft drinks, meat products</p></li>
-      <li><span class="im"><img src="/assets/allergens/nuts.webp" alt="Walnuts, hazelnuts, almonds and cashews" width="400" height="254" loading="lazy" decoding="async"></span><h3>Tree nuts</h3><p><b>Almonds, hazelnuts, walnuts, brazils, cashews, pecans, pistachios, macadamias</b>Marzipan, nut oils, curries</p></li>
+      <li><span class="im"><img src="/assets/allergens/celery.webp" alt="Celery stalks with their leaves" width="440" height="300" loading="lazy" decoding="async"></span><h3>Celery</h3><p>Celery salt, stock cubes, soups, salads, some meat products</p></li>
+      <li><span class="im"><img src="/assets/allergens/cereals-containing-gluten.webp" alt="Ears of wheat and loose grains" width="440" height="300" loading="lazy" decoding="async"></span><h3>Cereals containing gluten</h3><p><b>Wheat, rye, barley, oats</b>Batter, breadcrumbs, pasta, couscous, sauces, soups</p></li>
+      <li><span class="im"><img src="/assets/allergens/crustaceans.webp" alt="A prawn" width="440" height="300" loading="lazy" decoding="async"></span><h3>Crustaceans</h3><p><b>Prawns, crab, lobster, scampi</b>Shrimp paste in Thai and south-east Asian curries</p></li>
+      <li><span class="im"><img src="/assets/allergens/eggs.webp" alt="Two eggs and a cracked one" width="440" height="300" loading="lazy" decoding="async"></span><h3>Eggs</h3><p>Mayonnaise, mousses, pasta, quiche, sauces, glazed pastry</p></li>
+      <li><span class="im"><img src="/assets/allergens/fish.webp" alt="A whole fish" width="440" height="300" loading="lazy" decoding="async"></span><h3>Fish</h3><p>Worcestershire sauce, stock cubes, salad dressings, pizzas, relishes</p></li>
+      <li><span class="im"><img src="/assets/allergens/lupin.webp" alt="A lupin flower and lupin beans" width="440" height="300" loading="lazy" decoding="async"></span><h3>Lupin</h3><p>Lupin flour in some breads, pastries and pasta</p></li>
+      <li><span class="im"><img src="/assets/allergens/milk.webp" alt="A bottle and a glass of milk and a wedge of cheese" width="440" height="300" loading="lazy" decoding="async"></span><h3>Milk</h3><p>Butter, milk powder, powdered soups and sauces, glazed foods</p></li>
+      <li><span class="im"><img src="/assets/allergens/molluscs.webp" alt="A scallop shell and mussels" width="440" height="300" loading="lazy" decoding="async"></span><h3>Molluscs</h3><p><b>Mussels, oysters, squid, whelks</b>Oyster sauce, fish stews</p></li>
+      <li><span class="im"><img src="/assets/allergens/mustard.webp" alt="A pot of mustard and mustard seeds" width="440" height="300" loading="lazy" decoding="async"></span><h3>Mustard</h3><p>Marinades, curries, dressings, sauces, soups, meat products</p></li>
+      <li><span class="im"><img src="/assets/allergens/peanuts.webp" alt="Peanuts, one shell open" width="440" height="300" loading="lazy" decoding="async"></span><h3>Peanuts</h3><p>Satay sauce, curries, groundnut oil, biscuits, cakes, desserts</p></li>
+      <li><span class="im"><img src="/assets/allergens/sesame.webp" alt="Sesame seeds in a wooden scoop" width="440" height="300" loading="lazy" decoding="async"></span><h3>Sesame</h3><p>Burger buns, breadsticks, houmous, tahini, sesame oil</p></li>
+      <li><span class="im"><img src="/assets/allergens/soya.webp" alt="Soya bean pods and beans" width="440" height="300" loading="lazy" decoding="async"></span><h3>Soybeans</h3><p>Tofu, miso paste, edamame, desserts, ice cream, meat products</p></li>
+      <li><span class="im"><img src="/assets/allergens/sulphur-dioxide-and-sulphites.webp" alt="A glass of wine and dried apricots" width="440" height="300" loading="lazy" decoding="async"></span><h3>Sulphur dioxide and sulphites</h3><p><b>Above ten parts per million</b>Dried fruit, wine, beer, soft drinks, meat products</p></li>
+      <li><span class="im"><img src="/assets/allergens/nuts.webp" alt="Walnuts, hazelnuts, almonds and cashews" width="440" height="300" loading="lazy" decoding="async"></span><h3>Tree nuts</h3><p><b>Almonds, hazelnuts, walnuts, brazils, cashews, pecans, pistachios, macadamias</b>Marzipan, nut oils, curries</p></li>
       <li class="ask"><h3>Not sure?<br>Never guess.</h3><p>Read the label, then ask the chef.</p></li>
     </ul>
   </div>
@@ -370,9 +370,9 @@ body { margin: 0; background: #fff; }
   <div class="al-w">
     <h2>How to tell your customers</h2>
     <div class="al-three">
-      <div><img src="/assets/allergens/plate-cooked-to-order.webp" alt="A burger and chips on a plate" width="760" height="473" loading="lazy" decoding="async"><h3>Cooked to order</h3><p>Have allergen information ready for every dish. You can give it in person if a clear notice says how to ask. The Food Standards Agency recommends writing it down too.</p></div>
-      <div><img src="/assets/allergens/wrapped-sandwich.webp" alt="A sandwich in a sealed pack" width="442" height="480" loading="lazy" decoding="async"><h3>Packed before they choose</h3><p>Food you pack and sell on the same premises needs a label with its name and every ingredient, the 14 standing out. This is <a href="/natashas-law-2026.html">Natasha&rsquo;s Law</a>.</p></div>
-      <div><img src="/assets/allergens/boxed-pizza.webp" alt="A pizza in a takeaway box" width="496" height="480" loading="lazy" decoding="async"><h3>Ordered online or by phone</h3><p>Tell them twice: before the order is completed, and again when the food arrives. Both can be in writing or out loud.</p></div>
+      <div><img src="/assets/allergens/plate-cooked-to-order.webp" alt="A burger and chips on a plate" width="840" height="600" loading="lazy" decoding="async"><h3>Cooked to order</h3><p>Have allergen information ready for every dish. You can give it in person if a clear notice says how to ask. The Food Standards Agency recommends writing it down too.</p></div>
+      <div><img src="/assets/allergens/wrapped-sandwich.webp" alt="A sandwich in a sealed pack" width="840" height="600" loading="lazy" decoding="async"><h3>Packed before they choose</h3><p>Food you pack and sell on the same premises needs a label with its name and every ingredient, the 14 standing out. This is <a href="/natashas-law-2026.html">Natasha&rsquo;s Law</a>.</p></div>
+      <div><img src="/assets/allergens/boxed-pizza.webp" alt="A pizza in a takeaway box" width="840" height="600" loading="lazy" decoding="async"><h3>Ordered online or by phone</h3><p>Tell them twice: before the order is completed, and again when the food arrives. Both can be in writing or out loud.</p></div>
     </div>
   </div>
 </section>
@@ -381,9 +381,9 @@ body { margin: 0; background: #fff; }
   <div class="al-w">
     <h2>Keep them apart in the kitchen</h2>
     <div class="al-three">
-      <div><img src="/assets/allergens/cleaning.webp" alt="Spray, cloth and bucket" width="600" height="480" loading="lazy" decoding="async"><h3>Clean the tools</h3><p>Boards, knives and pans before each use, above all after a dish with allergens.</p></div>
-      <div><img src="/assets/allergens/handwashing.webp" alt="Handwash basin with soap and towels" width="508" height="480" loading="lazy" decoding="async"><h3>Wash your hands</h3><p>Thoroughly, between a dish with an allergen and a dish without it.</p></div>
-      <div><img src="/assets/allergens/prep.webp" alt="Two chopping boards and a labelled container" width="760" height="426" loading="lazy" decoding="async"><h3>Close and label</h3><p>Keep ingredients with allergens in closed, labelled containers, away from the rest.</p></div>
+      <div><img src="/assets/allergens/cleaning.webp" alt="Spray, cloth and bucket" width="840" height="600" loading="lazy" decoding="async"><h3>Clean the tools</h3><p>Boards, knives and pans before each use, above all after a dish with allergens.</p></div>
+      <div><img src="/assets/allergens/handwashing.webp" alt="Handwash basin with soap and towels" width="840" height="600" loading="lazy" decoding="async"><h3>Wash your hands</h3><p>Thoroughly, between a dish with an allergen and a dish without it.</p></div>
+      <div><img src="/assets/allergens/prep.webp" alt="Two chopping boards and a labelled container" width="840" height="600" loading="lazy" decoding="async"><h3>Close and label</h3><p>Keep ingredients with allergens in closed, labelled containers, away from the rest.</p></div>
     </div>
     <p class="al-oil">Oil counts too. Chips fried in the same oil as battered fish are not <span class="nb">gluten-free</span>. If you can&rsquo;t keep an allergen out, tell the customer you can&rsquo;t make that dish without it.</p>
   </div>
