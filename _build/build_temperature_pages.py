@@ -62,7 +62,7 @@ UK = {
             ("p", "Safer Food, Better Business asks you to check fridges and chilled display at least once a day, starting with your opening checks. In England, holding food above 8&deg;C, or hot food below 63&deg;C, is an offence, with time-limited exceptions for service and display."),
             ("p", "The third sheet records core temperatures for cooking, cooling, reheating and hot holding.")]},
         {"type": "split", "shot": "checklists", "h2": "How Blueroll does it", "blocks": [
-            ("p", 'In Blueroll the same checks are on your team&rsquo;s phones. Every check has a safe range, so a reading outside it is flagged the moment it is logged, the manager is notified, and the corrective action is recorded on the same entry. See <a href="haccp-checklists.html">how the checklists work</a>.'),
+            ("p", 'In Blueroll the same checks are on your team&rsquo;s phones. Every check has a safe range, so a reading outside it is flagged the moment it is logged, the manager is notified, and the corrective action is recorded on the same entry. See <a href="haccp-checklists.html">how the checklists work</a>. Between checks, <a href="wifi-temperature-logger.html">a Wi-Fi temperature logger</a> can watch the fridge and alert your phone.'),
             ("p", 'It costs &pound;24.99 per site per month after a 14-day free trial, with no card needed, and we set it up for you, free. <a href="https://app.blueroll.app/onboarding">Start the free trial</a>.')]},
         office("blueroll-fridge-temperature-log", "The temperature log in Excel and Word", [
             ("p", "Rename the fridges to match your kitchen, then print it or fill it in on a computer."),
