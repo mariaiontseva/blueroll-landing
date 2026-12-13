@@ -35,7 +35,7 @@ PAGES = {
     "free-haccp-template.html": ("haccp/page-06.webp", False),
     "restaurant-health-inspection-checklist.html": ("inspection/page-01.webp", False),
 }
-SHEET = re.compile(r"^/uploads/(?:[a-z0-9-]+-page-\d+\.png|allergen-matrix-template-\d\.webp|(?:haccp|inspection)/page-\d+\.webp)(?:\?v=\w+)?$")
+SHEET = re.compile(r"^/uploads/(?:[a-z0-9-]+-page-\d+\.png|[a-z0-9-]+-excel\.png|allergen-matrix-template-\d\.webp|(?:haccp|inspection)/page-\d+\.webp)(?:\?v=\w+)?$")
 LD = re.compile(r'<script type="application/ld\+json" data-image-seo>.*?</script>\n', re.S)
 ROBOTS = '<meta name="robots" content="max-image-preview:large">\n'
 

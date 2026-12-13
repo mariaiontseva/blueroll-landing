@@ -624,6 +624,9 @@ def build(configs):
     for cfg in configs:
         page = build_head(cfg) + build_body(cfg) + "\n" + build_tail(cfg)
         title, desc = check(cfg, page)
+        if cfg.get("files"):  # Excel and Word next to the PDF
+            from office_pages import add_files
+            page = add_files(page, cfg["files"])
         page = unify(page)
         if cfg["pdf"] != "blueroll-restaurant-health-inspection-checklist.pdf":  # that page stamps itself after its redesign
             page = stamp(cfg["file"], page)

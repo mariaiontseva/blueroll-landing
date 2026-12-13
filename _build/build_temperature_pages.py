@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import build_cleaning_pages as P  # noqa: E402
+from office_pages import section as office  # noqa: E402
 
 UK_URL = "https://blueroll.app/fridge-temperature-log.html"
 US_URL = "https://blueroll.app/food-temperature-log.html"
@@ -24,12 +25,13 @@ UK = {
     "file": "fridge-temperature-log.html", "url": UK_URL, "uk_url": UK_URL, "us_url": US_URL, "lang": "en-GB",
     "slug": "temperature", "source": "haccp-template:temperature", "subject": "New fridge temperature log download (UK)",
     "pdf": "blueroll-fridge-temperature-log.pdf", "img": "temperature-uk-page",
-    "title": "Fridge Temperature Log Sheet: Free UK PDF (&deg;C) | Blueroll",
-    "desc": "Free fridge and freezer temperature log sheet for UK kitchens, in &deg;C: a weekly log, a filled-in example, and a cooking, cooling and hot-holding log. A4 PDF.",
+    "files": "blueroll-fridge-temperature-log",
+    "title": "Fridge Temperature Log Sheet: Excel, Word, PDF | Blueroll",
+    "desc": "Free fridge and freezer temperature log sheet for UK kitchens in Excel, Word and PDF (&deg;C): a weekly log, a filled-in example and a cooking and cooling log.",
     "doc_name": "Fridge temperature log sheet (UK)",
     "crumb": "Fridge temperature log sheet",
     "h1": "Free fridge temperature log sheet",
-    "lede": "A printable A4 weekly log in &deg;C for fridges, freezers, display chillers and the cold room, plus a filled-in example and a cooking, cooling and hot-holding log.",
+    "lede": "A weekly log in Excel, Word and printable A4 PDF, in &deg;C, for fridges, freezers, display chillers and the cold room, plus a filled-in example and a cooking, cooling and hot-holding log.",
     "button": "Get the free log",
     "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
@@ -62,6 +64,11 @@ UK = {
         {"type": "split", "shot": "checklists", "h2": "How Blueroll does it", "blocks": [
             ("p", 'In Blueroll the same checks are on your team&rsquo;s phones. Every check has a safe range, so a reading outside it is flagged the moment it is logged, the manager is notified, and the corrective action is recorded on the same entry. See <a href="haccp-checklists.html">how the checklists work</a>.'),
             ("p", 'It costs &pound;24.99 per site per month after a 14-day free trial, with no card needed, and we set it up for you, free. <a href="https://app.blueroll.app/onboarding">Start the free trial</a>.')]},
+        office("blueroll-fridge-temperature-log", "The temperature log in Excel and Word", [
+            ("p", "Rename the fridges to match your kitchen, then print it or fill it in on a computer."),
+            ("ul", ["In Excel, type the number you read. The cell turns amber above 5&deg;C and red above 8&deg;C, and the highest reading of the week fills in by itself.",
+                    "In Word, the same log opens as a page you can edit: add your name, delete rows, print.",
+                    "Both have a cooking, cooling and hot-holding log and a filled-in example."])]),
     ],
     "faq": [
         ("How often should I record fridge temperatures?",
@@ -89,12 +96,13 @@ US = {
     "file": "food-temperature-log.html", "url": US_URL, "uk_url": UK_URL, "us_url": US_URL, "lang": "en-US",
     "slug": "us-temperature", "source": "us-template:temperature", "subject": "New food temperature log download (US)",
     "pdf": "blueroll-food-temperature-log.pdf", "img": "temperature-us-page",
-    "title": "Food Temperature Log Sheet: Free Printable PDF | Blueroll",
-    "desc": "Free food temperature log sheets in &deg;F: a cooler and freezer log, a filled-in example, and a cooking, hot-holding and cooling log based on the FDA Food Code.",
+    "files": "blueroll-food-temperature-log",
+    "title": "Food Temperature Log Sheet: PDF, Excel, Word | Blueroll",
+    "desc": "Free food temperature log sheets in &deg;F, in PDF, Excel and Word: a cooler and freezer log, a filled-in example, and a cooking log based on the FDA Food Code.",
     "doc_name": "Food temperature log sheet (US)",
     "crumb": "Food temperature log sheet",
     "h1": "Free food temperature log sheet",
-    "lede": "A printable weekly log in &deg;F for the walk-in, reach-ins, prep-line cooler and freezers, plus a filled-in example and a cooking, hot-holding and cooling log with Food Code temperatures.",
+    "lede": "A weekly log in printable PDF, Excel and Word, in &deg;F, for the walk-in, reach-ins, prep-line cooler and freezers, plus a filled-in example and a cooking, hot-holding and cooling log with Food Code temperatures.",
     "button": "Get the free log",
     "note": "The PDF downloads right away. We also email you a copy, once. Unsubscribe anytime.",
     "chip": ("Walk-in cooler &middot; DL", "37&deg;F"),
@@ -124,6 +132,11 @@ US = {
         {"type": "split", "shot": "checklists", "h2": "How Blueroll does it", "blocks": [
             ("p", 'In Blueroll the same checks are on your team&rsquo;s phones. Every check has a safe range, so a reading outside it is flagged the moment it is logged, the manager is notified, and the corrective action is recorded on the same entry. See <a href="haccp-checklists.html">how the checklists work</a>.'),
             ("p", 'Try it free for 14 days, no card needed. <a href="https://app.blueroll.app/onboarding">Start the free trial</a>.')]},
+        office("blueroll-food-temperature-log", "The temperature log in Excel and Word", [
+            ("p", "Rename the coolers to match your kitchen, then print it or fill it in on a computer."),
+            ("ul", ["In Excel, type the number you read. The cell turns amber above 39&deg;F and red above 41&deg;F, and the highest reading of the week fills in by itself.",
+                    "In Word, the same log opens as a page you can edit: add your name, delete rows, print.",
+                    "Both have a cooking, cooling and hot-holding log and a filled-in example."])]),
     ],
     "faq": [
         ("What temperature should a walk-in cooler be?",
