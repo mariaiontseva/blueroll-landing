@@ -148,7 +148,7 @@ CATERING = {
                  ("Chicken and leek pie", "Hot", "10:55", "82", "11:25", "76", "12:45", "14:15", "Thrown away", "PK"), ("Vegetable curry", "Hot", "10:55", "84", "11:25", "78", "12:45", "14:15", "None left", "PK"),
                  ("Rice", "Hot", "10:55", "79", "11:25", "61", "12:45", "14:15", "Thrown away", "PK"), ("Curry, no nuts, 2 guests", "Hot", "10:55", "83", "11:25", "77", "12:45", "13:30", "None left", "PK"),
                  ("Lemon tart", "Cold", "10:40", "4.3", "11:25", "6.1", "14:15", "15:30", "Thrown away", "TA"), ("Cheese board", "Cold", "10:40", "4.8", "11:25", "6.8", "14:15", "16:00", "Thrown away", "TA")],
-        "bad": lambda r: r[0] == "Rice", "red": (5,), "blank": 13, "dx_rows": 13, "xl_scale": .95, "xl_blank": 18,
+        "bad": lambda r: r[0] == "Rice", "red": (5,), "blank": 13, "dx_rows": 13, "xl_scale": .95, "xl_blank": 18, "xl_one": True,
         "write": ("Allergies, special meals, problems and what you did", 3),
         "ex_write": "Two guests with a nut allergy: curry in its own named box, served first.<br>Rice at 61°C, the lid was not shut. Reheated to 78°C at 11:45. New lid ordered.",
         "sign": True, "ex_signed": "Sat 21 Nov 2026",

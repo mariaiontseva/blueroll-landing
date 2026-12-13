@@ -248,7 +248,7 @@ def xl_sheet(t, wb, sheet, tab, example):
     wide = not sheet.get("portrait")
     meta = list(zip(sheet["meta"], sheet["ex_meta"] if example else [""] * len(sheet["meta"])))
     row = X.xl_head(ws, sheet["title"] + (": filled example" if example else ""), sheet["ex_lead"] if example else sheet["xl_lead"] if sheet.get("xl_lead") else sheet["lead"], n, meta, landscape=wide)
-    if example:
+    if example or sheet.get("xl_one"):  # xl_one: the blank sheet prints on one page too
         ws.page_setup.fitToHeight = 1
     kinds = [c[2] for c in cols]
     if form(sheet):
