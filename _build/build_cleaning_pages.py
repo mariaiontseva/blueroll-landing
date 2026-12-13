@@ -173,6 +173,8 @@ TEMPLATE_CSS = """<style>
 .tp-table td { color: #41464d; }
 .tp-table td:first-child { width: 32%; font-weight: 600; color: #16181d; }
 .tp-table th:last-child, .tp-table td:last-child { padding-right: 0; }
+.tp-plan .tp-table th, .tp-plan .tp-table td { font-size: 15px; padding-right: 22px; }
+.tp-plan .tp-table td:first-child { width: 15%; }
 .tp-faq { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 80px; }
 .tp-faq .tp-qa h3:first-child { margin-top: 0; }
 .tp-faq .tp-qa h3 { margin-top: 36px; }
@@ -218,6 +220,12 @@ TEMPLATE_CSS = """<style>
   .tp-scale { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
   .tp-scale::before { display: none; }
   .tp-table th, .tp-table td { font-size: 15px; padding-right: 14px; }
+  .tp-plan thead { display: none; }
+  .tp-plan table, .tp-plan tbody, .tp-plan tr, .tp-plan .tp-table td, .tp-plan .tp-table td:first-child { display: block; width: auto; }
+  .tp-plan tr { padding: 18px 0; border-bottom: 1px solid #dfe3e7; }
+  .tp-plan .tp-table td { border: 0; padding: 0 0 8px; }
+  .tp-plan .tp-table td:first-child { font-size: 17px; }
+  .tp-plan td[data-l]::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 600; color: #16181d; }
   .tp-sources { margin-top: 64px; }
   .tp-src a { padding: 11px 0 10px; }
 }
@@ -310,6 +318,12 @@ def sheet_html(src, w, h, alt, eager=False):
     return f'<figure class="tp-sheet"><img src="{src}" width="{w}" height="{h}" alt="{alt}"{extra}></figure>'
 
 
+def _labels(row, heads):
+    """data-l on every cell but the first: the column name a phone shows above the text."""
+    cells = re.findall(r"<td>(.*?)</td>", row)
+    return "<tr>" + "".join(f'<td data-l="{heads[i]}">{c}</td>' if i else f"<td>{c}</td>" for i, c in enumerate(cells)) + "</tr>"
+
+
 def section_html(sec, white, media_left, sheet):
     """One band. sheet(i) returns the <figure> for sheet i of this template."""
     band = "tp-band tp-white" if white else "tp-band"
@@ -350,6 +364,9 @@ def section_html(sec, white, media_left, sheet):
         stops = "".join(f'\n      <div class="tp-stop"><h3>{t}</h3><ul>' + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>"
                         for t, items in sec["stops"])
         body = f'<div class="tp-scale">{stops}\n    </div>'
+    elif kind == "plan":  # a wide table; on a phone every row becomes a card with the column names in it
+        body = f'<div class="tp-plan">{render([("table", sec["heads"], sec["rows"])])}</div>'
+        body = re.sub(r"<tr>(?:<td>.*?</td>)+</tr>", lambda m: _labels(m.group(0), sec["heads"]), body)
     else:
         raise ValueError(kind)
     return f"""

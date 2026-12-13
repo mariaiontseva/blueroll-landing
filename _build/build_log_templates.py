@@ -37,6 +37,19 @@ def is_sec(r):
     return isinstance(r, tuple) and r and r[0] == "sec"
 
 
+def form(sheet):
+    """A sheet whose first column is printed: topics, reasons or a week of checks."""
+    return bool(sheet.get("fixed") or sheet.get("labels") or sheet.get("grid"))
+
+
+def form_rows(sheet, example):
+    if sheet.get("fixed"):
+        return sheet["fixed"](example)
+    if sheet.get("grid"):
+        return [r if example or is_sec(r) else (r[0],) for r in sheet["grid"]]
+    return [(x,) for x in sheet["labels"]]
+
+
 def neg(v):
     """A real minus sign in front of a printed number."""
     return re.sub(r"^-(?=\d)", "−", v)
@@ -70,9 +83,9 @@ def pdf_table(sheet, rows, filled):
     cols = sheet["cols"]
     tot = sum(c[1] for c in cols)
     grp = "<colgroup>" + "".join(f'<col style="width:{w / tot * 100:.2f}%">' for _, w, _ in cols) + "</colgroup>"
-    centred = [k == "c" or k in ("n", "n2") or (k.startswith("pick") and w <= 12) for _, w, k in cols]
+    centred = [k in ("c", "n", "n2", "g") or (k.startswith("pick") and w <= 12) for _, w, k in cols]
     th = "".join(f'<th class="{"v" if i else ""}{" c" if centred[i] else ""}">{E(h)}</th>' for i, (h, _, _) in enumerate(cols))
-    printed = bool(sheet.get("fixed") or sheet.get("labels"))  # the first column is part of the form
+    printed = form(sheet)  # the first column is part of the form
     out = []
     for r in rows:
         if is_sec(r):
@@ -92,7 +105,7 @@ def pdf_table(sheet, rows, filled):
                 cls.append("say")
             if centred[i]:
                 cls.append("c")
-            if bad and i in sheet.get("red", ()):
+            if bad and i in sheet.get("red", ()) or filled and r and (r[0], i) in sheet.get("low", ()):
                 cls.append("low")
             if is_total:
                 cls.append("tot")
@@ -108,20 +121,18 @@ def pdf_notes(notes):
 
 def pdf_page(t, sheet, example):
     n = len(sheet["cols"])
-    if sheet.get("fixed"):
-        rows = sheet["fixed"](example)
-    elif sheet.get("labels"):
-        rows = [(x,) for x in sheet["labels"]]
+    if form(sheet):
+        rows = form_rows(sheet, example)
     else:
         rows = list(sheet["rows"]) if example else []
         rows += [()] * (sheet["blank"] - len(rows) - (1 if sheet.get("total") else 0))
         if sheet.get("total"):
             rows.append(total(sheet) if example else ("Total",) + ("",) * (n - 1))
     meta = list(zip(sheet["meta"], sheet["ex_meta"] if example else [""] * len(sheet["meta"])))
-    parts = [P.head(E(sheet["title"]), E(sheet["ex_lead"] if example else sheet["lead"])), P.fields(*meta), P.grow(pdf_table(sheet, rows, example))] + ([P.write(*sheet["write"])] if sheet.get("write") else []) + [pdf_notes(sheet["notes"])]
+    parts = [P.head(E(sheet["title"]), E(sheet["ex_lead"] if example else sheet["lead"])), P.fields(*meta), P.grow(pdf_table(sheet, rows, example))] + ([P.write(*sheet["write"], sheet.get("ex_write", "") if example else "")] if sheet.get("write") else []) + [pdf_notes(sheet["notes"])]
     if sheet.get("sign"):
         parts.append(P.fields(("Checked by (manager)", MANAGER if example else ""), ("Date", sheet.get("ex_signed", "") if example else "")))
-    return P.page(*parts, P.foot(t["page"]["crumb"].lower()))
+    return P.page(*parts, P.foot(t["page"]["crumb"].lower().replace("haccp", "HACCP")))
 
 
 def build_pdf(t):
@@ -137,6 +148,8 @@ def build_pdf(t):
 def xl_value(v, kind, date=None):
     if v in ("", None):
         return None
+    if kind == "g":  # a week grid: temperatures are numbers, ticks and initials are text
+        return float(v) if re.fullmatch(r"-?[\d.]+", v) else v
     return float(v) if kind in ("n", "n2") else v
 
 
@@ -238,23 +251,21 @@ def xl_sheet(t, wb, sheet, tab, example):
     if example:
         ws.page_setup.fitToHeight = 1
     kinds = [c[2] for c in cols]
-    if sheet.get("fixed"):
-        src = sheet["fixed"](example)
-    elif sheet.get("labels"):
-        src = [(x,) for x in sheet["labels"]]
+    if form(sheet):
+        src = form_rows(sheet, example)
     else:
         src = list(sheet["rows"]) if example else []
         src += [()] * (0 if example else sheet.get("xl_blank", max(40, sheet["blank"])))
     rows = [[r[1]] if is_sec(r) else [xl_value(r[i], kinds[i]) if i < len(r) else None for i in range(n)] for r in src]
-    aligns = ["center" if k in ("c", "n", "n2") or (k.startswith("pick") and w <= 12) else None for _, w, k in cols]
-    printed = bool(sheet.get("fixed") or sheet.get("labels"))
-    widths = [round(c[1] * 1.3, 1) for c in cols]
+    aligns = ["center" if k in ("c", "n", "n2", "g") or (k.startswith("pick") and w <= 12) else None for _, w, k in cols]
+    printed = form(sheet)
+    widths = [round(c[1] * sheet.get("xl_scale", 1.3), 1) for c in cols]
     widths[0] = max(widths[0], max(len(m) for m in sheet["meta"]) * 1.1 + 3)  # the labels above the table sit in column A
     if t["key"] == "waste" and sheet is t["sheets"][0]:  # real dates, so the totals can be limited to a week or a month
         for r in rows:
             if r[0]:
                 r[0] = dt.date(2026, 11, int(r[0].split()[1]))
-    first, last = X.xl_table(ws, row, [c[0] for c in cols], widths, rows, aligns, hand_from=2 if printed else 1, height=20, hand=True)
+    first, last = X.xl_table(ws, row, [c[0] for c in cols], widths, rows, aligns, hand_from=2 if printed else 1, height=sheet.get("xl_height", 20), hand=True)
     for k, r in enumerate(src):
         if is_sec(r):
             ws.merge_cells(start_row=first + k, start_column=1, end_row=first + k, end_column=n)
@@ -320,25 +331,21 @@ def build_xlsx(t):
 
 # ================================================================ Word
 
-def build_docx(t):
-    a, b = t["sheets"]
-    d = X.dx_new(t["page"]["crumb"], margin=13)
-    for k, (sheet, example) in enumerate(((a, False), (a, True), (b, False))):
+def docx_sheets(d, pairs, new_page=False):
+    for k, (sheet, example) in enumerate(pairs):
         cols, n = sheet["cols"], len(sheet["cols"])
         meta = list(zip(sheet["meta"], sheet["ex_meta"] if example else [""] * len(sheet["meta"])))
-        X.dx_title(d, sheet["title"] + (": filled example" if example else ""), sheet["ex_lead"] if example else sheet["lead"], meta, new_page=k > 0)
-        printed = bool(sheet.get("fixed") or sheet.get("labels"))
-        if sheet.get("fixed"):
-            src = sheet["fixed"](example)
-        elif sheet.get("labels"):
-            src = [(x,) for x in sheet["labels"]]
+        X.dx_title(d, sheet["title"] + (": filled example" if example else ""), sheet["ex_lead"] if example else sheet["lead"], meta, new_page=new_page or k > 0)
+        printed = form(sheet)
+        if form(sheet):
+            src = form_rows(sheet, example)
         else:
             src = list(sheet["rows"]) if example else []
             src += [()] * ((sheet.get("dx_rows", 15) if not example else len(src) + 2) - len(src))
             if sheet.get("total"):
                 src.append(total(sheet) if example else ("Total",))
         rows = [[r[1]] + [""] * (n - 1) if is_sec(r) else [neg(r[i]) if i < len(r) else "" for i in range(n)] for r in src]
-        aligns = ["center" if c[2] in ("c", "n", "n2") or (c[2].startswith("pick") and c[1] <= 12) else None for c in cols]
+        aligns = ["center" if c[2] in ("c", "n", "n2", "g") or (c[2].startswith("pick") and c[1] <= 12) else None for c in cols]
         tb = X.dx_table(d, [c[0] for c in cols], [c[1] for c in cols], rows, size=8 if n > 8 else 8.5, height=sheet.get("dx_height", 10.5), hand_from=1 if printed else 0, aligns=aligns, head_height=9)
         for i, r in enumerate(src, start=1):
             if is_sec(r):
@@ -354,9 +361,19 @@ def build_docx(t):
             elif r and not printed and sheet.get("red") and sheet["bad"](r):
                 for c in sheet["red"]:
                     X._shade(tb.rows[i].cells[c]._tc.get_or_add_tcPr(), "FBE3DF")
+            if example and r:
+                for name, c in sheet.get("low", ()):
+                    if r[0] == name:
+                        X._shade(tb.rows[i].cells[c]._tc.get_or_add_tcPr(), "FBE3DF")
         if sheet.get("write"):
-            X.dx_lines(d, sheet["write"][0], lines=sheet["write"][1])
+            X.dx_lines(d, sheet["write"][0], sheet.get("ex_write", "").replace("<br>", " ") if example else "", lines=sheet["write"][1])
         X.dx_notes(d, sheet["notes"], size=8.5)
+
+
+def build_docx(t):
+    a, b = t["sheets"]
+    d = X.dx_new(t["page"]["crumb"], margin=13)
+    docx_sheets(d, ((a, False), (a, True), (b, False)))
     X.dx_sources(d, [(n, u) for n, u, _ in t["page"]["sources"]], SITE + t["page"]["file"])
     X.dx_save(d, t["stem"])
 
