@@ -439,7 +439,7 @@ def build_head(cfg):
     doc_ld = {"@context": "https://schema.org", "@type": "DigitalDocument", "name": cfg["doc_name"],
               "description": html.unescape(desc), "url": cfg["url"], "contentUrl": "https://blueroll.app/" + cfg["pdf"],
               "encodingFormat": "application/pdf", "inLanguage": cfg["lang"], "isAccessibleForFree": True,
-              "dateModified": "2026-11-18", "publisher": {"@type": "Organization", "name": "Blueroll", "url": "https://blueroll.app/"}}
+              "dateModified": cfg.get("date", "2026-11-18"), "publisher": {"@type": "Organization", "name": "Blueroll", "url": "https://blueroll.app/"}}
     crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Blueroll", "item": "https://blueroll.app/"},
         {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://blueroll.app/tools.html"},
@@ -479,7 +479,7 @@ def build_head(cfg):
 {BASE_CSS}
 <link rel="stylesheet" href="/site-footer.css?v=20260813">
 {TEMPLATE_CSS}
-<link rel="stylesheet" href="/site-header-v3.css?v=20261130c">
+<link rel="stylesheet" href="/site-header-v3.css?v=20261213a">
 <script src="/site-header-v3.js?v=20261130c" defer></script>
 </head>
 <body>

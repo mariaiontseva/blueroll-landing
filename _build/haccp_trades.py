@@ -109,7 +109,7 @@ BUTCHER = {
                 ("What temperature should a butcher&rsquo;s counter be?", "8&deg;C or below. It is the law in England, Wales and Northern Ireland and recommended in Scotland. Aim for 5&deg;C, so there is room when the door is opened."),
                 FREE],
         "end_h2": "Get the free HACCP plan for butchers",
-        "sources": [HACCP, ("Vacuum packaging guidance", GOV + "government/publications/vacuum-packaging/vacuum-packaging", "Food Standards Agency, GOV.UK"), ECOLI, CHILL],
+        "sources": [HACCP, ("Vacuum packaging guidance", GOV + "government/publications/vacuum-packaging/vacuum-packaging", "Food Standards Agency, GOV.UK"), ECOLI, CHILL, SFBB],
         "exit_h2": "Take the plan with you", "exit_p": "The plan for butchers, a blank plan and a weekly check sheet, in Word, Excel and PDF.",
     },
 }

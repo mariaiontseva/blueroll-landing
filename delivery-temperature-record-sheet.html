@@ -17,6 +17,7 @@
 <meta name="description" content="Free delivery temperature record sheet for UK kitchens in PDF, Excel and Word: chilled and frozen limits, what to send back, a filled example and suppliers.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blueroll">
 <meta property="og:url" content="https://blueroll.app/delivery-temperature-record-sheet.html">
@@ -30,8 +31,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json" data-image-seo>{"@context": "https://schema.org", "@type": "WebPage", "url": "https://blueroll.app/delivery-temperature-record-sheet.html", "name": "Delivery Temperature Record Sheet: PDF, Excel", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://blueroll.app/uploads/delivery-record-uk-page-1.png?v=20261118b", "width": 1240, "height": 1755, "caption": "Blank delivery temperature record sheet: date, supplier, food, temperature, dates, packaging, taken in and what you did"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What temperature should chilled food be on delivery in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "8°C or below. That is the legal limit for chilled food in England, Wales and Northern Ireland, and the recommended one in Scotland. Most kitchens aim for 5°C, the temperature the FSA asks you to set your fridges to."}}, {"@type": "Question", "name": "Do I have to record delivery temperatures?", "acceptedAnswer": {"@type": "Answer", "text": "The FSA asks for regular spot checks of delivery time, temperature and quality, and for a note in the diary when something was wrong. The law asks you to keep a record of what you bought, who from, how much and when."}}, {"@type": "Question", "name": "What do I do if a delivery is too warm?", "acceptedAnswer": {"@type": "Answer", "text": "Reject it, contact the supplier straight away and write the details down. If it keeps happening, put it in writing, change supplier or tell your council."}}, {"@type": "Question", "name": "How do I take the temperature without opening the pack?", "acceptedAnswer": {"@type": "Answer", "text": "Put a clean, disinfected probe between two packs and wait for the reading to settle. An infra-red thermometer reads only the surface, so use the probe when the reading is close to the limit."}}, {"@type": "Question", "name": "Is this template really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No charge, no account and no watermark. Enter your email and you get the PDF, the Excel file and the Word file."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DigitalDocument", "name": "Delivery temperature record sheet (UK)", "description": "Free delivery temperature record sheet for UK kitchens in PDF, Excel and Word: chilled and frozen limits, what to send back, a filled example and suppliers.", "url": "https://blueroll.app/delivery-temperature-record-sheet.html", "contentUrl": "https://blueroll.app/blueroll-delivery-temperature-record.pdf", "encodingFormat": ["application/pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"], "inLanguage": "en-GB", "isAccessibleForFree": true, "dateModified": "2026-11-18", "publisher": {"@type": "Organization", "name": "Blueroll", "url": "https://blueroll.app/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DigitalDocument", "name": "Delivery temperature record sheet (UK)", "description": "Free delivery temperature record sheet for UK kitchens in PDF, Excel and Word: chilled and frozen limits, what to send back, a filled example and suppliers.", "url": "https://blueroll.app/delivery-temperature-record-sheet.html", "contentUrl": "https://blueroll.app/blueroll-delivery-temperature-record.pdf", "encodingFormat": ["application/pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"], "inLanguage": "en-GB", "isAccessibleForFree": true, "dateModified": "2026-12-13", "publisher": {"@type": "Organization", "name": "Blueroll", "url": "https://blueroll.app/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blueroll", "item": "https://blueroll.app/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://blueroll.app/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Delivery temperature record sheet", "item": "https://blueroll.app/delivery-temperature-record-sheet.html"}]}</script>
 <style>
 /* ============ base ============ */
@@ -139,6 +141,8 @@ body.mm-lock { overflow: hidden; }
 .tp-table td { color: #41464d; }
 .tp-table td:first-child { width: 32%; font-weight: 600; color: #16181d; }
 .tp-table th:last-child, .tp-table td:last-child { padding-right: 0; }
+.tp-plan .tp-table th, .tp-plan .tp-table td { font-size: 15px; padding-right: 22px; }
+.tp-plan .tp-table td:first-child { width: 15%; }
 .tp-faq { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 80px; }
 .tp-faq .tp-qa h3:first-child { margin-top: 0; }
 .tp-faq .tp-qa h3 { margin-top: 36px; }
@@ -184,11 +188,17 @@ body.mm-lock { overflow: hidden; }
   .tp-scale { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
   .tp-scale::before { display: none; }
   .tp-table th, .tp-table td { font-size: 15px; padding-right: 14px; }
+  .tp-plan thead { display: none; }
+  .tp-plan table, .tp-plan tbody, .tp-plan tr, .tp-plan .tp-table td, .tp-plan .tp-table td:first-child { display: block; width: auto; }
+  .tp-plan tr { padding: 18px 0; border-bottom: 1px solid #dfe3e7; }
+  .tp-plan .tp-table td { border: 0; padding: 0 0 8px; }
+  .tp-plan .tp-table td:first-child { font-size: 17px; }
+  .tp-plan td[data-l]::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 600; color: #16181d; }
   .tp-sources { margin-top: 64px; }
   .tp-src a { padding: 11px 0 10px; }
 }
 </style>
-<link rel="stylesheet" href="/site-header-v3.css?v=20261130c">
+<link rel="stylesheet" href="/site-header-v3.css?v=20261213a">
 <script src="/site-header-v3.js?v=20261130c" defer></script>
 <style data-office>
 .g-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px; }
@@ -493,17 +503,27 @@ body.mm-lock { overflow: hidden; }
       <div class="bf-col">
         <p class="bf-h">Free templates</p>
         <a href="/free-haccp-template.html">HACCP plan template</a>
+        <a href="/haccp-template-butchers.html">HACCP plan for butchers</a>
+        <a href="/haccp-template-catering.html">HACCP plan for catering</a>
         <a href="/allergen-matrix.html#template">Allergen matrix template</a>
-        <a href="/kitchen-cleaning-schedule-template.html">Kitchen cleaning schedule</a>
-        <a href="/opening-closing-checks-template.html">Opening and closing checks</a>
         <a href="/sfbb-diary-template.html">SFBB diary</a>
-        <a href="/hot-holding-temperature-record-sheet.html">Hot holding record</a>
-        <a href="/cooling-log-template.html">Cooling log</a>
-        <a href="/fridge-temperature-log.html">Fridge temperature log</a>
+        <a href="/sfbb-guide.html">Safer Food, Better Business guide</a>
         <a href="/14-allergens-uk.html">The 14 allergens</a>
         <a href="/natashas-law-2026.html">Natasha's Law 2027</a>
         <a href="/natashas-law-label-maker.html">Natasha's Law label maker</a>
-        <a href="/sfbb-guide.html">Safer Food, Better Business guide</a>
+      </div>
+      <div class="bf-col">
+        <p class="bf-h">Record sheets</p>
+        <a href="/opening-closing-checks-template.html">Opening and closing checks</a>
+        <a href="/kitchen-cleaning-schedule-template.html">Kitchen cleaning schedule</a>
+        <a href="/fridge-temperature-log.html">Fridge temperature log</a>
+        <a href="/delivery-temperature-record-sheet.html">Delivery record</a>
+        <a href="/hot-holding-temperature-record-sheet.html">Hot holding record</a>
+        <a href="/cooling-log-template.html">Cooling log</a>
+        <a href="/probe-calibration-log-template.html">Probe calibration record</a>
+        <a href="/food-waste-log-template.html">Food waste log</a>
+        <a href="/pest-control-log-template.html">Pest control log</a>
+        <a href="/staff-training-record-template.html">Staff training record</a>
       </div>
       <div class="bf-col">
         <p class="bf-h">Hygiene ratings</p>

@@ -389,7 +389,7 @@ def config(t):
         "subject": f'New {p["crumb"].lower()} download (UK)', "pdf": f'{t["stem"]}.pdf', "img": t["img"], "files": t["stem"],
         "title": p["title"], "desc": p["desc"], "doc_name": f'{p["crumb"]} (UK)', "crumb": p["crumb"], "h1": p["h1"], "lede": p["lede"], "button": p["button"],
         "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
-        "offer": True, "chip": p["chip"], "bridge": "This same record saves itself in Blueroll", "alts": p["alts"],
+        "offer": True, "date": "2026-12-13", "chip": p["chip"], "bridge": "This same record saves itself in Blueroll", "alts": p["alts"],
         "sections": [
             {"type": "split", "sheet": 2, "h2": p["use_h2"], "blocks": [("ol", p["use"]), ("p", p["use_p"])]},
             {"type": "scale", "h2": h2, "intro": [("p", intro)], "stops": stops},
