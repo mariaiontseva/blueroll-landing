@@ -98,11 +98,11 @@ def shot(stem, sheet, width=1600):
     print("drew", out.name, im.size, out.stat().st_size // 1024, "KB")
 
 
-def picture(stem, alt):
+def picture(stem, alt, style="margin: 0;"):
     from PIL import Image
     name = f"{stem.replace('blueroll-', '')}-excel.png"
     w, h = Image.open(ROOT / "uploads" / name).size
-    return f'<figure class="tp-excel" style="margin: 0;"><img src="/uploads/{name}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></figure>'
+    return f'<figure class="tp-excel" style="{style}"><img src="/uploads/{name}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></figure>'
 
 
 SHOTS = {
@@ -196,17 +196,18 @@ def patch_haccp():
     c = HACCP
     path = ROOT / "free-haccp-template.html"
     page = retitle(path.read_text(), c["title"], c["desc"])
-    page = page.replace("Free PDF, 22 pages, December 2026 edition", "Free Word, Excel and 22-page PDF, December 2026 edition")
-    page = BLOCK.sub("\n", page)
+    page = page.replace("Free PDF, 22\u00a0pages, December 2026 edition", "Free 22-page PDF with Word and Excel, December 2026 edition")
+    page = page.replace("Free HACCP Plan Template UK (PDF + Daily Logs)", "Free HACCP plan template")
+    page = re.sub(r"\n+<!-- office -->.*?<!-- /office -->\n+", "\n\n", page, flags=re.S)
     band = f"""
 <section class="hp-sec" aria-labelledby="haccp-office">
   <h2 id="haccp-office">The plan in Word and Excel</h2>
   <p class="hp-intro">Type your own plan instead of writing it by hand. Both files have the seven steps blank, the same plan filled in for a caf&eacute;, and a daily temperature log. In Excel the log marks each reading safe or not.</p>
-  {picture(c["stem"], SHOTS[c["stem"]][1])}
+  {picture(c["stem"], SHOTS[c["stem"]][1], "margin: 28px 0 0;")}
 </section>"""
     mark = '\n<section class="hp-sec" aria-labelledby="haccp-pack">'
     assert page.count(mark) == 1
-    page = page.replace(mark, "\n<!-- office -->" + band + "\n<!-- /office -->\n" + mark, 1)
+    page = re.sub(r"\n+" + re.escape(mark), lambda m: "\n\n<!-- office -->" + band + "\n<!-- /office -->\n" + mark, page, count=1)
     path.write_text(add_files(page, c["stem"]))
     print("patched free-haccp-template.html")
 
