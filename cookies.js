@@ -4,8 +4,15 @@
   'use strict';
   var GA = 'G-ZFY0GPZYYQ', HOTJAR = 'https://t.contentsquare.net/uxa/f84aff336d942.js', KEY = 'br_cookies';
   var state = { ok: 0, ga: 1, hj: 1, mp: 1 };
-  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { state.ok = saved.ok || 0; state.ga = saved.ga === 0 ? 0 : 1; state.hj = saved.hj === 0 ? 0 : 1; state.mp = saved.mp === 0 ? 0 : 1; } } catch (e) { /* storage blocked: defaults */ }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* nothing to remember */ } }
+  var DOMAIN = /(^|\.)blueroll\.app$/.test(location.hostname) ? '; domain=.blueroll.app; secure' : '';
+  function setCookie(n, v, days) { document.cookie = n + '=' + v + '; path=/; samesite=lax; max-age=' + Math.round(days * 86400) + DOMAIN; }
+  function getCookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? m[1] : ''; }
+  /* The choice holds for blueroll.app and help.blueroll.app together: a cookie carries it between them, the later choice wins. */
+  function read(o) { if (!o || (o.ok || 0) < state.ok) return; state.ok = o.ok || 0; state.ga = o.ga === 0 ? 0 : 1; state.hj = o.hj === 0 ? 0 : 1; state.mp = o.mp === 0 ? 0 : 1; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* nothing to remember */ } setCookie(KEY, [state.ok, state.ga, state.hj, state.mp].join('.'), 365); }
+  try { read(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { /* storage blocked: defaults */ }
+  var both = getCookie(KEY).split('.').map(Number); if (both.length === 4 && both[0]) read({ ok: both[0], ga: both[1], hj: both[2], mp: both[3] });
+  if (state.ok) save();
 
   function add(src) { var s = document.createElement('script'); s.src = src; s.async = true; (document.head || document.documentElement).appendChild(s); }
   function forget(match) {
@@ -27,9 +34,6 @@
      A few named events sent straight to its EU address, no library. The id lives in a cookie on .blueroll.app so that sign-up on
      app.blueroll.app continues the same path (src/lib/funnel.ts there); br_mp_off tells the app that this person turned it off. */
   var MP = 'cfdf173f8ff2dd4e11cb846b67d04b6b', mp = null;
-  var DOMAIN = /(^|\.)blueroll\.app$/.test(location.hostname) ? '; domain=.blueroll.app; secure' : '';
-  function setCookie(n, v, days) { document.cookie = n + '=' + v + '; path=/; samesite=lax; max-age=' + Math.round(days * 86400) + DOMAIN; }
-  function getCookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? m[1] : ''; }
   function uid() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
   function host(u) { try { return u ? new URL(u).hostname.replace(/^www\./, '') : ''; } catch (e) { return ''; } }
   function mixpanel() {
@@ -100,7 +104,7 @@
     shell('p', '<h2>Cookie settings</h2><label><span><b>Google Analytics</b><span>Which pages are visited and how people find us.</span></span><input type="checkbox" name="ga"></label>' +
       '<label><span><b>Hotjar</b><span>How pages are used, including recordings of clicks and scrolling. What you type is hidden.</span></span><input type="checkbox" name="hj"></label>' +
       '<label><span><b>Mixpanel</b><span>The steps people take from a visit to a trial.</span></span><input type="checkbox" name="mp"></label>' +
-      '<div class="ft"><a class="pv" href="/privacy.html#cookies">Privacy policy</a><button type="button" class="bt">Save</button></div>', 'Cookie settings');
+      '<div class="ft"><a class="pv" href="https://blueroll.app/privacy.html#cookies">Privacy policy</a><button type="button" class="bt">Save</button></div>', 'Cookie settings');
     var ga = el.querySelector('[name=ga]'), hj = el.querySelector('[name=hj]'), mx = el.querySelector('[name=mp]'); ga.checked = !!state.ga; hj.checked = !!state.hj; mx.checked = !!state.mp;
     el.querySelector('.bt').onclick = function () {
       var key = function () { return '' + state.ga + state.hj + state.mp; }, was = key(); state.ga = ga.checked ? 1 : 0; state.hj = hj.checked ? 1 : 0; state.mp = mx.checked ? 1 : 0; state.ok = Date.now(); save();
