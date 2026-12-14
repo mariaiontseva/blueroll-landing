@@ -82,7 +82,7 @@ ${analytics ? '<script src="/geo-analytics.js" defer></script>\n' : ''}<link rel
 <link rel="stylesheet" href="/audit/audit.css?v=${ASSET_V}">
 <link rel="stylesheet" href="/site-footer.css?v=20260813">
 ${ld.map((x) => `<script type="application/ld+json">${x}</script>`).join('\n')}
-<link rel="stylesheet" href="/site-header-v3.css?v=20261130c">
+<link rel="stylesheet" href="/site-header-v3.css?v=20261213a">
 <script src="/site-header-v3.js?v=20261130c" defer></script>
 </head>
 <body>
@@ -169,7 +169,7 @@ function ctaBlock() {
 
 function otherAudits(current) {
   const links = DATA.sections.filter((s) => s.id !== current).map((s) => `<a href="/audit/${s.file}">${esc(s.title)}</a>`);
-  if (current) links.unshift(`<a href="/audit/">Full mock inspection (${mockCount} questions)</a>`);
+  if (current) links.unshift(`<a href="/audit/">Mock EHO inspection (${mockCount} questions)</a>`);
   return `<section class="aud-band alt" aria-labelledby="aud-more-h">
   <div class="inner">
     <h2 id="aud-more-h">${current ? 'Other self-audits' : 'All self-audits'}</h2>
@@ -236,8 +236,8 @@ ${tail(true)}`;
 function hubPage() {
   const url = `${SITE}/audit/`;
   const c = crumbs([['Blueroll', '/'], ['Free Tools', '/tools.html'], ['Self-Audit', '/audit/']]);
-  const title = 'Free Kitchen Self-Audits and Mock Inspection | Blueroll';
-  const description = `Free food hygiene self-audits for UK kitchens, based on SFBB and CookSafe: seven sections and a ${mockCount}-question mock inspection, with a fix list.`;
+  const title = 'Mock EHO Inspection: Free Kitchen Self-Audit | Blueroll';
+  const description = `Run a free mock EHO inspection: ${mockCount} questions based on SFBB and CookSafe, a score for each section and a fix list. Or audit one section at a time.`;
   const cards = DATA.sections.map((s) => `<a class="aud-card" href="/audit/${s.file}">
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.summary)}</p>
@@ -252,16 +252,14 @@ function hubPage() {
 <section class="aud-hero">
   <div class="inner">
     <p class="aud-eyebrow">Free self-audits · no sign-up to see your results</p>
-    <h1>Check your kitchen the way a food safety officer would</h1>
-    <p class="lede">Seven short self-audits, organised by the FSA's Safer Food, Better Business (SFBB) for caterers, or Food Standards Scotland's CookSafe if you are in Scotland. Answer Yes, Partly or No, and get a score, the part of the inspection your gaps affect most, and a fix list in priority order.</p>
+    <h1>Mock EHO inspection: check your kitchen the way the officer would</h1>
+    <p class="lede">${mockCount} questions based on the FSA's Safer Food, Better Business (SFBB) for caterers, or Food Standards Scotland's CookSafe if you are in Scotland. Answer Yes, Partly or No, and get a score, the part of the inspection your gaps affect most, and a fix list in priority order. Prefer paper? Print the <a href="/eho-inspection-checklist.html">EHO inspection checklist</a>.</p>
   </div>
 </section>
 
-<section class="aud-tool" aria-labelledby="aud-mock-h">
-  <div class="narrow">
-    <h2 id="aud-mock-h">Full mock inspection</h2>
-    <p class="aud-band-intro" style="color:#5c626b;margin:8px 0 0">${mockCount} questions drawn from all seven sections, about ${Math.round(mockCount / 3)} minutes. You get a score for each section and one action plan.</p>
-    <div id="br-audit" data-mode="mock">${noscript(true)}</div>
+<section class="aud-tool" aria-label="Mock EHO inspection" style="padding-bottom:64px">
+  <div class="inner">
+    <div id="br-audit" data-mode="mock" style="max-width:712px">${noscript(true)}</div>
   </div>
 </section>
 

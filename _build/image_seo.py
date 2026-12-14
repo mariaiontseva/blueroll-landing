@@ -38,6 +38,7 @@ PAGES = {
     "sfbb-diary-template.html": ("sfbb-diary-uk-page-1.png", True),
     "restaurant-opening-checklist.html": ("opening-checklist-uk-page-1.png", True),
     "14-allergens-uk.html": ("14-allergens-poster-uk-page-1.png", True),
+    "eho-inspection-checklist.html": ("eho-checklist-uk-page-1.png", True),
     "allergen-matrix.html": ("allergen-matrix-template-1.webp", False),
     "free-haccp-template.html": ("haccp/page-06.webp", False),
     "restaurant-health-inspection-checklist.html": ("inspection/page-01.webp", False),
