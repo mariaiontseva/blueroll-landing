@@ -62,7 +62,7 @@ DELIVERY = {
         "use": ["Check it before you sign for it, while the driver is still there.",
                 "Probe one chilled or frozen item, between two packs so you do not pierce them. Clean and disinfect the probe first.",
                 "Look at the use-by dates and the packaging, and look for signs of pests.",
-                "Too warm, out of date or damaged: send it back, ring the supplier and write down what you did.",
+                'Too warm, out of date or damaged: send it back, ring the supplier and write down what you did. Here is <a href="https://help.blueroll.app/deliveries-and-suppliers/accept-or-refuse-a-delivery/">when to refuse a delivery, with a note to copy</a>.',
                 "Put chilled and frozen food away straight away, raw meat below ready-to-eat food."],
         "use_p": 'It is the record for the first step of your <a href="free-haccp-template.html">HACCP plan</a>. For what happens next, use the <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="food-waste-log-template.html">food waste log</a>.',
         "facts": ("What temperature should a delivery be?", "The limits on the sheet, for food you take in at the back door.",
