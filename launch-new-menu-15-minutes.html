@@ -138,9 +138,9 @@ nav {
 .temp-table .tt-temp { font-weight: 700; color: var(--ink); }
 
 .checklist { list-style: none; margin: 16px 0; padding: 0; }
-.checklist li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--mid); display: flex; align-items: flex-start; gap: 10px; }
+.checklist li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--mid); }
 .checklist li:last-child { border-bottom: none; }
-.checklist li::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+.checklist li::before { content: ''; box-sizing: border-box; position: absolute; left: 0; top: 13px; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; }
 
 .colour-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
 .colour-chip { padding: 12px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 700; }

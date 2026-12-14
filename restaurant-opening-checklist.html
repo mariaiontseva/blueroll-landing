@@ -140,9 +140,9 @@ nav {
 .temp-table .tt-temp { font-weight: 700; color: var(--ink); }
 
 .checklist { list-style: none; margin: 16px 0; padding: 0; }
-.checklist li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--mid); display: flex; align-items: flex-start; gap: 10px; }
+.checklist li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--mid); }
 .checklist li:last-child { border-bottom: none; }
-.checklist li::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+.checklist li::before { content: ''; box-sizing: border-box; position: absolute; left: 0; top: 13px; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; }
 
 .cta-banner { max-width: 720px; margin: 0 auto; padding: 0 24px 64px; }
 .cta-inner { background: var(--green-deep); border-radius: 16px; padding: 48px; text-align: center; position: relative; overflow: hidden; }
@@ -423,7 +423,7 @@ nav {
 
     <h3>Minutes 0–3 — Temperatures</h3>
     <ol class="checklist">
-      <li>Probe each fridge and chilled display. <strong>Target 5°C, legal max 8°C.</strong> Record the reading.</li>
+      <li>Probe each fridge and chilled display. <strong>Target 5°C, legal max 8°C.</strong> Record the reading. <a href="https://help.blueroll.app/temperatures/fridge-above-8-degrees/">What to do if a fridge is above 8°C</a>.</li>
       <li>Probe each freezer. <strong>Target -18°C or below.</strong> Anything warmer than -15°C is a fail.</li>
       <li>Switch on hot-holding equipment if it's off. <strong>Confirm reaches 63°C</strong> before food goes in.</li>
       <li>Check the dishwasher final-rinse gauge — should reach <strong>82°C</strong> for chemical sanitisation.</li>
