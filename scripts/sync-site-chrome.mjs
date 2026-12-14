@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Use explicit paths for additional pages. Unknown layouts fail before any write.
-export const defaultPages = ['index.html', 'tools.html', 'guides/uk/index.html', 'kitchen-cleaning-schedule-template.html', 'haccp-checklists.html', 'sfbb-app.html', 'free-food-hygiene-rating-badge.html', 'kitchen-cleaning-schedule-generator.html'];
+export const defaultPages = ['index.html', 'tools.html', 'guides/uk/index.html', 'kitchen-cleaning-schedule-template.html', 'haccp-checklists.html', 'sfbb-app.html', 'free-food-hygiene-rating-badge.html'];
 const root = fileURLToPath(new URL('../', import.meta.url));
 const beginHeader = '<!-- BEGIN SHARED SITE HEADER -->';
 const endHeader = '<!-- END SHARED SITE HEADER -->';

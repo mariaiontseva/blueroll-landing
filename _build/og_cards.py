@@ -42,7 +42,7 @@ ART_FOR = {
     "food-temperature-log": "cooking", "audit-cooking": "cooking", "cooling-log-template": "cooling",
     "hot-holding-temperature-record-sheet": "hothold",
     "kitchen-cleaning-schedule-template": "cleaning", "restaurant-cleaning-checklist": "cleaning",
-    "kitchen-cleaning-schedule-generator": "cleaning", "audit-cleaning": "cleaning",
+    "audit-cleaning": "cleaning",
     "inspection-ready-compliance": "clipboard", "compliance-reports": "clipboard", "eho-inspection-checklist": "clipboard",
     "tools": "clipboard", "audit-index": "clipboard", "incidents": "clipboard",
     "14-allergens-uk": "allergens", "audit-allergens": "allergens",

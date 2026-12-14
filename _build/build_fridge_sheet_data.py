@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fonts and numbers for assets/fridge-sheet.js, the "your own fridges" sheet on fridge-temperature-log.html.
+"""Fonts and numbers for assets/sheet-core.js, which draws the sheets visitors make on fridge-temperature-log.html and
+kitchen-cleaning-schedule-template.html.
 
 Makes three small Geist files (assets/fonts/geist-400.ttf, -600, -700: Latin-1 letters and the marks the sheet
 needs) that the script puts inside the PDF it makes, and writes their widths and the wordmark's outline into the
@@ -20,7 +21,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
-JS = ROOT / "assets" / "fridge-sheet.js"
+JS = ROOT / "assets" / "sheet-core.js"
 CP = [bytes([c]).decode("cp1252", "ignore") or None for c in range(32, 256)]
 
 

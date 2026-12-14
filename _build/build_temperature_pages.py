@@ -101,7 +101,8 @@ OWN = f"""<style>
       {P.gate("maker", "Get my sheet", NOTE, offer=True)}
       </div>
     </div>
-    <script src="/assets/fridge-sheet.js?v=20261214a" defer></script>"""
+    <script src="/assets/sheet-core.js?v=20261214a" defer></script>
+    <script src="/assets/fridge-sheet.js?v=20261214b" defer></script>"""
 
 UK = {
     "file": "fridge-temperature-log.html", "url": UK_URL, "uk_url": UK_URL, "us_url": US_URL, "lang": "en-GB",

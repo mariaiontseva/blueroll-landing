@@ -1,12 +1,14 @@
 """More sheets for the two cleaning PDFs and the opening and closing PDF: one sheet for each job people look for.
 
-    UK, A4:      daily, weekly, deep clean, toilets; closing checklist
+    UK, A4:      daily, weekly, deep clean, toilets, how each job is cleaned; closing checklist
     US, Letter:  daily, weekly, monthly, deep cleaning, restrooms
 
 build_cleaning_pdfs.py and build_opening_closing.py add these pages after their own, so the first three pages and their
 image addresses never move. The look and the table helpers are shared.
 The sheets were added to the three template pages by hand: the page builders' main() would drop them.
 """
+import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -141,6 +143,14 @@ UK_DEEP = [
 ]
 
 
+def uk_how():
+    """What to clean, how often, precautions and method: the second sheet of assets/cleaning-sheet.js, as it stands before a visitor changes it."""
+    js = (f"const s=require({json.dumps(str(P.ROOT / 'assets' / 'cleaning-sheet.js'))}),c={{}},p=s.pages(c).slice(s.weeks(c));"
+          "if(p.length!==1)throw p.length;p[0].ops=p[0].ops.filter(o=>!/^Page \\d/.test(o[3]));process.stdout.write(s.svg(p[0]))")
+    svg = subprocess.run(["node", "-e", js], check=True, capture_output=True, text=True).stdout
+    return f'<section class="page" style="padding:0">{svg.replace("<svg ", "<svg style=display:block;width:210mm;height:297mm ", 1)}</section>'
+
+
 def uk():
     name = P.UK_NAME
     return [
@@ -156,6 +166,7 @@ def uk():
                visits(["Time", "Toilets and urinals", "Basins and mirrors", "Soap, towels, toilet roll", "Floor", "Bins", "Initials"],
                       (12, 17, 17, 19, 10, 10, 15)),
                P.write("Anything broken or out of stock", 2), P.foot(name)),
+        uk_how(),
     ]
 
 

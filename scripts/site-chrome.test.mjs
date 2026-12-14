@@ -64,7 +64,7 @@ test('mobile toggle opens and closes once on every page, including repeated runt
 });
 
 test('Escape closes mobile navigation and restores the menu button focus', () => {
-  const s = setup('kitchen-cleaning-schedule-generator.html');
+  const s = setup('kitchen-cleaning-schedule-template.html');
   s.button.click();
   s.menu.querySelector('a').focus();
   s.document.dispatchEvent(new s.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
@@ -108,9 +108,6 @@ test('sync is idempotent and leaves content scripts with no duplicate menu bindi
   }
   assert.match(home, /FAQPage/);
   assert.match(home, /document\.getElementById\('faq-list'\)/);
-  const generator = readFileSync(new URL('../kitchen-cleaning-schedule-generator.html', import.meta.url), 'utf8');
-  assert.match(generator, /src="\/cleaning-schedule-generator\.js"/);
-  assert.match(generator, /id="print-area"/);
   assert.match(styles, /@media print[\s\S]*#br-site-header[\s\S]*#br-site-footer[\s\S]*display: none !important/);
 });
 

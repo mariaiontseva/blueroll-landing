@@ -808,7 +808,8 @@ US = {
 
 
 def main():
-    build((UK, US))
+    raise SystemExit("Both cleaning pages have been edited by hand since 12.12.2026 (more sheets, Excel and Word, shared header).\n"
+                     "Change the HTML itself; the maker on the UK page comes from _build/build_cleaning_maker.py.")
 
 
 if __name__ == "__main__":
