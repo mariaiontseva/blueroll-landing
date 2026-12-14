@@ -363,6 +363,7 @@ TEMP = {
                week_v="Mon 16 Nov 2026", units=T.UK_UNITS, extra=T.UK_EXTRA, filled=T.UK_FILLED,
                limits=lambda u: (-18, -15) if "reezer" in u else (5, 8),
                limit_head="Limit °C", probe=(-1, 1),
+               month=["Fridge 1", "Fridge 2", "Fridge 3", "Freezer"],
                boss="SR", ex_lead="Filled example, up to Thursday. Wednesday's 7.6°C is above the 5°C target, so the note says what was done.",
                word_notes=[("Fridges", "5°C or below is the target, 8°C is the legal limit in England, Wales and Northern Ireland."),
                            ("Freezers", "−18°C or below.")],
@@ -462,13 +463,49 @@ def temp_xlsx(k):
                 dv.add(f"{col}{a2}:{col}{b2}")
             cw.conditional_formatting.add(f"A{a2}:H{b2}", FormulaRule(formula=[f'$F{a2}="No"'], fill=RED))
             xl_notes(cw, b2 + 2, k["cook"], 8)
-    xl_howto(wb, ["Keep one copy of the Temperature log tab for each week: right-click the tab, choose Move or Copy, tick Create a copy.",
+    if k.get("month"):
+        temp_month(wb, k)
+    xl_howto(wb, ["Keep one copy of the Temperature log tab for each week: right-click the tab, choose Move or Copy, tick Create a copy."
+                  + (" Or use the One month tab: 31 days on one page." if k.get("month") else ""),
                   "Rename the fridges and freezers in the first column to match your kitchen. Delete the rows you do not need.",
                   "Type the number you read, not a tick. The cell turns amber above your target and red above the limit.",
                   "If a cell is red, write what you did in the last column and recheck.",
                   "Use the Cooking log tab for cooking, cooling, reheating and hot holding."],
              k["sources"], k["page"], k["cook"])
     xl_save(wb, k["stem"], k["title"] + " | Blueroll")
+
+
+def temp_month(wb, k):
+    """31 days on one page, four units, morning and evening."""
+    ws = wb.create_sheet("One month", 1)
+    n = len(k["month"]) * 2
+    row = xl_head(ws, k["title"] + ": one month", k["lead"], n + 3, [(k["business"], ""), ("Month", "")], landscape=False, paper=k["paper"])
+    lim = [k["limits"](u) for u in k["month"] for _ in (0, 1)]
+    heads = ["Day"] + [f"{u} {h}" for u in k["month"] for h in ("AM", "PM")] + ["Initials", "Out of range: what you did"]
+    rows = [[f"Target {k['unit']}"] + [a for a, _ in lim], [k["limit_head"]] + [b for _, b in lim]] + [[d] for d in range(1, 32)]
+    a, b = xl_table(ws, row, heads, [12] + [10] * n + [10, 40], rows, ["center"] * (n + 2) + [None], hand_from=2, hand=True, height=21)
+    for r in (a, a + 1):
+        for c in range(1, n + 4):
+            ws.cell(row=r, column=c).font = F(10, c == 1, MUTED)
+            ws.cell(row=r, column=c).fill = FILL("F4F8F5")
+    ws.freeze_panes = ws.cell(row=a + 2, column=2)
+    first, last = a + 2, b
+    hi = last + 1
+    for c in range(1, n + 4):
+        cell = ws.cell(row=hi, column=c)
+        cell.border, cell.fill, cell.font, cell.alignment = BOX, FILL("F4F8F5"), F(10, True), _al("center", vertical="center")
+        if c == 1:
+            cell.value = "Highest"
+        elif c <= n + 1:
+            cell.value = f'=IF(COUNT({L(c)}{first}:{L(c)}{last})=0,"",MAX({L(c)}{first}:{L(c)}{last}))'
+    for r in range(first, hi + 1):
+        for c in range(2, n + 2):
+            ws.cell(row=r, column=c).number_format = "0.0"
+    rng = f"B{first}:{L(n + 1)}{hi}"
+    ws.conditional_formatting.add(rng, FormulaRule(formula=[f"AND(ISNUMBER(B{first}),B{first}>B${a + 1})"], fill=RED, stopIfTrue=True))
+    ws.conditional_formatting.add(rng, FormulaRule(formula=[f"AND(ISNUMBER(B{first}),B{first}>B${a})"], fill=AMBER, stopIfTrue=True))
+    ws.page_setup.fitToHeight = 1
+    xl_notes(ws, hi + 2, k["notes"], n + 3)
 
 
 def temp_docx(k):
@@ -488,6 +525,11 @@ def temp_docx(k):
         dx_lines(d, "Checked by (manager)", k["boss"] if example else "", 1)
         if not example:
             dx_notes(d, k["word_notes"])
+    if k.get("month"):
+        dx_title(d, k["title"], "One month on one page. Write the number, not a tick.", [(k["business"], ""), ("Month", "")], new_page=True)
+        dx_table(d, ["Day"] + [f"{u} {h}" for u in k["month"] for h in ("AM", "PM")] + ["Initials", "Out of range: what you did"],
+                 [11] + [14] * 8 + [17, 44], [[str(i)] for i in range(1, 32)], 8.5, 5.7, aligns=["center"] * 10 + [None])
+        dx_notes(d, k["word_notes"])
     dx_title(d, "Cooking, cooling and hot-holding log", "Probe the thickest part of the food.",
              [(k["business"], ""), (k["week"], "")], new_page=True)
     dx_table(d, ["Date", "Food", "Check", "Time", f"Temp {k['unit']}", "Safe?", "If not, what you did", "Initials"],

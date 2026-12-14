@@ -349,6 +349,13 @@ def section_html(sec, white, media_left, sheet):
     </div>
   </div>
 </section>"""
+    if kind == "raw":  # a band with its own layout, heading included
+        return f'''
+<section class="{band}"{sid}>
+  <div class="tp-wrap">
+    {sec["html"]}
+  </div>
+</section>'''
     head = f"<h2>{sec['h2']}</h2>" + ("\n      " + render(sec["intro"]) if sec.get("intro") else "")
     after = f'\n    <div class="tp-head">\n      {render(sec["after"])}\n    </div>' if sec.get("after") else ""
     if kind == "cards":
@@ -620,6 +627,9 @@ def build_tail(cfg):
 </html>
 """ % {"anon": ANON, "pdf": cfg["pdf"], "source": cfg["source"], "subject": cfg["subject"], "slug": cfg["slug"],
        "setup_js": (SETUP_JS % {"slug": cfg["slug"]}) if cfg.get("offer") else ""}
+    for a, b in cfg.get("script_edits", ()):
+        assert script.count(a) == 1, a
+        script = script.replace(a, b)
     return FOOTER + "\n\n" + modal + script
 
 
@@ -630,7 +640,7 @@ def check(cfg, page):
     assert 50 <= len(title) <= 60 and title.endswith("| Blueroll"), (cfg["file"], len(title), title)
     assert 140 <= len(desc) <= 158, (cfg["file"], len(desc), desc)
     assert page.count("<h1") == 1, cfg["file"]
-    assert page.count('data-gate="') == 3, cfg["file"]
+    assert page.count('data-gate="') == cfg.get("gates", 3), cfg["file"]
     assert "—" not in page and "&mdash;" not in page, cfg["file"]
     for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S):
         json.loads(m.group(1))

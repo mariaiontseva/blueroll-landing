@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Build the two free temperature-log PDFs and their page previews.
 
-  blueroll-fridge-temperature-log.pdf  UK, A4, degrees C: weekly fridge/freezer log, filled example, cooking/cooling log
+  blueroll-fridge-temperature-log.pdf  UK, A4, degrees C: weekly fridge/freezer log, filled example, cooking/cooling log, one month
   blueroll-food-temperature-log.pdf    US, Letter, degrees F: weekly cooler/freezer log, filled example, cooking/cooling log
 
-Same look and helpers as _build/build_cleaning_pdfs.py. Run from the repo root:
+Same look and helpers as _build/build_cleaning_pdfs.py. The month page is drawn by assets/fridge-sheet.js (needs node),
+the same file that makes the sheet with the visitor's own fridges on the page. Run from the repo root:
 
     python3 _build/build_temperature_pdfs.py
 """
+import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -78,7 +81,7 @@ def uk_weekly(example):
                         "Door shut, food probed at 4.8&deg;C, rechecked 16:40: 4.2&deg;C - PK.")
         sign = B.fields(("Checked by (manager)", "SR"), ("Date", "Thu 19 Nov 2026"))
     else:
-        lead = ("Read at opening and before close, from the display or a probe in water in the unit. "
+        lead = ("Read at opening and before close, from the display or a clean probe between packs. "
                 "Write the number, not a tick.")
         top = B.fields(("Week starting", ""), ("Business", ""))
         notes = B.write("Out-of-range readings and what you did", 2)
@@ -123,6 +126,15 @@ def uk_probe():
         "Check is cook, hot hold or reheat. 8&deg;C for fridges is the legal limit in England, Wales and Northern Ireland. "
         "63&deg;C for hot holding is the legal minimum across the UK, and Scotland also requires reheating to 82&deg;C.",
         UK_NAME, (("Week starting", ""), ("Business", "")))
+
+
+def uk_month():
+    """31 days, three fridges and a freezer with a line for the name: what the page shows before anything is typed."""
+    cfg = {"period": "month", "twice": True, "units": [{}, {}, {}, {"freezer": True}]}
+    js = (f"const s=require({json.dumps(str(B.ROOT / 'assets' / 'fridge-sheet.js'))});"
+          f"process.stdout.write(s.svg(s.pages({json.dumps(cfg)})[0]))")
+    svg = subprocess.run(["node", "-e", js], check=True, capture_output=True, text=True).stdout
+    return f'<section class="page" style="padding:0">{svg.replace("<svg ", "<svg style=display:block;width:210mm;height:297mm ", 1)}</section>'
 
 
 # ---------------------------------------------------------------- US (Letter, F)
@@ -192,7 +204,7 @@ def us_probe():
 def main():
     root = B.ROOT
     uk = root / "blueroll-fridge-temperature-log.pdf"
-    B.render([uk_weekly(False), uk_weekly(True), uk_probe()], "A4", "210mm", "297mm", uk,
+    B.render([uk_weekly(False), uk_weekly(True), uk_probe(), uk_month()], "A4", "210mm", "297mm", uk,
              "Fridge temperature log (UK) | Blueroll", extra_css=EXTRA_CSS)
     us = root / "blueroll-food-temperature-log.pdf"
     B.render([us_weekly(False), us_weekly(True), us_probe()], "letter", "8.5in", "11in", us,

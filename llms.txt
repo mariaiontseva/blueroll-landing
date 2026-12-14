@@ -44,7 +44,7 @@
 - [Opening and closing checks template (UK)](https://blueroll.app/opening-closing-checks-template.html): the Safer Food, Better Business opening and closing checks on one A4 week, filled-in example, extra checks log (deep clean, maintenance, dishwasher, probe check, pest control), PDF
 - [Kitchen cleaning schedule template (UK)](https://blueroll.app/kitchen-cleaning-schedule-template.html): weekly schedule, filled-in example, monthly deep-clean log, A4 PDF
 - [Restaurant cleaning checklist (US)](https://blueroll.app/restaurant-cleaning-checklist.html): daily, weekly and monthly tasks and a sanitizer log, US Letter PDF
-- [Fridge temperature log sheet (UK)](https://blueroll.app/fridge-temperature-log.html): weekly fridge and freezer log in °C, filled-in example, cooking and cooling log, A4 PDF
+- [Fridge temperature log sheet (UK)](https://blueroll.app/fridge-temperature-log.html): weekly and monthly fridge and freezer sheets in °C in A4 PDF, Excel and Word, a filled-in example, a cooking and cooling log, and a maker that prints the sheet with your own fridges on it
 - [Food temperature log (US)](https://blueroll.app/food-temperature-log.html): walk-in cooler and freezer log in °F, cooling log, FDA Food Code temperatures, US Letter PDF
 - [Restaurant health inspection checklist (US)](https://blueroll.app/restaurant-health-inspection-checklist.html): 24-point self-inspection on the FDA Food Code, filled-in example, corrective action log
 - [Kitchen self-audits and mock inspection](https://blueroll.app/audit/): free self-audits organised by SFBB (CookSafe in Scotland), Yes/Partly/No questions with fixes and sources, about 40-question mock inspection, PDF action plan

@@ -20,30 +20,121 @@ from office_pages import section as office  # noqa: E402
 UK_URL = "https://blueroll.app/fridge-temperature-log.html"
 US_URL = "https://blueroll.app/food-temperature-log.html"
 M = "&minus;"
+NOTE = "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime."
+
+# The sheet with the visitor's own fridges. assets/fridge-sheet.js draws it and makes the PDF in the browser; until
+# something is typed the picture is page 4 of the pack, the same month sheet with empty names.
+UNITS = [("Walk-in fridge", "fridge"), ("Prep fridge", "fridge"), ("Display chiller", "fridge"), ("Chest freezer", "freezer")]
+
+
+def own_row(example, kind):
+    pick = "".join(f'<option value="{v}"{" selected" if v == kind else ""}>{t}</option>' for v, t in (("fridge", "Fridge"), ("freezer", "Freezer")))
+    return (f'\n          <div class="fs-row"><input type="text" maxlength="40" placeholder="{example}" autocomplete="off" aria-label="Name of the unit">'
+            f'<select aria-label="Fridge or freezer">{pick}</select><button type="button" aria-label="Remove">&#10005;</button></div>')
+
+
+def pills(name, options):
+    return '<div class="fs-pills">' + "".join(
+        f'<label><input type="radio" name="{name}" value="{v}"{" checked" if i == 0 else ""}><span>{t}</span></label>'
+        for i, (v, t) in enumerate(options)) + "</div>"
+
+
+OWN = f"""<style>
+.fs {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-areas: "form view" "get view"; grid-template-rows: auto 1fr; column-gap: 80px; }}
+.fs-form {{ grid-area: form; max-width: 560px; }}
+.fs-side {{ grid-area: view; }}
+.fs-get {{ grid-area: get; max-width: 560px; margin-top: 28px; }}
+.fs-view {{ margin: 0; }}
+.fs-view svg {{ display: block; width: 100%; height: auto; border: 1px solid #e7e9ec; border-radius: 4px; box-shadow: 0 24px 48px -28px rgba(16,24,40,.35); }}
+.tp-band p.fs-pages {{ font-size: 15px; margin: 14px 0 0; }}
+.tp-band p.fs-pages:empty {{ display: none; }}
+.fs-picks {{ display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }}
+.fs-pills {{ display: inline-flex; padding: 4px; background: #eef1f0; border-radius: 12px; }}
+.fs-pills label {{ position: relative; cursor: pointer; }}
+.fs-pills input {{ position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }}
+.fs-pills span {{ display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; font-size: 15px; font-weight: 600; color: #41464d; white-space: nowrap; }}
+.fs-pills input:checked + span {{ background: #fff; color: #16181d; box-shadow: 0 1px 3px rgba(16,24,40,.16); }}
+.fs-pills input:focus-visible + span {{ outline: 2px solid #1f9d63; outline-offset: 1px; }}
+.fs-list {{ display: grid; gap: 8px; }}
+.fs-row {{ display: grid; grid-template-columns: minmax(0, 1fr) 126px 44px; gap: 8px; }}
+.fs input[type="text"], .fs select {{ width: 100%; min-height: 46px; padding: 0 14px; font-family: 'Geist', sans-serif; font-size: 16px; color: #16181d; background-color: #fff; border: 1px solid #d3d8dc; border-radius: 10px; }}
+.fs input[type="text"]::placeholder {{ color: #8a9099; }}
+.fs select {{ appearance: none; -webkit-appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%235c626b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }}
+.fs input[type="text"]:focus-visible, .fs select:focus-visible {{ outline: 2px solid #1f9d63; outline-offset: 0; border-color: transparent; }}
+.fs-row button {{ min-height: 46px; border: 0; border-radius: 10px; background: transparent; color: #7c828b; font-size: 14px; cursor: pointer; }}
+.fs-row button:hover {{ background: #f2f3f5; color: #16181d; }}
+.fs-add {{ min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; font-family: 'Geist', sans-serif; font-size: 16px; font-weight: 600; color: #1f7a52; cursor: pointer; }}
+.fs-add:hover {{ text-decoration: underline; }}
+.fs-name {{ display: block; margin: 14px 0 8px; font-size: 16px; font-weight: 600; color: #16181d; }}
+@media (max-width: 960px) {{
+  .fs {{ grid-template-columns: minmax(0, 1fr); grid-template-areas: "form" "view" "get"; grid-template-rows: none; }}
+  .fs-side {{ max-width: 520px; margin-top: 32px; }}
+}}
+@media (max-width: 600px) {{
+  .fs-row {{ grid-template-columns: minmax(0, 1fr) 116px 36px; gap: 6px; }}
+  .fs-picks {{ gap: 8px; }}
+  .fs-pills {{ display: flex; width: 100%; }}
+  .fs-pills label {{ flex: 1; }}
+  .fs-pills span {{ justify-content: center; padding: 0 8px; }}
+  .fs input[type="text"], .fs select {{ padding-left: 12px; }}
+}}
+</style>
+    <div class="fs" id="fs">
+      <div class="fs-form">
+        <h2>Make a fridge temperature check sheet with your own fridges</h2>
+        <p>One page for the whole month, or one for each week. Type in your fridges and the sheet changes as you go.</p>
+        <div class="fs-picks">
+          {pills("fs-period", (("month", "One month"), ("week", "One week")))}
+          {pills("fs-checks", (("2", "Twice a day"), ("1", "Once a day")))}
+        </div>
+        <div class="fs-list">{"".join(own_row(*u) for u in UNITS)}
+        </div>
+        <button type="button" class="fs-add">Add a fridge or freezer</button>
+        <label class="fs-name" for="fs-business">Business name</label>
+        <input type="text" id="fs-business" maxlength="60" autocomplete="organization">
+      </div>
+      <div class="fs-side">
+        <div class="fs-view tp-sheet"><img src="/uploads/temperature-uk-page-4.png?v={P.IMG_V}" width="1240" height="1755" alt="Blank monthly fridge and freezer temperature record sheet in &deg;C: 31 days, morning and evening, with initials and what you did" loading="lazy"></div>
+        <p class="fs-pages" aria-live="polite"></p>
+      </div>
+      <div class="fs-get">
+      {P.gate("maker", "Get my sheet", NOTE, offer=True)}
+      </div>
+    </div>
+    <script src="/assets/fridge-sheet.js?v=20261214a" defer></script>"""
 
 UK = {
     "file": "fridge-temperature-log.html", "url": UK_URL, "uk_url": UK_URL, "us_url": US_URL, "lang": "en-GB",
     "slug": "temperature", "source": "haccp-template:temperature", "subject": "New fridge temperature log download (UK)",
     "pdf": "blueroll-fridge-temperature-log.pdf", "img": "temperature-uk-page",
     "files": "blueroll-fridge-temperature-log",
-    "title": "Fridge Temperature Log Sheet: Excel, Word, PDF | Blueroll",
-    "desc": "Free fridge and freezer temperature log sheet for UK kitchens in Excel, Word and PDF (&deg;C): a weekly log, a filled-in example and a cooking and cooling log.",
+    "date": "2026-12-14",
+    "title": "Fridge Temperature Log Sheet: Free UK PDF, Excel | Blueroll",
+    "desc": "Free weekly and monthly fridge and freezer temperature sheets for UK kitchens in PDF, Excel and Word. Or type in your own fridges and print a check sheet.",
     "doc_name": "Fridge temperature log sheet (UK)",
     "crumb": "Fridge temperature log sheet",
     "h1": "Free fridge temperature log sheet",
-    "lede": "A weekly log in Excel, Word and printable A4 PDF, in &deg;C, for fridges, freezers, display chillers and the cold room, plus a filled-in example and a cooking, cooling and hot-holding log.",
+    "lede": "Weekly and monthly sheets for fridges, freezers, display chillers and the cold room, in printable A4 PDF, Excel and Word. Or make one with your own fridges on it.",
     "button": "Get the free log",
-    "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
+    "note": NOTE,
     "offer": True,
+    "gates": 4,
+    # The gate under the visitor's own sheet gives that sheet, and does not ask twice for the email address.
+    "script_edits": [
+        ("  function download() {\n", "  function download(loc) {\n    if (loc === 'maker' && window.brFridgeSheet) { window.brFridgeSheet.download(); return; }\n"),
+        ("    download();\n  }\n\n  document", "    download(placement);\n  }\n\n  document"),
+        ("    function showForm() {\n", "    function showForm() {\n      if (loc === 'maker' && downloaded) { idle.style.display = 'none'; sent.style.display = 'block'; download(loc); return; }\n"),
+    ],
     "chip": ("Fridge 2 &middot; PK", "3.9&deg;C"),
     "bridge": "This same log fills itself in Blueroll",
     "alts": ["Blank weekly fridge and freezer temperature log in &deg;C, with the target temperature for each unit and a column for each day",
              "Filled-in fridge temperature log, with an out-of-range reading circled and what was done written below",
              "Blank cooking, cooling and hot-holding log with the UK safe temperatures"],
     "sections": [
+        {"type": "raw", "id": "your-fridges", "html": OWN},
         {"type": "split", "sheet": 2, "h2": "How to use the log", "blocks": [
             ("ol", ["Tape the sheet to the fridge door.",
-                    "Read every unit when you open and before you close, from the display or a probe in water kept in the unit.",
+                    "Read every unit when you open and before you close, from the display or with a clean probe between packs of chilled food.",
                     "Write the number, the time and your initials, not a tick.",
                     "Circle a reading out of range, write down what you did, and recheck.",
                     "Check your probe thermometer in iced water and write down the result."]),
@@ -68,15 +159,21 @@ UK = {
             ("p", "Rename the fridges to match your kitchen, then print it or fill it in on a computer."),
             ("ul", ["In Excel, type the number you read. The cell turns amber above 5&deg;C and red above 8&deg;C, and the highest reading of the week fills in by itself.",
                     "In Word, the same log opens as a page you can edit: add your name, delete rows, print.",
-                    "Both have a cooking, cooling and hot-holding log and a filled-in example."])]),
+                    "Both have the weekly and the monthly log, a cooking, cooling and hot-holding log and a filled-in example."])]),
     ],
     "faq": [
         ("How often should I record fridge temperatures?",
-         "At least once a day, and better twice: once when you open and once before you close. Record more often for a fridge that is opened all through service or has given trouble. Write the actual number each time, not a tick."),
+         "At least once a day, starting with your opening checks: that is what Safer Food, Better Business asks for. Twice is better, when you open and before you close, because a fridge that fails at noon is found the same evening. Write the actual number each time, not a tick."),
         ("What temperature should a commercial fridge be in the UK?",
          f"5&deg;C or below. The legal maximum for chilled food in England, Wales and Northern Ireland is 8&deg;C, so 5&deg;C leaves a margin for door openings and deliveries. Freezers should be at {M}18&deg;C or below."),
         ("What should I do when a fridge reading is too high?",
-         "Check again with a probe, in the food or in water kept in the unit, and look for the cause: a door left open, a delivery just loaded, a blocked fan. If the unit stays above 5&deg;C, move the food to another fridge and call an engineer. If you cannot show the food stayed safe, throw it away, and write down the reading, the time, what you did and the recheck."),
+         "Check again with a probe, in the food or in water kept in the unit, and look for the cause: a door left open, a delivery just loaded, a blocked fan. If the unit stays above 5&deg;C, move the food to another fridge and call an engineer. Throw away food that has not been kept chilled for more than four hours. If you do not know how long the fridge was down, ask your council&rsquo;s environmental health team. Write down the reading, the time, what you did and the recheck."),
+        ("Should I record freezer temperatures too?",
+         f"The daily check in Safer Food, Better Business is for fridges and chilled display. A freezer is worth a line on the same sheet: {M}18&deg;C or below shows it is working, and a number that climbs from day to day warns you before the food thaws."),
+        ("Is a fridge temperature log a legal requirement?",
+         "The law does not name a fridge log. It says a food business must keep records that fit its size, to show that its food safety checks work, and that chilled food must stay at 8&deg;C or below in England, Wales and Northern Ireland. A daily sheet is a simple way to show an officer both."),
+        ("How long should I keep fridge temperature records?",
+         "The law says for an appropriate period and gives no number of months. Keep the sheets at least until your next inspection, so the officer can look back through them. With the monthly sheet, a year is twelve pages."),
         ("Is this template really free?",
          "Yes. No charge, no account and no watermark. Enter your email, the PDF downloads, and you can print it for as long as paper works for you."),
     ],
@@ -84,12 +181,13 @@ UK = {
     "sources": [
         ("Food hygiene for businesses: chilling and freezing", "https://www.gov.uk/food-hygiene-businesses/chilling-and-freezing", "Food Standards Agency, GOV.UK"),
         ("Food hygiene for businesses: cooking food safely", "https://www.gov.uk/food-hygiene-businesses/cooking", "Food Standards Agency, GOV.UK"),
-        ("Safer food, better business for caterers", "https://www.gov.uk/government/publications/safer-food-better-business-for-caterers", "Food Standards Agency, GOV.UK"),
+        ("Safer food, better business for caterers: chilled storage and displaying chilled food", "https://www.gov.uk/government/publications/safer-food-better-business-for-caterers", "Food Standards Agency, GOV.UK"),
+        ("Regulation (EC) No 852/2004, Article 5: records", "https://www.legislation.gov.uk/eur/2004/852/article/5", "legislation.gov.uk"),
         ("The Food Safety and Hygiene (England) Regulations 2013, Schedule 4", "https://www.legislation.gov.uk/uksi/2013/2996/schedule/4", "legislation.gov.uk"),
         ("The Food Hygiene (Scotland) Regulations 2006, Schedule 4", "https://www.legislation.gov.uk/ssi/2006/3/schedule/4", "legislation.gov.uk"),
     ],
     "exit_h2": "Take the log with you",
-    "exit_p": "Three printable sheets: the weekly fridge log, a filled-in example, and the cooking and cooling log, straight to your Downloads.",
+    "exit_p": "Four printable sheets: the weekly log, a filled-in example, the cooking and cooling log, and the monthly sheet, straight to your Downloads.",
 }
 
 US = {
