@@ -38,7 +38,8 @@
   }
   window['ga-disable-' + GA] = !state.ga;
   var me = document.currentScript;   /* pages that never had Google Analytics load this file with data-no-ga */
-  if (!state.ga) forget(/^_ga/); else if (!(me && me.hasAttribute('data-no-ga'))) add('https://www.googletagmanager.com/gtag/js?id=' + GA);
+  /* copies of the site opened on a computer (localhost) count nothing: only blueroll.app sends visits */
+  if (!state.ga) forget(/^_ga/); else if (DOMAIN && !(me && me.hasAttribute('data-no-ga'))) add('https://www.googletagmanager.com/gtag/js?id=' + GA);
   if (!state.hj) forget(/^_cs_/);
   /* pages that record with Hotjar say so with <meta name="br-hotjar">; the tag waits for the page, as the old deferred one did */
   function hotjar() { if (!state.hj || !document.querySelector('meta[name="br-hotjar"]')) return; add(HOTJAR); }
@@ -51,7 +52,7 @@
   function uid() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
   function host(u) { try { return u ? new URL(u).hostname.replace(/^www\./, '') : ''; } catch (e) { return ''; } }
   function mixpanel() {
-    if (!state.mp || navigator.webdriver && !window.__MP_TEST__) return;
+    if (!state.mp || !DOMAIN && !window.__MP_TEST__ || navigator.webdriver && !window.__MP_TEST__) return;
     var q = new URLSearchParams(location.search), from = host(document.referrer), own = /(^|\.)blueroll\.app$/.test(from);
     var utm = {}; ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) utm[k] = v.slice(0, 80); });
     var page = location.pathname.replace(/index\.html$/, ''), saved = null;
