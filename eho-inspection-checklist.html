@@ -298,9 +298,10 @@
   .hero-cta { margin:28px 0 0; scroll-margin-top:84px; }
   .hero-cta .btn { background:var(--green); }
   .hero-cta .btn:hover { background:#065f46; }
-  .download-options { display:flex; flex-wrap:wrap; gap:4px 22px; margin:5px 0 8px; }
-  .download-options a, .online-checklist { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
-  .online-checklist { font-weight:500; }
+  .editable-downloads { display:flex; flex-wrap:wrap; align-items:center; gap:0 24px; }
+  .editable-downloads a, .pack-email .g-open { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+  .pack-email { max-width:410px; margin-top:32px; }
+  .pack-email .g-open { color:var(--green); background:none; border:0; padding:0; font:inherit; font-weight:600; cursor:pointer; }
   .inspection-summary { max-width:740px; margin-bottom:52px; }
   .inspection-summary ul { margin:0 0 18px; padding-left:1.2rem; }
   .inspection-summary li { margin-bottom:8px; }
@@ -674,11 +675,6 @@
           <p class="lede">38 food hygiene checks for UK cafés, restaurants, pubs and takeaways. The PDF includes two printable A4 pages and a filled-in café example.</p>
           <div class="hero-cta" id="downloads">
             <a class="btn" href="/blueroll-eho-inspection-checklist.pdf" download data-checklist-format="PDF">Download free PDF</a>
-            <div class="download-options">
-              <a href="/blueroll-eho-inspection-checklist.xlsx" download data-checklist-format="Excel">Download Excel</a>
-              <a href="/blueroll-eho-inspection-checklist.docx" download data-checklist-format="Word">Download Word</a>
-            </div>
-            <a class="online-checklist" href="#checklist">Use the checklist online</a>
           </div>
         </div>
         <figure class="sheet"><img src="/uploads/eho-checklist-uk-page-1.png" width="1240" height="1755" fetchpriority="high" alt="First page of the printable EHO inspection checklist, with boxes to mark each check and space to note what to fix"></figure>
@@ -761,32 +757,37 @@
   <p class="print-foot">blueroll.app · EHO inspection checklist</p>
   </div>
 
-<div class="files">
+  <div class="files">
     <div>
-      <h3>Take it round the kitchen</h3>
-      <p><a href="#downloads">Download the checklist</a> with room for what to fix, who will do it and by when. In Excel, choose Yes or No. A No turns red and the spreadsheet tallies each area.</p>
-      <div data-gate="inline" hidden>
-        <div class="g-idle" style="display: flex; justify-content: flex-start;">
-          <button class="g-open gh0" style="background: #1f9d63; color: #fff; font-family: 'Geist', sans-serif; font-size: 15.5px; font-weight: 700; padding: 15px 32px; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 12px 32px -14px rgba(31,157,99,.8); width: 100%; max-width: 340px;">Get the HACCP pack by email</button>
-        </div>
-        <div class="g-form" style="display: none;">
-          <div class="g-row" style="display: flex; flex-wrap: wrap; gap: 8px; background: #fff; border: 1px solid #e2e4e8; border-radius: 12px; padding: 8px; box-shadow: 0 20px 44px -28px rgba(16,24,40,.35); text-align: left;">
-            <input class="g-email" type="email" aria-label="Work email address" placeholder="Your work email" autocomplete="email" style="flex: 1 1 180px; min-width: 0; font-family: 'Geist', sans-serif; font-size: 16px; padding: 10px 12px; border: none; border-radius: 8px; background: transparent; color: #16181d; outline: none; box-shadow: inset 0 0 0 1.5px #e2e4e8;">
-            <button class="g-send" style="flex: 1 1 auto; background: #1f9d63; color: #fff; font-family: 'Geist', sans-serif; font-size: 14.5px; font-weight: 700; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Email me the HACCP pack</button>
-          </div>
-          <div style="font-size: 12px; color: #8a9099; line-height: 1.5; margin-top: 10px; text-align: left;">We email the 22-page HACCP pack and two short follow-ups. You can unsubscribe at any time. The checklist PDF also downloads after you submit.</div>
-        </div>
-        <div class="g-sent" style="display: none;">
-          <div style="background: #fff; border: 1px solid #e2e4e8; border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 44px -28px rgba(16,24,40,.35); text-align: left;">
-            <div style="font-size: 12.5px; font-weight: 600; color: #1f7a52;">&#10003; Your PDF is downloading.</div>
-            <div class="g-files"><a class="g-file" href="/blueroll-eho-inspection-checklist.pdf" download>PDF</a><a class="g-file" href="/blueroll-eho-inspection-checklist.xlsx" download>Excel</a><a class="g-file" href="/blueroll-eho-inspection-checklist.docx" download>Word</a></div>
-            <div style="font-size: 15px; font-weight: 600; line-height: 1.45; color: #16181d; margin: 8px 0 14px; text-wrap: pretty;">Send us a photo of your paper sheets and we&rsquo;ll set up your checks on your team&rsquo;s phones for free, ready by 10:00 the next working day.</div>
-            <a class="g-setup btn-green" href="https://app.blueroll.app/onboarding" style="display: inline-block; font-size: 14.5px; font-weight: 700; padding: 12px 20px;">Start 14 days free, no card</a>
-          </div>
-        </div>
+      <h3>Editable checklist</h3>
+      <p>Record what needs fixing, who will do it and by when. Excel tallies the answers for each area. In Word, you can edit the checks before printing.</p>
+      <div class="editable-downloads">
+        <a href="/blueroll-eho-inspection-checklist.xlsx" download data-checklist-format="Excel">Download Excel</a>
+        <a href="/blueroll-eho-inspection-checklist.docx" download data-checklist-format="Word">Download Word</a>
       </div>
     </div>
     <img src="/uploads/eho-inspection-checklist-excel.png" width="1600" height="1036" loading="lazy" alt="EHO inspection checklist in Excel, filled in: yes answers in green, two in red with what to fix, who and by when, and a count for each area">
+  </div>
+
+  <div class="pack-email" data-gate="inline" hidden>
+    <div class="g-idle">
+      <button type="button" class="g-open">Get the full HACCP pack by email</button>
+    </div>
+    <div class="g-form" style="display: none;">
+      <div class="g-row" style="display: flex; flex-wrap: wrap; gap: 8px; background: #fff; border: 1px solid #e2e4e8; border-radius: 12px; padding: 8px; box-shadow: 0 20px 44px -28px rgba(16,24,40,.35); text-align: left;">
+        <input class="g-email" type="email" aria-label="Work email address" placeholder="Your work email" autocomplete="email" style="flex: 1 1 180px; min-width: 0; font-family: 'Geist', sans-serif; font-size: 16px; padding: 10px 12px; border: none; border-radius: 8px; background: transparent; color: #16181d; outline: none; box-shadow: inset 0 0 0 1.5px #e2e4e8;">
+        <button class="g-send" style="flex: 1 1 auto; background: #1f9d63; color: #fff; font-family: 'Geist', sans-serif; font-size: 14.5px; font-weight: 700; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Email me the HACCP pack</button>
+      </div>
+      <div style="font-size: 12px; color: #8a9099; line-height: 1.5; margin-top: 10px; text-align: left;">We email the 22-page HACCP pack and two short follow-ups. You can unsubscribe at any time. The checklist PDF also downloads after you submit.</div>
+    </div>
+    <div class="g-sent" style="display: none;">
+      <div style="background: #fff; border: 1px solid #e2e4e8; border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 44px -28px rgba(16,24,40,.35); text-align: left;">
+        <div style="font-size: 12.5px; font-weight: 600; color: #1f7a52;">&#10003; Your PDF is downloading.</div>
+        <div class="g-files"><a class="g-file" href="/blueroll-eho-inspection-checklist.pdf" download>PDF</a><a class="g-file" href="/blueroll-eho-inspection-checklist.xlsx" download>Excel</a><a class="g-file" href="/blueroll-eho-inspection-checklist.docx" download>Word</a></div>
+        <div style="font-size: 15px; font-weight: 600; line-height: 1.45; color: #16181d; margin: 8px 0 14px; text-wrap: pretty;">Send us a photo of your paper sheets and we&rsquo;ll set up your checks on your team&rsquo;s phones for free, ready by 10:00 the next working day.</div>
+        <a class="g-setup btn-green" href="https://app.blueroll.app/onboarding" style="display: inline-block; font-size: 14.5px; font-weight: 700; padding: 12px 20px;">Start 14 days free, no card</a>
+      </div>
+    </div>
   </div>
     </div>
   </section>
