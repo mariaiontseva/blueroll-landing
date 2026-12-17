@@ -4,12 +4,15 @@
   'use strict';
   /* Our own links that carry no UTM tags get them here, before Google Analytics and Mixpanel read the address,
      so these visits stop counting as Direct. Pins link with ?sheet= (the Pinterest app often sends no referrer);
-     cold letters link to /r.html?src=email. */
+     cold letters link to a page with ?src=email (the campaign is the letter's ?t=, else the page: partners, fire-partners...). */
   try {
     var u = new URL(location.href), p = u.searchParams, tag = null;
     if (!p.has('utm_source')) {
       if (p.has('sheet')) tag = ['pinterest', 'social', 'pins'];
-      else if (/^\/r(\.html)?$/.test(u.pathname) && p.get('src') === 'email') tag = ['outreach', 'email', (p.get('t') || 'rating_page').replace(/[^a-z0-9_]/gi, '').slice(0, 40)];
+      else if (p.get('src') === 'email') {
+        var pg = u.pathname.replace(/^\/|\.html$/g, '').replace(/\//g, '_') || 'home';
+        tag = ['outreach', 'email', (p.get('t') || (pg === 'r' ? 'rating_page' : pg)).replace(/[^a-z0-9_-]/gi, '').slice(0, 40)];
+      }
     }
     if (tag) {
       p.set('utm_source', tag[0]); p.set('utm_medium', tag[1]); p.set('utm_campaign', tag[2]);
