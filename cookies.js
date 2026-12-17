@@ -2,6 +2,20 @@
    a service that is off is never requested and its cookies are removed. The page keeps its own gtag() calls: they only queue. */
 (function () {
   'use strict';
+  /* Our own links that carry no UTM tags get them here, before Google Analytics and Mixpanel read the address,
+     so these visits stop counting as Direct. Pins link with ?sheet= (the Pinterest app often sends no referrer);
+     cold letters link to /r.html?src=email. */
+  try {
+    var u = new URL(location.href), p = u.searchParams, tag = null;
+    if (!p.has('utm_source')) {
+      if (p.has('sheet')) tag = ['pinterest', 'social', 'pins'];
+      else if (/^\/r(\.html)?$/.test(u.pathname) && p.get('src') === 'email') tag = ['outreach', 'email', (p.get('t') || 'rating_page').replace(/[^a-z0-9_]/gi, '').slice(0, 40)];
+    }
+    if (tag) {
+      p.set('utm_source', tag[0]); p.set('utm_medium', tag[1]); p.set('utm_campaign', tag[2]);
+      history.replaceState(history.state, '', u.toString());
+    }
+  } catch (e) { /* old browser: the visit stays untagged */ }
   var GA = 'G-ZFY0GPZYYQ', HOTJAR = 'https://t.contentsquare.net/uxa/f84aff336d942.js', KEY = 'br_cookies';
   var state = { ok: 0, ga: 1, hj: 1, mp: 1 };
   var DOMAIN = /(^|\.)blueroll\.app$/.test(location.hostname) ? '; domain=.blueroll.app; secure' : '';
