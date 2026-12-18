@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{HEAD}}
+<link rel="stylesheet" href="/site-chrome.css?v=20260720-solutions-v1">
+<link rel="stylesheet" href="/site-chrome-v2.css?v=20260812">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="/cookies.js?v=4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZFY0GPZYYQ');</script>
+{{LD}}
+<style>
+  /* next inspection checker, 18.12.2026: the same system as how-to-get-a-5 (white, grey bands), answer on a white sheet */
+  :root { --ink:#16181d; --text:#2c3036; --muted:#5c626b; --soft:#8a9099; --line:#e5e7e4; --line-strong:#cfd4cf;
+          --green:#047857; --green-btn:#1f9d63; --green-ink:#11523a; --band:#f6f7f8; --mint:#eef6f1; --mint-line:#cfe3d6;
+          --amber:#c2410c;
+          --r5:#047857; --r4:#10B981; --r3:#F59E0B; --r2:#F97316; --r1:#EF4444; --r0:#7F1D1D; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.6 "Geist",-apple-system,'Segoe UI',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  html { scroll-behavior:smooth; }
+  a { text-decoration:none; }
+  img { max-width:100%; }
+  main { font-size:17px; line-height:1.6; color:var(--text); overflow-x:clip; }
+  main a { color:var(--green); }
+  main p a, main li a { text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(4,120,87,.35); }
+  main p a:hover, main li a:hover { text-decoration-color:currentColor; }
+  .band { padding:96px 0; }
+  .band.alt { background:var(--band); }
+  .inner { max-width:1160px; margin:0 auto; padding:0 24px; }
+  h1 { font-size:50px; line-height:1.06; letter-spacing:-.03em; font-weight:800; color:var(--ink); margin:0 0 22px; text-wrap:balance; }
+  h2 { font-size:32px; line-height:1.18; letter-spacing:-.02em; font-weight:800; color:var(--ink); margin:0 0 14px; text-wrap:balance; scroll-margin-top:84px; }
+  h3 { font-size:19px; line-height:1.35; letter-spacing:-.01em; font-weight:700; color:var(--ink); margin:0 0 8px; }
+  p { margin:0 0 18px; }
+  b, strong { color:var(--ink); font-weight:600; }
+  .intro { font-size:18px; line-height:1.55; color:var(--muted); max-width:680px; margin:0 0 44px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 30px; border-radius:11px; background:var(--green-btn); color:#fff !important; font-weight:700; font-size:16.5px; text-decoration:none !important; border:0; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .btn:hover { background:#188a55; }
+
+  /* hero: the search is the first thing, the drawing beside it */
+  .hero { background:var(--band); padding:0 0 88px; }
+  .crumbs { font-size:13px; color:var(--soft); padding-top:12px; }
+  .crumbs a { display:inline-block; padding:12px 0; color:var(--soft); }
+  .crumbs a:hover { color:var(--green); }
+  .hero-grid { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:56px; align-items:center; margin-top:36px; }
+  .lede { font-size:19px; line-height:1.55; color:var(--muted); margin:0 0 30px; max-width:540px; text-wrap:pretty; }
+  .art { display:block; width:100%; height:auto; aspect-ratio:4/3; }
+  .find { display:flex; gap:8px; max-width:560px; }
+  .find input { flex:1 1 auto; min-width:0; height:56px; padding:0 18px; font:inherit; font-size:17px; color:var(--ink); background:#fff; border:0; border-radius:12px; box-shadow:inset 0 0 0 1.5px var(--line-strong), 0 1px 2px rgba(16,24,40,.04); outline:none; }
+  .find input:focus { box-shadow:inset 0 0 0 2px var(--green-btn); }
+  .find .btn { min-height:56px; padding:0 26px; }
+  .find-note { font-size:14px; color:var(--soft); margin:12px 0 0; }
+  .find-note[data-tone="warn"] { color:var(--amber); }
+
+  /* matches */
+  .tool { max-width:1160px; margin:0 auto; padding:0 24px; }
+  .hits { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); }
+  .hit { width:100%; display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:16px; align-items:center; padding:14px 20px; background:#fff; border:0; border-top:1px solid var(--line); text-align:left; font:inherit; color:var(--ink); cursor:pointer; }
+  .hit:first-child { border-top:0; }
+  .hit:hover { background:#f8faf9; }
+  .rt { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--ink); font-weight:800; font-size:18px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--line-strong); }
+  .rt.word { font-size:11px; line-height:1.1; text-align:center; padding:0 3px; color:var(--muted); }
+  .hit div b { display:block; font-size:16.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hit div span { display:block; font-size:14.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hit time { font-size:14px; color:var(--soft); white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+  /* the answer */
+  /* answer: a white sheet like the list above it, with a year planner in the drawing's ink */
+  .answer { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); scroll-margin-top:96px; }
+  .a-who { margin:0 0 8px; font-size:15px; color:var(--muted); }
+  .a-who b { color:var(--ink); font-weight:600; }
+  .a-main { padding:32px 36px 0; }
+  .a-when { font-size:72px; line-height:1; letter-spacing:-.04em; font-weight:800; color:var(--ink); margin:0; text-wrap:balance; }
+  .a-when.late { color:var(--amber); }
+  .a-sub { font-size:18px; color:var(--text); margin:12px 0 0; max-width:660px; text-wrap:pretty; }
+  /* year planner: struck months have gone, the ringed month is the due date */
+  .cal { margin:30px 36px 0; }
+  .cal-row { display:grid; grid-template-columns:52px repeat(12,minmax(0,1fr)); gap:4px; align-items:center; margin-bottom:4px; }
+  .cal-row.cap { margin-bottom:34px; }
+  .cal .yr { font-size:15px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .cal .m { position:relative; height:40px; display:flex; align-items:center; justify-content:center; border:1px solid transparent; border-radius:8px; background:none; font-size:15px; color:var(--text); }
+  .cal .m b { font-weight:500; color:inherit; }
+  .cal .m em { display:none; font-style:normal; }
+  .cal .m.out { border-color:transparent; color:var(--line-strong); }
+  .cal .m.gone { background:var(--mint); color:var(--green-ink); }
+  .cal .m.gone.late { background:#fdeee6; color:var(--amber); }
+  .cal .m.now { border:1.5px solid var(--ink); }
+  .cal .m.now b, .cal .m.now em { font-weight:700; color:var(--ink); }
+  .cal .m.insp { background:var(--green-ink); border-color:var(--green-ink); color:#fff; }
+  .cal .m.insp b { font-weight:600; }
+  .cal .m.due { z-index:1; border-color:transparent; background:transparent; color:var(--green-ink); }
+  .cal .m.due b { font-weight:700; }
+  .cal .m.due::before { content:""; position:absolute; left:50%; top:50%; width:calc(100% + 8px); height:52px; margin:-26px 0 0 calc(-50% - 4px); border:2.5px solid var(--green-btn); border-radius:48% 52% 46% 54% / 55% 45% 55% 45%; transform:rotate(-6deg); }
+  .cal .m.due.late { color:var(--amber); }
+  .cal .m.due.late::before { border-color:var(--amber); }
+  .cal .m i { position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); font-style:normal; font-size:13px; font-weight:600; color:var(--green-ink); white-space:nowrap; }
+  .cal .m i.l { left:0; transform:none; }
+  .cal .m i.r { left:auto; right:0; transform:none; }
+  .cal .m.late i { color:var(--amber); }
+  .cal .m.due i { top:calc(100% + 14px); }
+  .a-fit { margin:24px 36px 0; font-size:15px; color:var(--muted); }
+  .a-fit .chg { font:600 15px "Geist",sans-serif; color:var(--green); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(4,120,87,.35); }
+  .a-opts { margin:14px 36px 0; display:flex; flex-direction:column; gap:8px; }
+  .a-opts .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .a-opts button { font:600 14.5px "Geist",sans-serif; color:var(--muted); background:#f1f3f1; border:0; border-radius:10px; min-height:44px; padding:0 14px; cursor:pointer; text-align:left; }
+  .a-opts button:hover { background:#e6eae7; }
+  .a-opts button[aria-checked="true"] { background:var(--ink); color:#fff; }
+  .a-opts .tog { display:inline-flex; align-items:center; gap:10px; }
+  .a-opts .tog::before { content:""; flex:none; width:16px; height:16px; border-radius:4px; box-shadow:inset 0 0 0 1.5px var(--line-strong); background:#fff; }
+  .a-opts .tog[aria-checked="true"]::before { background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2316181d' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat; box-shadow:none; }
+  .a-act { display:flex; flex-wrap:wrap; gap:10px; padding:28px 36px 34px; }
+  .btn.ghost { background:#fff; color:var(--ink) !important; box-shadow:inset 0 0 0 1.5px var(--line-strong); }
+  .btn.ghost:hover { background:var(--band); }
+
+  /* categories */
+  .cats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+  .cat { background:var(--band); border-radius:14px; padding:24px 22px 26px; }
+  .cat .k { font-size:15px; font-weight:700; color:var(--muted); }
+  .cat .fig { font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.05; margin:12px 0 4px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .cat .fig span { font-size:19px; font-weight:600; letter-spacing:0; color:var(--muted); margin-left:4px; }
+  .cat p { margin:0; font-size:15px; line-height:1.5; color:var(--muted); }
+  .cat.on { background:var(--mint); box-shadow:inset 0 0 0 1.5px var(--green-btn); }
+
+  /* what makes the score */
+  .parts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .part { background:var(--band); border-radius:14px; padding:26px 28px 28px; }
+  .part h3 { margin:0 0 14px; }
+  .part dl { margin:0; display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .part dt, .part dd { margin:0; padding:11px 0; border-top:1px solid var(--line-strong); font-size:16px; }
+  .part dt { color:var(--text); padding-right:16px; }
+  .part dd { font-weight:700; color:var(--ink); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .band.alt .part { background:#fff; border:1px solid var(--line); }
+  .after { margin:28px 0 0; max-width:760px; }
+  .eqs { margin-top:16px; display:grid; gap:8px; }
+  .eq { font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.15; font-variant-numeric:tabular-nums; }
+  .eq i { font-style:normal; font-weight:500; color:var(--soft); margin:0 7px; }
+  .eq span { font-size:16px; font-weight:500; letter-spacing:0; color:var(--muted); margin-left:14px; }
+  .ready { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:72px; align-items:center; }
+  .ready img { width:100%; max-width:440px; height:auto; display:block; }
+  .ready .steps { grid-template-columns:minmax(0,1fr); }
+
+  /* steps (a real sequence) */
+  .steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:64px; counter-reset:step; }
+  .steps li { counter-increment:step; display:grid; grid-template-columns:48px minmax(0,1fr); padding:22px 0; border-top:1px solid var(--line-strong); }
+  .steps li::before { content:counter(step); font-size:30px; font-weight:800; line-height:1; color:var(--green); font-variant-numeric:tabular-nums; }
+  .steps b { display:block; font-weight:700; margin-bottom:4px; }
+  .steps span { display:block; }
+
+  /* FAQ */
+  .faq-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:24px 64px; }
+  .faq { border-top:1px solid var(--line-strong); }
+  .faq details { border-bottom:1px solid var(--line-strong); }
+  .faq summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:18px 0; min-height:44px; font-weight:700; font-size:17.5px; color:var(--ink); }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; color:var(--soft); font-weight:400; font-size:22px; line-height:1; }
+  .faq details[open] summary::after { content:"\2212"; }
+  .faq details p { margin:0 0 20px; max-width:680px; }
+  .more { list-style:none; margin:0; padding:0; border-top:1px solid var(--line-strong); }
+  .more li { border-bottom:1px solid var(--line-strong); }
+  .more a { display:block; padding:14px 0; color:var(--ink) !important; text-decoration:none !important; }
+  .more a b { font-weight:700; color:var(--green); }
+  .more a span { display:block; color:var(--muted); }
+  .more a:hover b { text-decoration:underline; }
+
+  .end { background:var(--mint); padding:88px 0; text-align:center; }
+  .end h2 { margin-bottom:14px; }
+  .end p { max-width:620px; margin:0 auto 30px; font-size:18px; }
+  .sources { padding:56px 0 72px; font-size:14px; line-height:1.55; color:var(--muted); }
+  .sources .src-h { font-weight:700; color:var(--ink); margin:0 0 8px; }
+  .sources ol { padding-left:20px; margin:0; max-width:860px; }
+  .sources li { margin:0 0 6px; overflow-wrap:anywhere; }
+  .sources a { color:var(--muted) !important; text-decoration:underline; text-decoration-color:rgba(92,98,107,.35); }
+
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--green-btn); outline-offset:2px; }
+  @media (max-width:1000px) {
+    .cats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .a-when { font-size:56px; }
+  }
+  @media (max-width:860px) {
+    .hero-grid, .faq-grid, .parts { grid-template-columns:minmax(0,1fr); }
+    .hero-grid .art-col { order:-1; max-width:420px; margin:0 auto; }
+    .steps { grid-template-columns:minmax(0,1fr); }
+    .ready { grid-template-columns:minmax(0,1fr); gap:24px; }
+    .ready img { max-width:250px; margin:0 auto; }
+  }
+  @media (max-width:760px) {
+    .hero-grid .art-col { max-width:250px; }
+    .inner, .tool { padding:0 16px; }
+    .band { padding:72px 0; }
+    .hero { padding-bottom:64px; }
+    .hero-grid { margin-top:12px; gap:20px; }
+    h1 { font-size:34px; }
+    .lede { font-size:17.5px; margin-bottom:24px; }
+    h2 { font-size:28px; }
+    .intro { font-size:17px; margin-bottom:32px; }
+    .find { flex-direction:column; }
+    .find .btn { width:100%; }
+    .hit { grid-template-columns:40px minmax(0,1fr); gap:12px; padding:12px 14px; }
+    .hit time { grid-column:2; margin-top:-6px; }
+    .rt { width:40px; height:40px; font-size:18px; }
+    .a-main { padding:24px 20px 0; }
+      .a-when { font-size:34px; }
+    .a-sub { font-size:16px; }
+    .cal { margin:24px 20px 0; }
+    .cal-row, .cal-row.cap { grid-template-columns:40px repeat(6,minmax(0,1fr)); gap:6px 4px; margin-bottom:10px; }
+    .cal-row.c1 { row-gap:28px; }
+    .cal-row.c2 { margin-bottom:30px; }
+    .cal .yr { grid-row:span 2; align-self:start; line-height:36px; font-size:13px; }
+    .cal .m { height:36px; border-radius:7px; font-size:14px; }
+    .cal .m.due::before { width:calc(100% + 6px); height:44px; margin:-22px 0 0 calc(-50% - 3px); border-width:2px; }
+    .cal .m i { font-size:12px; top:calc(100% + 5px); }
+    .cal .m.due i { top:calc(100% + 9px); }
+      .a-fit { margin:20px 20px 0; }
+    .a-opts { margin:12px 20px 0; }
+    .a-opts button { width:100%; }
+    .a-act { padding:22px 20px 24px; }
+    .a-act .btn { width:100%; }
+    .cats { grid-template-columns:minmax(0,1fr); gap:8px; }
+    .cat { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:16px; padding:16px 18px; }
+    .cat .fig { grid-column:2; grid-row:1 / span 2; margin:0; font-size:30px; }
+    .cat p { grid-column:1; }
+    .eq { font-size:21px; }
+    .eq span { display:block; margin:4px 0 0; }
+    .answer, .hits { border-radius:16px; }
+    .hit div span { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .part { padding:22px 20px 24px; }
+    .steps li { grid-template-columns:40px minmax(0,1fr); }
+    .end { padding:72px 0; }
+    .end .btn { width:100%; }
+    .footer-grid { grid-template-columns:1fr 1fr !important; }
+    .footer-grid > div:first-child { grid-column:1 / -1; }
+    html, body { overflow-x:clip; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } html { scroll-behavior:auto; } }
+</style>
+<script src="/geo-analytics.js" defer></script>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261213a">
+<script src="/site-header-v3.js?v=20261130c" defer></script>
+</head>
+<body>
+{{CHROME_NAV}}
+<main>
+  <section class="hero">
+    <div class="inner">
+      <div class="crumbs"><a href="/">Blueroll</a> › <a href="/food-hygiene-ratings/">Food hygiene ratings</a> › Next inspection</div>
+      <div class="hero-grid">
+        <div>
+          <h1>When will the food hygiene inspector come back?</h1>
+          <p class="lede">Councils inspect every food business on a timetable set by risk, from every {{FREQ_MIN}} to every {{FREQ_MAX}}. Find your business to see when your next visit is due.</p>
+          <form class="find" id="nv-find" role="search" autocomplete="off">
+            <input id="nv-q" type="search" placeholder="Business name or postcode" aria-label="Business name or postcode" enterkeyhint="search">
+            <button class="btn" type="submit" id="nv-go">Find</button>
+          </form>
+          <p class="find-note" id="nv-note" aria-live="polite">England, Wales and Northern Ireland. Uses the FSA's public ratings data.</p>
+        </div>
+        <div class="art-col"><img class="art" src="/uploads/inspection/next-inspection-calendar.webp" width="1080" height="810" fetchpriority="high" alt="A desk calendar with the past days crossed out and one day circled, a probe thermometer in front"></div>
+      </div>
+    </div>
+    <div class="tool">
+      <div id="nv-hits" class="hits" hidden></div>
+      <div id="nv-answer" class="answer" hidden></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2>How often each kind of business is inspected</h2>
+      <p class="intro">{{CAT_INTRO}}</p>
+      <div class="cats" id="nv-cats">
+{{CAT_CARDS}}
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="inner">
+      <h2>What sets your category</h2>
+      <p class="intro">{{PARTS_INTRO}}</p>
+      <div class="parts">
+{{PARTS}}
+      </div>
+      {{PARTS_AFTER}}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <h2>How to be ready on any day</h2>
+      <p class="intro">Inspectors usually come without notice, so the date tells you the season to be at your best, not the day. Four things to keep ready.</p>
+      <div class="ready">
+      <img src="/uploads/inspection/clipboard.webp" alt="A clipboard with a food safety checklist ticked off, a pen and a probe thermometer" width="600" height="450" loading="lazy" decoding="async">
+      <ol class="steps">
+        <li><div><b>Records for the last few weeks</b><span>Fridge and hot-holding temperatures, cooking checks and opening and closing checks, filled in on the day. Our <a href="/fridge-temperature-log.html">fridge temperature log</a> and <a href="/sfbb-guide.html">SFBB guide</a> cover the basics.</span></div></li>
+        <li><div><b>A food safety plan that matches the kitchen</b><span>Safer Food, Better Business or a HACCP plan, with your current dishes and suppliers. Start from our <a href="/free-haccp-template.html">free HACCP template</a> if yours is out of date.</span></div></li>
+        <li><div><b>Allergen information you can show</b><span>What is in each dish, written down and kept up to date, and staff who know where it is.</span></div></li>
+        <li><div><b>Cleaning you can prove</b><span>A cleaning schedule that is signed off, and a kitchen that matches it. Walk it with our <a href="/eho-inspection-checklist.html">EHO inspection checklist</a> once a month.</span></div></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="inner">
+      <div class="faq-grid">
+        <h2>Questions owners ask</h2>
+        <div class="faq">
+{{FAQ}}
+        </div>
+      </div>
+      <div class="faq-grid" style="margin-top:72px">
+        <h2>Related guides</h2>
+        <ul class="more">
+          <li><a href="/how-to-get-a-5-food-hygiene-rating.html"><b>How to get a 5 star rating</b><span>Enter the inspector's three scores and see what caps your rating.</span></a></li>
+          <li><a href="/food-hygiene-re-rating.html"><b>Food hygiene re-rating</b><span>Fees and timing for a re-rating visit, and a free request letter.</span></a></li>
+          <li><a href="/eho-inspection-checklist.html"><b>EHO inspection checklist</b><span>What the inspector checks, room by room.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="inner">
+      <h2>Be ready whenever they come</h2>
+      <p>Blueroll keeps your daily checks, temperatures and cleaning on a phone, with the records an inspector asks for in one place.</p>
+      <a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-end">Start free</a>
+    </div>
+  </section>
+
+  <div class="sources">
+    <div class="inner">
+      <p class="src-h">Sources</p>
+      <ol>
+{{SOURCES}}
+      </ol>
+      <p style="margin:16px 0 0">The date is an estimate from public data. Your council sets the actual date and can inspect sooner. Updated {{UPDATED}}.</p>
+    </div>
+  </div>
+</main>
+{{CHROME_FOOTER}}
+<script>
+{{NV_JS}}
+</script>
+</body>
+</html>
