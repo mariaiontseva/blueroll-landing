@@ -61,6 +61,7 @@
 ## Guides
 - [How to get a 5 food hygiene rating](https://blueroll.app/how-to-get-a-5-food-hygiene-rating.html): rating calculator from the inspector's three scores, what caps a rating, 4 vs 5, the temperatures inspectors check, what to fix first, re-rating cost and how to ask
 - [Food hygiene re-rating](https://blueroll.app/food-hygiene-re-rating.html): re-rating fees by council and nation, timing, appeal vs re-rating, free request letter generator
+- [When is my next food hygiene inspection?](https://blueroll.app/food-hygiene-inspection-frequency.html): finds a business in the FSA data and works out its next inspection date from the Food Law Code of Practice risk categories A to E (6 months to 3 years), with the Wales bands, Scotland, new businesses and a calendar reminder
 - [EHO inspection checklist (UK)](https://blueroll.app/eho-inspection-checklist.html): free PDF, Excel and Word with 38 checks and a filled-in example, what happens on the visit, how often by risk category, the three scores behind the rating, mock inspection, appeal, right to reply and re-rating
 - [UK guides index](https://blueroll.app/guides/uk/)
 - [SFBB guide](https://blueroll.app/sfbb-guide.html)
