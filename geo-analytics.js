@@ -4,7 +4,7 @@
   const sources = [
     [/^(?:www\.)?chatgpt\.com$|^chat\.openai\.com$/, 'chatgpt'],
     [/^(?:www\.)?perplexity\.ai$/, 'perplexity'],
-    [/^copilot\.(?:microsoft\.com|cloud\.microsoft)$/, 'microsoft_copilot'],
+    [/^(?:www\.)?copilot\.(?:com|microsoft\.com|cloud\.microsoft)$|^edgeservices\.bing\.com$/, 'microsoft_copilot'],
     [/^gemini\.google\.com$/, 'google_gemini'],
     [/^(?:www\.)?claude\.ai$/, 'claude'],
     [/^(?:www\.)?poe\.com$/, 'poe'],
