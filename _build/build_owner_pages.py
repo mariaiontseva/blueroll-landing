@@ -80,11 +80,11 @@ META = {
         "howto": "How to get a food hygiene re-rating",
     },
     "food-hygiene-inspection-frequency.html": {
-        "title": "How Often Do EHOs Inspect? Next Inspection Date Checker",
-        "desc": "Food hygiene inspections come every 6 months to 3 years, set by your risk score. Find your business to see when your next EHO visit is due.",
+        "title": "How Often Do EHOs Visit? Food Hygiene Inspection Frequency",
+        "desc": "How often do EHOs inspect? Every 6 months to 3 years, set by your risk score. Find your business to see when your next food hygiene inspection is due.",
         "og_title": "When will the food hygiene inspector come back?",
         "og_desc": "Find your business and see when your next food hygiene inspection is due, worked out from the FSA's own rules.",
-        "crumb": "Next inspection", "published": "2026-12-18T12:00:00+00:00",
+        "crumb": "Next inspection", "published": "2026-12-18T08:00:00+00:00",
         "howto": "How to be ready for a food hygiene inspection",
     },
 }
@@ -241,6 +241,9 @@ def head(name: str) -> str:
 <meta property="og:title" content="{esc(m['og_title'])}">
 <meta property="og:description" content="{esc(m['og_desc'])}">
 <meta property="og:image" content="{card_or(url)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blueroll">
 <meta property="article:published_time" content="{m['published']}">
 <meta property="article:modified_time" content="{MODIFIED}">
 <meta name="twitter:card" content="summary_large_image">
