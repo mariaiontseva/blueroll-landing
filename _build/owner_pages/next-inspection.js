@@ -85,62 +85,65 @@
              state: now < due ? 'ahead' : now - due <= R.graceDays * DAY ? 'due' : 'late' };
   }
 
-  function timeline(x) {
-    var now = Date.now(), t0 = x.date.getTime(), t1 = Math.max(x.due.getTime(), now) + 90 * DAY;
-    var pc = function (t) { return Math.max(0, Math.min(100, (t - t0) / (t1 - t0) * 100)); };
-    var dp = pc(x.due.getTime()), np = pc(now), late = x.state !== 'ahead';
-    var near = Math.abs(dp - np) < 16;
-    return '<div class="line" aria-hidden="true"><div class="track"></div>' +
-      '<div class="span' + (late ? ' late' : '') + '" style="left:0;width:' + dp + '%"></div>' +
-      '<div class="pin l">Inspected<br>' + sY(x.date) + '</div>' +
-      (np > 14 && !near ? '<div class="pin now" style="left:' + np + '%">Today</div>' : '') +
-      '<div class="pin due' + (late ? ' late' : '') + (dp > 86 ? ' r' : '') + '" style="left:' + dp + '%">Due<br>' + sY(x.due) + '</div></div>';
+  function leaf(big, small, late) {
+    return '<div class="leaf' + (late ? ' late' : '') + '" aria-hidden="true"><div class="bar"></div><div class="m">' + big + '</div><div class="y">' + small + '</div></div>';
   }
 
-  function chips(p) {
+  function fit(p) {
+    var food = R.foodChoices.filter(function (c) { return c.k === p.food; })[0].label;
+    var extra = [p.special ? R.labels.special : '', p.vulnerable ? R.labels.vulnerable : ''].filter(Boolean)
+      .map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); });
+    var line = '<p class="a-fit">Worked out for: ' + esc(food) + (extra.length ? ', ' + esc(extra.join(', ')) : '') + '. ' +
+      '<button type="button" class="chg" data-open aria-expanded="' + !!cur.open + '">' + (cur.open ? 'Done' : 'Change') + '</button></p>';
+    if (!cur.open) return line;
     var seg = R.foodChoices.map(function (c) {
       return '<button type="button" role="radio" aria-checked="' + (p.food === c.k) + '" data-food="' + c.k + '">' + esc(c.label) + '</button>';
     }).join('');
     var tg = function (k, label) { return '<button type="button" class="tog" role="switch" aria-checked="' + !!p[k] + '" data-tog="' + k + '">' + esc(label) + '</button>'; };
-    return '<div class="a-fit"><p>Worked out for</p><div class="seg" role="radiogroup" aria-label="What you serve">' + seg + '</div>' +
-      '<div class="togs">' + tg('special', R.labels.special) + tg('vulnerable', R.labels.vulnerable) + '</div></div>';
+    return line + '<div class="a-opts"><div class="seg" role="radiogroup" aria-label="What you serve">' + seg + '</div>' +
+      '<div class="seg">' + tg('special', R.labels.special) + tg('vulnerable', R.labels.vulnerable) + '</div></div>';
   }
 
   function render(first) {
     var e = cur.e, p = cur.p, x = estimate(e, p);
-    var who = '<div class="a-who">' + tile(e) + '<div><b>' + esc(e.BusinessName) + '</b><span>' + esc([e.PostCode, e.LocalAuthorityName].filter(Boolean).join(', ')) + '</span></div></div>';
-    var html = '', act = '<button type="button" class="btn quiet" data-again>Check another business</button>';
+    var top = '<div class="a-top">' + tile(e) + '<div><b>' + esc(e.BusinessName) + '</b><span>' + esc([e.PostCode, e.LocalAuthorityName].filter(Boolean).join(', ')) + '</span></div>' +
+      '<button type="button" class="a-again" data-again>Check another</button></div>';
+    var body, facts = '', more = '', act = '';
+    var cta = '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>';
     document.querySelectorAll('#nv-cats .cat').forEach(function (c) { c.classList.remove('on'); });
     if (x.kind === 'ok') {
-      var head, sub;
+      var head, sub, late = x.state === 'late';
       if (x.state === 'ahead') {
         var m = Math.round((x.due - new Date()) / (DAY * 30.44));
-        head = 'By ' + mY(x.due);
-        sub = m <= 1 ? 'That is within the next month.' : 'That is about ' + m + ' months from now.';
+        head = m <= 1 ? 'Within a month' : 'In about ' + (m >= 24 && m % 12 === 0 ? (m / 12) + ' years' : m + ' months');
+        sub = '';
       } else if (x.state === 'due') {
-        head = 'Due now'; sub = 'It fell due in ' + mY(x.due) + '. Councils have 28 days after the due date.';
+        head = 'Due now'; sub = 'Councils have 28 days after the due date.';
       } else {
-        head = 'Overdue'; sub = 'It was due in ' + mY(x.due) + '. ' + R.backlog[x.nation];
+        head = 'Overdue'; sub = R.backlog[x.nation];
       }
       var s = x.scores;
-      html = who + '<p class="a-lab">Your next food hygiene inspection</p><p class="a-when' + (x.state === 'late' ? ' late' : '') + '">' + head + '</p><p class="a-sub">' + sub + '</p>' + timeline(x) + chips(p) +
-        '<div class="a-why"><div><b>' + sY(x.date) + '</b>Last inspected</div><div><b>' + s.Hygiene + ', ' + s.Structural + ', ' + s.ConfidenceInManagement + '</b>Scores on your letter</div>' +
-        '<div><b>' + x.total + '</b>Risk points</div><div><b>' + x.cat.c + '</b>Category, every ' + gap(x.cat.months) + '</div></div>';
-      act = (x.state === 'ahead' ? '<button type="button" class="btn" data-ics>Add a reminder to my calendar</button>' : '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>') + act;
+      body = '<div class="a-body">' + leaf(MONTHS[x.due.getMonth()].slice(0, 3), x.due.getFullYear(), late) +
+        '<div><p class="a-lab">' + 'Your next food hygiene inspection' + '</p><p class="a-when' + (late ? ' late' : '') + '">' + head + '</p>' + (sub ? '<p class="a-sub">' + sub + '</p>' : '') + '</div></div>';
+      facts = '<div class="a-facts"><div><b>' + sY(x.date) + '</b>Last inspected</div><div><b>' + s.Hygiene + ', ' + s.Structural + ', ' + s.ConfidenceInManagement + '</b>Scores on your letter</div>' +
+        '<div><b>Category ' + x.cat.c + '</b>' + x.total + ' points, ' + (x.cat.months === 12 ? 'every year' : 'every ' + gap(x.cat.months)) + '</div></div>';
+      more = fit(p);
+      act = x.state === 'ahead' ? '<button type="button" class="btn" data-ics>Add a reminder to my calendar</button>' : cta;
       var el = document.querySelector('#nv-cats .cat[data-c="' + x.cat.c + '"]'); if (el) el.classList.add('on');
     } else {
       var T = R.text[x.kind];
-      html = who + '<p class="a-lab">Your next food hygiene inspection</p><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p>';
-      if (x.kind !== 'scotland') act = '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>' + act;
+      body = '<div class="a-body' + (x.kind === 'new' ? '' : ' solo') + '">' + (x.kind === 'new' ? leaf('28', 'days', false) : '') +
+        '<div><p class="a-lab">Your next food hygiene inspection</p><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p></div></div>';
+      if (x.kind !== 'scotland') act = cta;
     }
-    ans.innerHTML = html + '<div class="a-act">' + act + '</div>';
+    ans.innerHTML = top + body + facts + more + (act ? '<div class="a-act">' + act + '</div>' : '<div class="a-end"></div>');
     ans.hidden = false; cur.x = x;
     if (first) {
       track('next_inspection_result', { kind: x.kind, state: x.state || '', category: x.cat ? x.cat.c : '', nation: x.nation || '', business_type: e.BusinessType || '' });
       ans.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
   }
-  function show(e) { cur = { e: e, p: profileFor(e) }; render(true); }
+  function show(e) { cur = { e: e, p: profileFor(e), open: false }; render(true); }
 
   // ------------------------------------------------------------------ actions
   function ics(x, e) {
@@ -159,7 +162,8 @@
   }
   ans.addEventListener('click', function (ev) {
     var t = ev.target.closest('button,a'); if (!t || !cur) return;
-    if (t.hasAttribute('data-food')) { cur.p.food = t.getAttribute('data-food'); render(false); track('next_inspection_refine', { food: cur.p.food }); }
+    if (t.hasAttribute('data-open')) { cur.open = !cur.open; render(false); if (cur.open) track('next_inspection_refine', { open: true }); }
+    else if (t.hasAttribute('data-food')) { cur.p.food = t.getAttribute('data-food'); render(false); track('next_inspection_refine', { food: cur.p.food }); }
     else if (t.hasAttribute('data-tog')) { var k = t.getAttribute('data-tog'); cur.p[k] = !cur.p[k]; render(false); track('next_inspection_refine', { toggle: k, on: cur.p[k] }); }
     else if (t.hasAttribute('data-ics')) ics(cur.x, cur.e);
     else if (t.hasAttribute('data-again')) { ans.hidden = true; say(NOTE0); q.select(); q.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }

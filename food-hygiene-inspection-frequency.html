@@ -19,7 +19,7 @@
 <meta property="og:description" content="Find your business and see when your next food hygiene inspection is due, worked out from the FSA's own rules.">
 <meta property="og:image" content="https://blueroll.app/og-image.png">
 <meta property="article:published_time" content="2026-12-18T12:00:00+00:00">
-<meta property="article:modified_time" content="2026-12-18T06:48:31+00:00">
+<meta property="article:modified_time" content="2026-12-18T07:23:26+00:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="When will the food hygiene inspector come back?">
 <meta name="twitter:description" content="Find your business and see when your next food hygiene inspection is due, worked out from the FSA's own rules.">
@@ -51,7 +51,7 @@
    "description": "Food hygiene inspections come every 6 months to 3 years, set by your risk score. Find your business to see when your next EHO visit is due.",
    "image": "https://blueroll.app/og-image.png",
    "datePublished": "2026-12-18T12:00:00+00:00",
-   "dateModified": "2026-12-18T06:48:31+00:00",
+   "dateModified": "2026-12-18T07:23:26+00:00",
    "inLanguage": "en-GB",
    "author": {
     "@id": "https://blueroll.app/#organization"
@@ -174,10 +174,10 @@
 }
 </script>
 <style>
-  /* next inspection checker, 18.12.2026: the same system as how-to-get-a-5 (white, grey bands, navy result) */
+  /* next inspection checker, 18.12.2026: the same system as how-to-get-a-5 (white, grey bands), answer on a white sheet */
   :root { --ink:#16181d; --text:#2c3036; --muted:#5c626b; --soft:#8a9099; --line:#e5e7e4; --line-strong:#cfd4cf;
           --green:#047857; --green-btn:#1f9d63; --green-ink:#11523a; --band:#f6f7f8; --mint:#eef6f1; --mint-line:#cfe3d6;
-          --navy:#0D1B2A; --navy2:#1B2D45; --amber:#c2410c; --amber-soft:#F59E0B;
+          --amber:#c2410c;
           --r5:#047857; --r4:#10B981; --r3:#F59E0B; --r2:#F97316; --r1:#EF4444; --r0:#7F1D1D; }
   * { box-sizing:border-box; }
   body { margin:0; background:#fff; color:var(--ink); font:16px/1.6 "Geist",-apple-system,'Segoe UI',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
@@ -228,47 +228,44 @@
   .hit time { font-size:14px; color:var(--soft); white-space:nowrap; font-variant-numeric:tabular-nums; }
 
   /* the answer */
-  .answer { margin-top:28px; background:var(--navy); background:linear-gradient(160deg,var(--navy),var(--navy2)); color:#e9eef3; border-radius:20px; padding:34px 36px 30px; scroll-margin-top:96px; }
-  .a-who { display:flex; align-items:center; gap:14px; }
-  .a-who div b { color:#fff; font-size:17px; font-weight:700; display:block; line-height:1.3; }
-  .a-who div span { font-size:14.5px; color:rgba(233,238,243,.62); display:block; }
-  .a-lab { margin:30px 0 6px; font-size:16px; color:rgba(233,238,243,.72); }
-  .a-when { font-size:46px; line-height:1.08; letter-spacing:-.03em; font-weight:800; color:#fff; margin:0; text-wrap:balance; }
-  .a-when.late { color:#FBBF77; }
-  .a-sub { font-size:17px; color:rgba(233,238,243,.86); margin:12px 0 0; max-width:720px; }
-  .a-sub b { color:#fff; }
-  .line { position:relative; height:66px; margin:38px 8px 6px; }
-  .line .track { position:absolute; left:0; right:0; top:23px; height:2px; background:rgba(233,238,243,.20); }
-  .line .span { position:absolute; top:22px; height:4px; border-radius:2px; background:#34D399; }
-  .line .span.late { background:var(--amber-soft); }
-  .line .pin { position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:13px; line-height:1.25; color:rgba(233,238,243,.72); white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .line .pin::before { content:""; display:block; width:12px; height:12px; margin:18px auto 10px; border-radius:50%; background:#e9eef3; }
-  .line .pin.now { color:#fff; font-weight:600; }
-  .line .pin.now::before { width:2px; height:28px; margin:10px auto 2px; border-radius:1px; background:#fff; }
-  .line .pin.due { color:#fff; font-weight:700; }
-  .line .pin.due::before { width:18px; height:18px; margin:15px auto 7px; background:#34D399; box-shadow:0 0 0 4px rgba(52,211,153,.22); }
-  .line .pin.due.late::before { background:var(--amber-soft); box-shadow:0 0 0 4px rgba(245,158,11,.22); }
-  .line .pin.l { left:0; transform:none; text-align:left; }
-  .line .pin.l::before { margin-left:0; }
-  .line .pin.r { transform:translateX(-100%); text-align:right; }
-  .line .pin.r::before { margin-right:0; }
-  .a-fit { margin:30px 0 0; padding-top:22px; border-top:1px solid rgba(233,238,243,.14); }
-  .a-fit p { margin:0 0 10px; font-size:14px; color:rgba(233,238,243,.66); }
-  .a-fit .seg { display:flex; gap:6px; flex-wrap:wrap; }
-  .a-fit button { font:600 14.5px "Geist",sans-serif; color:rgba(233,238,243,.86); background:rgba(255,255,255,.07); border:0; border-radius:10px; min-height:42px; padding:0 14px; cursor:pointer; text-align:left; }
-  .a-fit button:hover { background:rgba(255,255,255,.12); }
-  .a-fit .seg button[aria-checked="true"] { background:#fff; color:var(--navy); }
-  .a-fit .togs { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
-  .a-fit .tog { display:inline-flex; align-items:center; gap:10px; }
-  .a-fit .tog::before { content:""; flex:none; width:16px; height:16px; border-radius:4px; box-shadow:inset 0 0 0 1.5px rgba(233,238,243,.5); }
-  .a-fit .tog[aria-checked="true"] { color:#fff; background:rgba(52,211,153,.16); }
-  .a-fit .tog[aria-checked="true"]::before { background:#34D399 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230D1B2A' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat; box-shadow:none; }
-  .a-why { margin:26px 0 0; padding-top:22px; border-top:1px solid rgba(233,238,243,.14); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
-  .a-why div { font-size:14px; color:rgba(233,238,243,.66); line-height:1.4; }
-  .a-why div b { display:block; color:#fff; font-size:24px; font-weight:800; letter-spacing:-.02em; margin-bottom:4px; font-variant-numeric:tabular-nums; }
-  .a-act { margin-top:30px; display:flex; flex-wrap:wrap; gap:10px; }
-  .a-act .btn.quiet { background:rgba(255,255,255,.10); }
-  .a-act .btn.quiet:hover { background:rgba(255,255,255,.16); }
+  /* answer: a white sheet with a tear-off calendar leaf in the drawing's ink */
+  .answer { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); scroll-margin-top:96px; }
+  .a-top { display:flex; align-items:center; gap:14px; padding:16px 28px; border-bottom:1px solid var(--line); }
+  .a-top .rt { width:40px; height:40px; font-size:18px; border-radius:10px; flex:none; }
+  .a-top div { flex:1; min-width:0; }
+  .a-top div b { display:block; font-size:16.5px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .a-top div span { display:block; font-size:14.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .a-again { flex:none; font:600 15px "Geist",sans-serif; color:var(--green); background:none; border:0; padding:10px 0 10px 12px; cursor:pointer; }
+  .a-again:hover { color:var(--green-ink); }
+  .a-body { display:grid; grid-template-columns:132px minmax(0,1fr); gap:36px; align-items:center; padding:36px 36px 0; }
+  .a-body.solo { grid-template-columns:minmax(0,1fr); }
+  .leaf { border:2px solid var(--green-ink); border-radius:12px; overflow:hidden; text-align:center; color:var(--green-ink); background:#fff; padding-bottom:16px; }
+  .leaf .bar { position:relative; height:24px; background:var(--green-ink); }
+  .leaf .bar::before, .leaf .bar::after { content:""; position:absolute; top:8px; width:9px; height:9px; border-radius:50%; background:#fff; }
+  .leaf .bar::before { left:28%; } .leaf .bar::after { right:28%; }
+  .leaf .m { font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1; margin-top:16px; }
+  .leaf .y { font-size:18px; font-weight:600; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .leaf.late { border-color:var(--amber); color:var(--amber); }
+  .leaf.late .bar { background:var(--amber); }
+  .a-lab { margin:0 0 6px; font-size:16px; color:var(--muted); }
+  .a-when { font-size:46px; line-height:1.06; letter-spacing:-.03em; font-weight:800; color:var(--ink); margin:0; text-wrap:balance; }
+  .a-when.late { color:var(--amber); }
+  .a-sub { font-size:17px; color:var(--text); margin:12px 0 0; max-width:640px; text-wrap:pretty; }
+  .a-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:34px 36px 0; padding-top:24px; border-top:1px solid var(--line); }
+  .a-facts div { font-size:14.5px; color:var(--muted); line-height:1.4; }
+  .a-facts b { display:block; font-size:22px; font-weight:700; letter-spacing:-.02em; color:var(--ink); margin-bottom:3px; font-variant-numeric:tabular-nums; }
+  .a-fit { margin:24px 36px 0; font-size:15px; color:var(--muted); }
+  .a-fit .chg { font:600 15px "Geist",sans-serif; color:var(--green); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(4,120,87,.35); }
+  .a-opts { margin:14px 36px 0; display:flex; flex-direction:column; gap:8px; }
+  .a-opts .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .a-opts button { font:500 14.5px "Geist",sans-serif; color:var(--text); background:#fff; border:1px solid var(--line-strong); border-radius:10px; min-height:42px; padding:0 14px; cursor:pointer; text-align:left; }
+  .a-opts button:hover { border-color:var(--green-btn); }
+  .a-opts button[aria-checked="true"] { background:var(--mint); border-color:var(--green-btn); color:var(--green-ink); font-weight:600; }
+  .a-opts .tog { display:inline-flex; align-items:center; gap:10px; }
+  .a-opts .tog::before { content:""; flex:none; width:16px; height:16px; border-radius:4px; box-shadow:inset 0 0 0 1.5px var(--line-strong); background:#fff; }
+  .a-opts .tog[aria-checked="true"]::before { background:var(--green-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat; box-shadow:none; }
+  .a-act { display:flex; flex-wrap:wrap; gap:10px; padding:28px 36px 34px; }
+  .a-end { height:36px; }
 
   /* categories */
   .cats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
@@ -324,7 +321,6 @@
   button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--green-btn); outline-offset:2px; }
   @media (max-width:1000px) {
     .cats { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    .a-why { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
   @media (max-width:860px) {
     .hero-grid, .faq-grid, .parts { grid-template-columns:minmax(0,1fr); }
@@ -346,12 +342,26 @@
     .hit { grid-template-columns:40px minmax(0,1fr); gap:12px; padding:12px 14px; }
     .hit time { grid-column:2; margin-top:-6px; }
     .rt { width:40px; height:40px; font-size:18px; }
-    .answer { padding:26px 20px 24px; border-radius:16px; }
-    .a-when { font-size:34px; }
+    .answer { border-radius:16px; }
+    .a-top { padding:12px 18px; }
+    .a-body { grid-template-columns:88px minmax(0,1fr); gap:18px; padding:24px 20px 0; align-items:start; }
+    .leaf { border-radius:10px; padding-bottom:10px; }
+    .leaf .bar { height:16px; }
+    .leaf .bar::before, .leaf .bar::after { top:5px; width:6px; height:6px; }
+    .leaf .m { font-size:28px; margin-top:10px; }
+    .leaf .y { font-size:14px; margin-top:4px; }
+    .a-lab { font-size:14.5px; }
+    .a-when { font-size:30px; }
     .a-sub { font-size:16px; }
-    .line { margin:34px 2px 8px; }
-    .line .pin { font-size:12px; }
-    .a-fit button { width:100%; }
+    .a-facts { margin:24px 20px 0; gap:14px; padding-top:18px; }
+    .a-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .a-facts div:nth-child(3) { grid-column:1 / -1; }
+    .a-facts b { font-size:18px; }
+    .a-facts div { font-size:13.5px; }
+    .a-fit { margin:20px 20px 0; }
+    .a-opts { margin:12px 20px 0; }
+    .a-opts button { width:100%; }
+    .a-act { padding:22px 20px 24px; }
     .a-act .btn { width:100%; }
     .cats { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
     .cat { padding:18px 18px 20px; }
@@ -790,62 +800,65 @@
              state: now < due ? 'ahead' : now - due <= R.graceDays * DAY ? 'due' : 'late' };
   }
 
-  function timeline(x) {
-    var now = Date.now(), t0 = x.date.getTime(), t1 = Math.max(x.due.getTime(), now) + 90 * DAY;
-    var pc = function (t) { return Math.max(0, Math.min(100, (t - t0) / (t1 - t0) * 100)); };
-    var dp = pc(x.due.getTime()), np = pc(now), late = x.state !== 'ahead';
-    var near = Math.abs(dp - np) < 16;
-    return '<div class="line" aria-hidden="true"><div class="track"></div>' +
-      '<div class="span' + (late ? ' late' : '') + '" style="left:0;width:' + dp + '%"></div>' +
-      '<div class="pin l">Inspected<br>' + sY(x.date) + '</div>' +
-      (np > 14 && !near ? '<div class="pin now" style="left:' + np + '%">Today</div>' : '') +
-      '<div class="pin due' + (late ? ' late' : '') + (dp > 86 ? ' r' : '') + '" style="left:' + dp + '%">Due<br>' + sY(x.due) + '</div></div>';
+  function leaf(big, small, late) {
+    return '<div class="leaf' + (late ? ' late' : '') + '" aria-hidden="true"><div class="bar"></div><div class="m">' + big + '</div><div class="y">' + small + '</div></div>';
   }
 
-  function chips(p) {
+  function fit(p) {
+    var food = R.foodChoices.filter(function (c) { return c.k === p.food; })[0].label;
+    var extra = [p.special ? R.labels.special : '', p.vulnerable ? R.labels.vulnerable : ''].filter(Boolean)
+      .map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); });
+    var line = '<p class="a-fit">Worked out for: ' + esc(food) + (extra.length ? ', ' + esc(extra.join(', ')) : '') + '. ' +
+      '<button type="button" class="chg" data-open aria-expanded="' + !!cur.open + '">' + (cur.open ? 'Done' : 'Change') + '</button></p>';
+    if (!cur.open) return line;
     var seg = R.foodChoices.map(function (c) {
       return '<button type="button" role="radio" aria-checked="' + (p.food === c.k) + '" data-food="' + c.k + '">' + esc(c.label) + '</button>';
     }).join('');
     var tg = function (k, label) { return '<button type="button" class="tog" role="switch" aria-checked="' + !!p[k] + '" data-tog="' + k + '">' + esc(label) + '</button>'; };
-    return '<div class="a-fit"><p>Worked out for</p><div class="seg" role="radiogroup" aria-label="What you serve">' + seg + '</div>' +
-      '<div class="togs">' + tg('special', R.labels.special) + tg('vulnerable', R.labels.vulnerable) + '</div></div>';
+    return line + '<div class="a-opts"><div class="seg" role="radiogroup" aria-label="What you serve">' + seg + '</div>' +
+      '<div class="seg">' + tg('special', R.labels.special) + tg('vulnerable', R.labels.vulnerable) + '</div></div>';
   }
 
   function render(first) {
     var e = cur.e, p = cur.p, x = estimate(e, p);
-    var who = '<div class="a-who">' + tile(e) + '<div><b>' + esc(e.BusinessName) + '</b><span>' + esc([e.PostCode, e.LocalAuthorityName].filter(Boolean).join(', ')) + '</span></div></div>';
-    var html = '', act = '<button type="button" class="btn quiet" data-again>Check another business</button>';
+    var top = '<div class="a-top">' + tile(e) + '<div><b>' + esc(e.BusinessName) + '</b><span>' + esc([e.PostCode, e.LocalAuthorityName].filter(Boolean).join(', ')) + '</span></div>' +
+      '<button type="button" class="a-again" data-again>Check another</button></div>';
+    var body, facts = '', more = '', act = '';
+    var cta = '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>';
     document.querySelectorAll('#nv-cats .cat').forEach(function (c) { c.classList.remove('on'); });
     if (x.kind === 'ok') {
-      var head, sub;
+      var head, sub, late = x.state === 'late';
       if (x.state === 'ahead') {
         var m = Math.round((x.due - new Date()) / (DAY * 30.44));
-        head = 'By ' + mY(x.due);
-        sub = m <= 1 ? 'That is within the next month.' : 'That is about ' + m + ' months from now.';
+        head = m <= 1 ? 'Within a month' : 'In about ' + (m >= 24 && m % 12 === 0 ? (m / 12) + ' years' : m + ' months');
+        sub = '';
       } else if (x.state === 'due') {
-        head = 'Due now'; sub = 'It fell due in ' + mY(x.due) + '. Councils have 28 days after the due date.';
+        head = 'Due now'; sub = 'Councils have 28 days after the due date.';
       } else {
-        head = 'Overdue'; sub = 'It was due in ' + mY(x.due) + '. ' + R.backlog[x.nation];
+        head = 'Overdue'; sub = R.backlog[x.nation];
       }
       var s = x.scores;
-      html = who + '<p class="a-lab">Your next food hygiene inspection</p><p class="a-when' + (x.state === 'late' ? ' late' : '') + '">' + head + '</p><p class="a-sub">' + sub + '</p>' + timeline(x) + chips(p) +
-        '<div class="a-why"><div><b>' + sY(x.date) + '</b>Last inspected</div><div><b>' + s.Hygiene + ', ' + s.Structural + ', ' + s.ConfidenceInManagement + '</b>Scores on your letter</div>' +
-        '<div><b>' + x.total + '</b>Risk points</div><div><b>' + x.cat.c + '</b>Category, every ' + gap(x.cat.months) + '</div></div>';
-      act = (x.state === 'ahead' ? '<button type="button" class="btn" data-ics>Add a reminder to my calendar</button>' : '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>') + act;
+      body = '<div class="a-body">' + leaf(MONTHS[x.due.getMonth()].slice(0, 3), x.due.getFullYear(), late) +
+        '<div><p class="a-lab">' + 'Your next food hygiene inspection' + '</p><p class="a-when' + (late ? ' late' : '') + '">' + head + '</p>' + (sub ? '<p class="a-sub">' + sub + '</p>' : '') + '</div></div>';
+      facts = '<div class="a-facts"><div><b>' + sY(x.date) + '</b>Last inspected</div><div><b>' + s.Hygiene + ', ' + s.Structural + ', ' + s.ConfidenceInManagement + '</b>Scores on your letter</div>' +
+        '<div><b>Category ' + x.cat.c + '</b>' + x.total + ' points, ' + (x.cat.months === 12 ? 'every year' : 'every ' + gap(x.cat.months)) + '</div></div>';
+      more = fit(p);
+      act = x.state === 'ahead' ? '<button type="button" class="btn" data-ics>Add a reminder to my calendar</button>' : cta;
       var el = document.querySelector('#nv-cats .cat[data-c="' + x.cat.c + '"]'); if (el) el.classList.add('on');
     } else {
       var T = R.text[x.kind];
-      html = who + '<p class="a-lab">Your next food hygiene inspection</p><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p>';
-      if (x.kind !== 'scotland') act = '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>' + act;
+      body = '<div class="a-body' + (x.kind === 'new' ? '' : ' solo') + '">' + (x.kind === 'new' ? leaf('28', 'days', false) : '') +
+        '<div><p class="a-lab">Your next food hygiene inspection</p><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p></div></div>';
+      if (x.kind !== 'scotland') act = cta;
     }
-    ans.innerHTML = html + '<div class="a-act">' + act + '</div>';
+    ans.innerHTML = top + body + facts + more + (act ? '<div class="a-act">' + act + '</div>' : '<div class="a-end"></div>');
     ans.hidden = false; cur.x = x;
     if (first) {
       track('next_inspection_result', { kind: x.kind, state: x.state || '', category: x.cat ? x.cat.c : '', nation: x.nation || '', business_type: e.BusinessType || '' });
       ans.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
   }
-  function show(e) { cur = { e: e, p: profileFor(e) }; render(true); }
+  function show(e) { cur = { e: e, p: profileFor(e), open: false }; render(true); }
 
   // ------------------------------------------------------------------ actions
   function ics(x, e) {
@@ -864,7 +877,8 @@
   }
   ans.addEventListener('click', function (ev) {
     var t = ev.target.closest('button,a'); if (!t || !cur) return;
-    if (t.hasAttribute('data-food')) { cur.p.food = t.getAttribute('data-food'); render(false); track('next_inspection_refine', { food: cur.p.food }); }
+    if (t.hasAttribute('data-open')) { cur.open = !cur.open; render(false); if (cur.open) track('next_inspection_refine', { open: true }); }
+    else if (t.hasAttribute('data-food')) { cur.p.food = t.getAttribute('data-food'); render(false); track('next_inspection_refine', { food: cur.p.food }); }
     else if (t.hasAttribute('data-tog')) { var k = t.getAttribute('data-tog'); cur.p[k] = !cur.p[k]; render(false); track('next_inspection_refine', { toggle: k, on: cur.p[k] }); }
     else if (t.hasAttribute('data-ics')) ics(cur.x, cur.e);
     else if (t.hasAttribute('data-again')) { ans.hidden = true; say(NOTE0); q.select(); q.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
