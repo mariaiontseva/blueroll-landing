@@ -85,15 +85,33 @@
              state: now < due ? 'ahead' : now - due <= R.graceDays * DAY ? 'due' : 'late' };
   }
 
-  function leaf(big, small, late) {
-    return '<div class="leaf' + (late ? ' late' : '') + '" aria-hidden="true"><div class="bar"></div><div class="m">' + big + '</div><div class="y">' + small + '</div></div>';
+  // A year planner from the inspection month to the due month: months gone are struck through, the due month is ringed,
+  // the same marks as the calendar drawing at the top of the page.
+  function cal(x) {
+    var key = function (d) { return d.getFullYear() * 12 + d.getMonth(); };
+    var now = new Date(), iK = key(x.date), dK = key(x.due), nK = key(now), late = x.state === 'late';
+    var end = Math.max(dK, nK), y1 = Math.floor(end / 12), rows = '';
+    for (var y = x.date.getFullYear(); y <= y1; y++) {
+      var cells = '', capRow = false, half = '';
+      for (var m = 0; m < 12; m++) {
+        var k = y * 12 + m, c = 'm', cap = '';
+        if (k < iK || k > end) c += ' out';
+        else if (k === iK) { c += ' insp'; cap = 'Inspected'; }
+        else if (k === dK) { c += late ? ' due late' : ' due'; cap = 'Due'; }
+        else if (k === nK) c += ' now';
+        else if (k < nK) c += k > dK ? ' gone late' : ' gone';
+        if (cap) { capRow = true; half += m < 6 ? ' c1' : ' c2'; cap = '<i class="' + (m < 2 ? 'l' : m > 9 ? 'r' : '') + '">' + cap + '</i>'; }
+        cells += '<span class="' + c + '"><b>' + MONTHS[m].slice(0, 3) + '</b><em>' + MONTHS[m].charAt(0) + '</em>' + cap + '</span>';
+      }
+      rows += '<div class="cal-row' + (capRow ? ' cap' + half : '') + '"><span class="yr">' + y + '</span>' + cells + '</div>';
+    }
+    return '<div class="cal" role="img" aria-label="Inspected in ' + mY(x.date) + ', due by ' + mY(x.due) + '">' + rows + '</div>';
   }
 
-  function fit(p) {
-    var food = R.foodChoices.filter(function (c) { return c.k === p.food; })[0].label;
-    var extra = [p.special ? R.labels.special : '', p.vulnerable ? R.labels.vulnerable : ''].filter(Boolean)
-      .map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); });
-    var line = '<p class="a-fit">Worked out for: ' + esc(food) + (extra.length ? ', ' + esc(extra.join(', ')) : '') + '. ' +
+  function fit(p, months) {
+    var food = R.foodChoices.filter(function (c) { return c.k === p.food; })[0].say;
+    var extra = [p.special ? 'does sous vide, vacuum packing, cook-chill, sushi or rare burgers' : '', p.vulnerable ? 'cooks for a care home, hospital or nursery' : ''].filter(Boolean);
+    var line = '<p class="a-fit">' + (months === 12 ? 'Every year' : 'Every ' + gap(months)) + ' for a business that ' + esc(food) + (extra.length ? ' and ' + esc(extra.join(' and ')) : '') + '. ' +
       '<button type="button" class="chg" data-open aria-expanded="' + !!cur.open + '">' + (cur.open ? 'Done' : 'Change') + '</button></p>';
     if (!cur.open) return line;
     var seg = R.foodChoices.map(function (c) {
@@ -106,8 +124,9 @@
 
   function render(first) {
     var e = cur.e, p = cur.p, x = estimate(e, p);
-    var top = '<div class="a-top">' + tile(e) + '<div><b>' + esc(e.BusinessName) + '</b><span>' + esc([e.PostCode, e.LocalAuthorityName].filter(Boolean).join(', ')) + '</span></div>' +
-      '<button type="button" class="a-again" data-again>Check another</button></div>';
+    var street = [e.AddressLine1, e.AddressLine2, e.AddressLine3].filter(function (l) { return l && l !== e.BusinessName; })[0];
+    var where = [street, e.PostCode].filter(Boolean).join(', ');
+    var who = '<p class="a-who"><b>' + esc(e.BusinessName) + '</b>' + (where ? ', ' + esc(where) : '') + '</p>';
     var body, facts = '', more = '', act = '';
     var cta = '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>';
     document.querySelectorAll('#nv-cats .cat').forEach(function (c) { c.classList.remove('on'); });
@@ -115,28 +134,26 @@
       var head, sub, late = x.state === 'late';
       if (x.state === 'ahead') {
         var m = Math.round((x.due - new Date()) / (DAY * 30.44));
-        head = m <= 1 ? 'Within a month' : 'In about ' + (m >= 24 && m % 12 === 0 ? (m / 12) + ' years' : m + ' months');
-        sub = '';
+        head = 'By ' + mY(x.due);
+        sub = m <= 1 ? 'Within the next month.' : 'About ' + (m >= 24 && m % 12 === 0 ? (m / 12) + ' years' : m + ' months') + ' from now.';
       } else if (x.state === 'due') {
-        head = 'Due now'; sub = 'Councils have 28 days after the due date.';
+        head = 'Due now'; sub = 'It fell due in ' + mY(x.due) + '. Councils have 28 days after the due date.';
       } else {
-        head = 'Overdue'; sub = R.backlog[x.nation];
+        head = 'Overdue'; sub = 'It was due by ' + mY(x.due) + '. ' + R.backlog[x.nation];
       }
-      var s = x.scores;
-      body = '<div class="a-body">' + leaf(MONTHS[x.due.getMonth()].slice(0, 3), x.due.getFullYear(), late) +
-        '<div><p class="a-lab">' + 'Your next food hygiene inspection' + '</p><p class="a-when' + (late ? ' late' : '') + '">' + head + '</p>' + (sub ? '<p class="a-sub">' + sub + '</p>' : '') + '</div></div>';
-      facts = '<div class="a-facts"><div><b>' + sY(x.date) + '</b>Last inspected</div><div><b>' + s.Hygiene + ', ' + s.Structural + ', ' + s.ConfidenceInManagement + '</b>Scores on your letter</div>' +
-        '<div><b>Category ' + x.cat.c + '</b>' + x.total + ' points, ' + (x.cat.months === 12 ? 'every year' : 'every ' + gap(x.cat.months)) + '</div></div>';
-      more = fit(p);
+      body = '<div class="a-main"><p class="a-when' + (late ? ' late' : '') + '">' + head + '</p>' +
+        (sub ? '<p class="a-sub">' + sub + '</p>' : '') + '</div>' + cal(x);
+      facts = '';
+      more = fit(p, x.cat.months);
       act = x.state === 'ahead' ? '<button type="button" class="btn" data-ics>Add a reminder to my calendar</button>' : cta;
       var el = document.querySelector('#nv-cats .cat[data-c="' + x.cat.c + '"]'); if (el) el.classList.add('on');
     } else {
       var T = R.text[x.kind];
-      body = '<div class="a-body' + (x.kind === 'new' ? '' : ' solo') + '">' + (x.kind === 'new' ? leaf('28', 'days', false) : '') +
-        '<div><p class="a-lab">Your next food hygiene inspection</p><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p></div></div>';
+      body = '<div class="a-main"><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p></div>';
       if (x.kind !== 'scotland') act = cta;
     }
-    ans.innerHTML = top + body + facts + more + (act ? '<div class="a-act">' + act + '</div>' : '<div class="a-end"></div>');
+    body = body.replace('<div class="a-main">', '<div class="a-main">' + who);
+    ans.innerHTML = body + facts + more + '<div class="a-act">' + act + '<button type="button" class="btn ghost" data-again>Check another business</button></div>';
     ans.hidden = false; cur.x = x;
     if (first) {
       track('next_inspection_result', { kind: x.kind, state: x.state || '', category: x.cat ? x.cat.c : '', nation: x.nation || '', business_type: e.BusinessType || '' });

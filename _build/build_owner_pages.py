@@ -104,9 +104,9 @@ NV = {
     "food": {"open": 30, "small": 10, "packed": 10},   # Part 1(a) type of food and method of handling
     "processing": 20, "consumers": 5, "vulnerable": 22,   # Part 1(b), 1(c) local customers, 1(d)
     "graceDays": 28,
-    "foodChoices": [{"k": "open", "label": "Cooks or prepares food, 20 or more meals a day"},
-                    {"k": "small", "label": "Fewer than 20 meals a day"},
-                    {"k": "packed", "label": "Pre-packed food only"}],
+    "foodChoices": [{"k": "open", "label": "Cooks or prepares food, 20 or more meals a day", "say": "cooks or prepares food, 20 or more meals a day"},
+                    {"k": "small", "label": "Fewer than 20 meals a day", "say": "serves fewer than 20 meals a day"},
+                    {"k": "packed", "label": "Pre-packed food only", "say": "sells only pre-packed food"}],
     "labels": {
         "special": "Sous vide, vacuum packing, cook-chill, sushi or rare burgers",
         "vulnerable": "Cooks for 20 or more people in a care home, hospital or nursery",
@@ -205,7 +205,10 @@ def _nv_parts() -> dict:
         "{{CAT_CARDS}}": cards,
         "{{PARTS_INTRO}}": "The score adds up two things: what your business does, which rarely changes, and how your last inspection went, which you control. The second half is the three scores on your inspection letter.",
         "{{PARTS}}": parts,
-        "{{PARTS_AFTER}}": "A local café scores 35 for what it does. With 5, 5 and 5 on its letter it totals 50: category D, an inspection at least every 2 years. With 10, 10 and 10 it totals 65: category C, every 18 months. Better scores give you a better sticker and push the next visit further out. In Wales category C starts at 42, so 50 points there means every 18 months.",
+        "{{PARTS_AFTER}}": ('<p class="after">A local café starts at 35 for what it does, then adds the three scores from its letter.</p>'
+                            '<div class="eqs"><div class="eq">35 <i>+</i> 5 <i>+</i> 5 <i>+</i> 5 <i>=</i> 50<span>category D, every 2 years</span></div>'
+                            '<div class="eq">35 <i>+</i> 10 <i>+</i> 10 <i>+</i> 10 <i>=</i> 65<span>category C, every 18 months</span></div></div>'
+                            '<p class="after">Better scores give you a better sticker and push the next visit further out.</p>'),
         "{{FAQ}}": faq, "{{SOURCES}}": src, "{{NV_JS}}": js,
     }
 

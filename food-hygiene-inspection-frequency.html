@@ -19,7 +19,7 @@
 <meta property="og:description" content="Find your business and see when your next food hygiene inspection is due, worked out from the FSA's own rules.">
 <meta property="og:image" content="https://blueroll.app/og-image.png">
 <meta property="article:published_time" content="2026-12-18T12:00:00+00:00">
-<meta property="article:modified_time" content="2026-12-18T07:23:26+00:00">
+<meta property="article:modified_time" content="2026-12-18T08:01:15+00:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="When will the food hygiene inspector come back?">
 <meta name="twitter:description" content="Find your business and see when your next food hygiene inspection is due, worked out from the FSA's own rules.">
@@ -51,7 +51,7 @@
    "description": "Food hygiene inspections come every 6 months to 3 years, set by your risk score. Find your business to see when your next EHO visit is due.",
    "image": "https://blueroll.app/og-image.png",
    "datePublished": "2026-12-18T12:00:00+00:00",
-   "dateModified": "2026-12-18T07:23:26+00:00",
+   "dateModified": "2026-12-18T08:01:15+00:00",
    "inLanguage": "en-GB",
    "author": {
     "@id": "https://blueroll.app/#organization"
@@ -217,64 +217,72 @@
 
   /* matches */
   .tool { max-width:1160px; margin:0 auto; padding:0 24px; }
-  .hits { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); }
+  .hits { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); }
   .hit { width:100%; display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:16px; align-items:center; padding:14px 20px; background:#fff; border:0; border-top:1px solid var(--line); text-align:left; font:inherit; color:var(--ink); cursor:pointer; }
   .hit:first-child { border-top:0; }
   .hit:hover { background:#f8faf9; }
-  .rt { width:44px; height:44px; border-radius:11px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:20px; background:var(--c,#8a9099); }
-  .rt.word { font-size:11px; line-height:1.1; text-align:center; padding:0 3px; }
+  .rt { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--ink); font-weight:800; font-size:18px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--line-strong); }
+  .rt.word { font-size:11px; line-height:1.1; text-align:center; padding:0 3px; color:var(--muted); }
   .hit div b { display:block; font-size:16.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .hit div span { display:block; font-size:14.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .hit time { font-size:14px; color:var(--soft); white-space:nowrap; font-variant-numeric:tabular-nums; }
 
   /* the answer */
-  /* answer: a white sheet with a tear-off calendar leaf in the drawing's ink */
-  .answer { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); scroll-margin-top:96px; }
-  .a-top { display:flex; align-items:center; gap:14px; padding:16px 28px; border-bottom:1px solid var(--line); }
-  .a-top .rt { width:40px; height:40px; font-size:18px; border-radius:10px; flex:none; }
-  .a-top div { flex:1; min-width:0; }
-  .a-top div b { display:block; font-size:16.5px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .a-top div span { display:block; font-size:14.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .a-again { flex:none; font:600 15px "Geist",sans-serif; color:var(--green); background:none; border:0; padding:10px 0 10px 12px; cursor:pointer; }
-  .a-again:hover { color:var(--green-ink); }
-  .a-body { display:grid; grid-template-columns:132px minmax(0,1fr); gap:36px; align-items:center; padding:36px 36px 0; }
-  .a-body.solo { grid-template-columns:minmax(0,1fr); }
-  .leaf { border:2px solid var(--green-ink); border-radius:12px; overflow:hidden; text-align:center; color:var(--green-ink); background:#fff; padding-bottom:16px; }
-  .leaf .bar { position:relative; height:24px; background:var(--green-ink); }
-  .leaf .bar::before, .leaf .bar::after { content:""; position:absolute; top:8px; width:9px; height:9px; border-radius:50%; background:#fff; }
-  .leaf .bar::before { left:28%; } .leaf .bar::after { right:28%; }
-  .leaf .m { font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1; margin-top:16px; }
-  .leaf .y { font-size:18px; font-weight:600; margin-top:6px; font-variant-numeric:tabular-nums; }
-  .leaf.late { border-color:var(--amber); color:var(--amber); }
-  .leaf.late .bar { background:var(--amber); }
-  .a-lab { margin:0 0 6px; font-size:16px; color:var(--muted); }
-  .a-when { font-size:46px; line-height:1.06; letter-spacing:-.03em; font-weight:800; color:var(--ink); margin:0; text-wrap:balance; }
+  /* answer: a white sheet like the list above it, with a year planner in the drawing's ink */
+  .answer { margin-top:28px; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08); scroll-margin-top:96px; }
+  .a-who { margin:0 0 8px; font-size:15px; color:var(--muted); }
+  .a-who b { color:var(--ink); font-weight:600; }
+  .a-main { padding:32px 36px 0; }
+  .a-when { font-size:72px; line-height:1; letter-spacing:-.04em; font-weight:800; color:var(--ink); margin:0; text-wrap:balance; }
   .a-when.late { color:var(--amber); }
-  .a-sub { font-size:17px; color:var(--text); margin:12px 0 0; max-width:640px; text-wrap:pretty; }
-  .a-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:34px 36px 0; padding-top:24px; border-top:1px solid var(--line); }
-  .a-facts div { font-size:14.5px; color:var(--muted); line-height:1.4; }
-  .a-facts b { display:block; font-size:22px; font-weight:700; letter-spacing:-.02em; color:var(--ink); margin-bottom:3px; font-variant-numeric:tabular-nums; }
+  .a-sub { font-size:18px; color:var(--text); margin:12px 0 0; max-width:660px; text-wrap:pretty; }
+  /* year planner: struck months have gone, the ringed month is the due date */
+  .cal { margin:30px 36px 0; }
+  .cal-row { display:grid; grid-template-columns:52px repeat(12,minmax(0,1fr)); gap:4px; align-items:center; margin-bottom:4px; }
+  .cal-row.cap { margin-bottom:34px; }
+  .cal .yr { font-size:15px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .cal .m { position:relative; height:40px; display:flex; align-items:center; justify-content:center; border:1px solid transparent; border-radius:8px; background:none; font-size:15px; color:var(--text); }
+  .cal .m b { font-weight:500; color:inherit; }
+  .cal .m em { display:none; font-style:normal; }
+  .cal .m.out { border-color:transparent; color:var(--line-strong); }
+  .cal .m.gone { background:var(--mint); color:var(--green-ink); }
+  .cal .m.gone.late { background:#fdeee6; color:var(--amber); }
+  .cal .m.now { border:1.5px solid var(--ink); }
+  .cal .m.now b, .cal .m.now em { font-weight:700; color:var(--ink); }
+  .cal .m.insp { background:var(--green-ink); border-color:var(--green-ink); color:#fff; }
+  .cal .m.insp b { font-weight:600; }
+  .cal .m.due { z-index:1; border-color:transparent; background:transparent; color:var(--green-ink); }
+  .cal .m.due b { font-weight:700; }
+  .cal .m.due::before { content:""; position:absolute; left:50%; top:50%; width:calc(100% + 8px); height:52px; margin:-26px 0 0 calc(-50% - 4px); border:2.5px solid var(--green-btn); border-radius:48% 52% 46% 54% / 55% 45% 55% 45%; transform:rotate(-6deg); }
+  .cal .m.due.late { color:var(--amber); }
+  .cal .m.due.late::before { border-color:var(--amber); }
+  .cal .m i { position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); font-style:normal; font-size:13px; font-weight:600; color:var(--green-ink); white-space:nowrap; }
+  .cal .m i.l { left:0; transform:none; }
+  .cal .m i.r { left:auto; right:0; transform:none; }
+  .cal .m.late i { color:var(--amber); }
+  .cal .m.due i { top:calc(100% + 14px); }
   .a-fit { margin:24px 36px 0; font-size:15px; color:var(--muted); }
   .a-fit .chg { font:600 15px "Geist",sans-serif; color:var(--green); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(4,120,87,.35); }
   .a-opts { margin:14px 36px 0; display:flex; flex-direction:column; gap:8px; }
   .a-opts .seg { display:flex; gap:8px; flex-wrap:wrap; }
-  .a-opts button { font:500 14.5px "Geist",sans-serif; color:var(--text); background:#fff; border:1px solid var(--line-strong); border-radius:10px; min-height:42px; padding:0 14px; cursor:pointer; text-align:left; }
-  .a-opts button:hover { border-color:var(--green-btn); }
-  .a-opts button[aria-checked="true"] { background:var(--mint); border-color:var(--green-btn); color:var(--green-ink); font-weight:600; }
+  .a-opts button { font:600 14.5px "Geist",sans-serif; color:var(--muted); background:#f1f3f1; border:0; border-radius:10px; min-height:44px; padding:0 14px; cursor:pointer; text-align:left; }
+  .a-opts button:hover { background:#e6eae7; }
+  .a-opts button[aria-checked="true"] { background:var(--ink); color:#fff; }
   .a-opts .tog { display:inline-flex; align-items:center; gap:10px; }
   .a-opts .tog::before { content:""; flex:none; width:16px; height:16px; border-radius:4px; box-shadow:inset 0 0 0 1.5px var(--line-strong); background:#fff; }
-  .a-opts .tog[aria-checked="true"]::before { background:var(--green-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat; box-shadow:none; }
+  .a-opts .tog[aria-checked="true"]::before { background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2316181d' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat; box-shadow:none; }
   .a-act { display:flex; flex-wrap:wrap; gap:10px; padding:28px 36px 34px; }
-  .a-end { height:36px; }
+  .btn.ghost { background:#fff; color:var(--ink) !important; box-shadow:inset 0 0 0 1.5px var(--line-strong); }
+  .btn.ghost:hover { background:var(--band); }
 
   /* categories */
   .cats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
-  .cat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 22px 24px; }
+  .cat { background:var(--band); border-radius:14px; padding:24px 22px 26px; }
   .cat .k { font-size:15px; font-weight:700; color:var(--muted); }
   .cat .fig { font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.05; margin:12px 0 4px; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .cat .fig span { font-size:19px; font-weight:600; letter-spacing:0; color:var(--muted); margin-left:4px; }
   .cat p { margin:0; font-size:15px; line-height:1.5; color:var(--muted); }
-  .cat.on { border-color:var(--green-btn); box-shadow:inset 0 0 0 1px var(--green-btn); }
+  .cat.on { background:var(--mint); box-shadow:inset 0 0 0 1.5px var(--green-btn); }
 
   /* what makes the score */
   .parts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
@@ -284,7 +292,15 @@
   .part dt, .part dd { margin:0; padding:11px 0; border-top:1px solid var(--line-strong); font-size:16px; }
   .part dt { color:var(--text); padding-right:16px; }
   .part dd { font-weight:700; color:var(--ink); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .band.alt .part { background:#fff; border:1px solid var(--line); }
   .after { margin:28px 0 0; max-width:760px; }
+  .eqs { margin-top:16px; display:grid; gap:8px; }
+  .eq { font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.15; font-variant-numeric:tabular-nums; }
+  .eq i { font-style:normal; font-weight:500; color:var(--soft); margin:0 7px; }
+  .eq span { font-size:16px; font-weight:500; letter-spacing:0; color:var(--muted); margin-left:14px; }
+  .ready { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:72px; align-items:center; }
+  .ready img { width:100%; max-width:440px; height:auto; display:block; }
+  .ready .steps { grid-template-columns:minmax(0,1fr); }
 
   /* steps (a real sequence) */
   .steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:64px; counter-reset:step; }
@@ -321,11 +337,14 @@
   button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--green-btn); outline-offset:2px; }
   @media (max-width:1000px) {
     .cats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .a-when { font-size:56px; }
   }
   @media (max-width:860px) {
     .hero-grid, .faq-grid, .parts { grid-template-columns:minmax(0,1fr); }
     .hero-grid .art-col { order:-1; max-width:420px; margin:0 auto; }
     .steps { grid-template-columns:minmax(0,1fr); }
+    .ready { grid-template-columns:minmax(0,1fr); gap:24px; }
+    .ready img { max-width:250px; margin:0 auto; }
   }
   @media (max-width:760px) {
     .hero-grid .art-col { max-width:250px; }
@@ -342,30 +361,31 @@
     .hit { grid-template-columns:40px minmax(0,1fr); gap:12px; padding:12px 14px; }
     .hit time { grid-column:2; margin-top:-6px; }
     .rt { width:40px; height:40px; font-size:18px; }
-    .answer { border-radius:16px; }
-    .a-top { padding:12px 18px; }
-    .a-body { grid-template-columns:88px minmax(0,1fr); gap:18px; padding:24px 20px 0; align-items:start; }
-    .leaf { border-radius:10px; padding-bottom:10px; }
-    .leaf .bar { height:16px; }
-    .leaf .bar::before, .leaf .bar::after { top:5px; width:6px; height:6px; }
-    .leaf .m { font-size:28px; margin-top:10px; }
-    .leaf .y { font-size:14px; margin-top:4px; }
-    .a-lab { font-size:14.5px; }
-    .a-when { font-size:30px; }
+    .a-main { padding:24px 20px 0; }
+      .a-when { font-size:34px; }
     .a-sub { font-size:16px; }
-    .a-facts { margin:24px 20px 0; gap:14px; padding-top:18px; }
-    .a-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .a-facts div:nth-child(3) { grid-column:1 / -1; }
-    .a-facts b { font-size:18px; }
-    .a-facts div { font-size:13.5px; }
-    .a-fit { margin:20px 20px 0; }
+    .cal { margin:24px 20px 0; }
+    .cal-row, .cal-row.cap { grid-template-columns:40px repeat(6,minmax(0,1fr)); gap:6px 4px; margin-bottom:10px; }
+    .cal-row.c1 { row-gap:28px; }
+    .cal-row.c2 { margin-bottom:30px; }
+    .cal .yr { grid-row:span 2; align-self:start; line-height:36px; font-size:13px; }
+    .cal .m { height:36px; border-radius:7px; font-size:14px; }
+    .cal .m.due::before { width:calc(100% + 6px); height:44px; margin:-22px 0 0 calc(-50% - 3px); border-width:2px; }
+    .cal .m i { font-size:12px; top:calc(100% + 5px); }
+    .cal .m.due i { top:calc(100% + 9px); }
+      .a-fit { margin:20px 20px 0; }
     .a-opts { margin:12px 20px 0; }
     .a-opts button { width:100%; }
     .a-act { padding:22px 20px 24px; }
     .a-act .btn { width:100%; }
-    .cats { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
-    .cat { padding:18px 18px 20px; }
-    .cat .fig { font-size:32px; }
+    .cats { grid-template-columns:minmax(0,1fr); gap:8px; }
+    .cat { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:16px; padding:16px 18px; }
+    .cat .fig { grid-column:2; grid-row:1 / span 2; margin:0; font-size:30px; }
+    .cat p { grid-column:1; }
+    .eq { font-size:21px; }
+    .eq span { display:block; margin:4px 0 0; }
+    .answer, .hits { border-radius:16px; }
+    .hit div span { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
     .part { padding:22px 20px 24px; }
     .steps li { grid-template-columns:40px minmax(0,1fr); }
     .end { padding:72px 0; }
@@ -551,7 +571,7 @@
           </dl>
         </div>
       </div>
-      <p class="after">A local café scores 35 for what it does. With 5, 5 and 5 on its letter it totals 50: category D, an inspection at least every 2 years. With 10, 10 and 10 it totals 65: category C, every 18 months. Better scores give you a better sticker and push the next visit further out. In Wales category C starts at 42, so 50 points there means every 18 months.</p>
+      <p class="after">A local café starts at 35 for what it does, then adds the three scores from its letter.</p><div class="eqs"><div class="eq">35 <i>+</i> 5 <i>+</i> 5 <i>+</i> 5 <i>=</i> 50<span>category D, every 2 years</span></div><div class="eq">35 <i>+</i> 10 <i>+</i> 10 <i>+</i> 10 <i>=</i> 65<span>category C, every 18 months</span></div></div><p class="after">Better scores give you a better sticker and push the next visit further out.</p>
     </div>
   </section>
 
@@ -559,12 +579,15 @@
     <div class="inner">
       <h2>How to be ready on any day</h2>
       <p class="intro">Inspectors usually come without notice, so the date tells you the season to be at your best, not the day. Four things to keep ready.</p>
+      <div class="ready">
+      <img src="/uploads/inspection/clipboard.webp" alt="A clipboard with a food safety checklist ticked off, a pen and a probe thermometer" width="600" height="450" loading="lazy" decoding="async">
       <ol class="steps">
         <li><div><b>Records for the last few weeks</b><span>Fridge and hot-holding temperatures, cooking checks and opening and closing checks, filled in on the day. Our <a href="/fridge-temperature-log.html">fridge temperature log</a> and <a href="/sfbb-guide.html">SFBB guide</a> cover the basics.</span></div></li>
         <li><div><b>A food safety plan that matches the kitchen</b><span>Safer Food, Better Business or a HACCP plan, with your current dishes and suppliers. Start from our <a href="/free-haccp-template.html">free HACCP template</a> if yours is out of date.</span></div></li>
         <li><div><b>Allergen information you can show</b><span>What is in each dish, written down and kept up to date, and staff who know where it is.</span></div></li>
         <li><div><b>Cleaning you can prove</b><span>A cleaning schedule that is signed off, and a kitchen that matches it. Walk it with our <a href="/eho-inspection-checklist.html">EHO inspection checklist</a> once a month.</span></div></li>
       </ol>
+      </div>
     </div>
   </section>
 
@@ -582,7 +605,7 @@
         </div>
       </div>
       <div class="faq-grid" style="margin-top:72px">
-        <h2>Related</h2>
+        <h2>Related guides</h2>
         <ul class="more">
           <li><a href="/how-to-get-a-5-food-hygiene-rating.html"><b>How to get a 5 star rating</b><span>Enter the inspector's three scores and see what caps your rating.</span></a></li>
           <li><a href="/food-hygiene-re-rating.html"><b>Food hygiene re-rating</b><span>Fees and timing for a re-rating visit, and a free request letter.</span></a></li>
@@ -716,7 +739,7 @@
 (function () {
   // R comes from the builder (build_owner_pages.py, NV): the Food Law Code of Practice scores, bands and frequencies,
   // the same numbers the page text is built from.
-  var R = {"bands":{"uk":[{"c":"A","min":92,"months":6},{"c":"B","min":72,"months":12},{"c":"C","min":52,"months":18},{"c":"D","min":31,"months":24},{"c":"E","min":0,"months":36}],"wales":[{"c":"A","min":92,"months":6},{"c":"B","min":72,"months":12},{"c":"C","min":42,"months":18},{"c":"D","min":31,"months":24},{"c":"E","min":0,"months":36}]},"food":{"open":30,"small":10,"packed":10},"processing":20,"consumers":5,"vulnerable":22,"graceDays":28,"foodChoices":[{"k":"open","label":"Cooks or prepares food, 20 or more meals a day"},{"k":"small","label":"Fewer than 20 meals a day"},{"k":"packed","label":"Pre-packed food only"}],"labels":{"special":"Sous vide, vacuum packing, cook-chill, sushi or rare burgers","vulnerable":"Cooks for 20 or more people in a care home, hospital or nursery"},"byType":{"Restaurant/Cafe/Canteen":{"food":"open"},"Takeaway/sandwich shop":{"food":"open"},"Pub/bar/nightclub":{"food":"open"},"Hotel/bed & breakfast/guest house":{"food":"open"},"Mobile caterer":{"food":"open"},"Other catering premises":{"food":"open"},"School/college/university":{"food":"open"},"Retailers - supermarkets/hypermarkets":{"food":"open"},"Hospitals/Childcare/Caring Premises":{"food":"open","vulnerable":true},"Retailers - other":{"food":"packed"},"_other":{"food":"open"}},"wales":[550,551,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571],"ni":[801,802,803,804,805,807,809,811,813,814,816],"backlog":{"england":"In April 2026 councils in England were behind on 31% of due inspections, so it can be any day now.","wales":"In April 2026 councils in Wales were behind on 39% of due inspections, so it can be any day now.","ni":"In April 2026 councils in Northern Ireland were behind on 21% of due inspections, so it can be any day now."},"text":{"scotland":{"head":"Scotland works differently","sub":"Scottish councils use the Food Law Rating System. For a caf\u00e9 or restaurant it means an inspection every 12, 18 or 24 months while the business is compliant, and every 3 months or more often if not. Your band isn't published, so we can't work out the date."},"new":{"head":"Within 28 days of registering","sub":"A new business that cooks or prepares open food should get its first inspection within 28 days of registering, or of the council finding out it is open. Lower-risk businesses can wait up to 3 months."},"exempt":{"head":"No rating to work from","sub":"Exempt businesses are low risk and don't get a rating, so the FSA's data has no scores to work out a date from."},"pending":{"head":"You were inspected recently","sub":"A new rating is waiting to be published, so your last inspection was after {date}. Check again once the new rating appears."},"noscores":{"head":"Scores not published","sub":"The FSA's data shows an inspection on {date} but no scores, so we can't place your business in a category."},"nodate":{"head":"No inspection date","sub":"The FSA's data has no inspection date for this business, so we can't work out the next one."}}};
+  var R = {"bands":{"uk":[{"c":"A","min":92,"months":6},{"c":"B","min":72,"months":12},{"c":"C","min":52,"months":18},{"c":"D","min":31,"months":24},{"c":"E","min":0,"months":36}],"wales":[{"c":"A","min":92,"months":6},{"c":"B","min":72,"months":12},{"c":"C","min":42,"months":18},{"c":"D","min":31,"months":24},{"c":"E","min":0,"months":36}]},"food":{"open":30,"small":10,"packed":10},"processing":20,"consumers":5,"vulnerable":22,"graceDays":28,"foodChoices":[{"k":"open","label":"Cooks or prepares food, 20 or more meals a day","say":"cooks or prepares food, 20 or more meals a day"},{"k":"small","label":"Fewer than 20 meals a day","say":"serves fewer than 20 meals a day"},{"k":"packed","label":"Pre-packed food only","say":"sells only pre-packed food"}],"labels":{"special":"Sous vide, vacuum packing, cook-chill, sushi or rare burgers","vulnerable":"Cooks for 20 or more people in a care home, hospital or nursery"},"byType":{"Restaurant/Cafe/Canteen":{"food":"open"},"Takeaway/sandwich shop":{"food":"open"},"Pub/bar/nightclub":{"food":"open"},"Hotel/bed & breakfast/guest house":{"food":"open"},"Mobile caterer":{"food":"open"},"Other catering premises":{"food":"open"},"School/college/university":{"food":"open"},"Retailers - supermarkets/hypermarkets":{"food":"open"},"Hospitals/Childcare/Caring Premises":{"food":"open","vulnerable":true},"Retailers - other":{"food":"packed"},"_other":{"food":"open"}},"wales":[550,551,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571],"ni":[801,802,803,804,805,807,809,811,813,814,816],"backlog":{"england":"In April 2026 councils in England were behind on 31% of due inspections, so it can be any day now.","wales":"In April 2026 councils in Wales were behind on 39% of due inspections, so it can be any day now.","ni":"In April 2026 councils in Northern Ireland were behind on 21% of due inspections, so it can be any day now."},"text":{"scotland":{"head":"Scotland works differently","sub":"Scottish councils use the Food Law Rating System. For a caf\u00e9 or restaurant it means an inspection every 12, 18 or 24 months while the business is compliant, and every 3 months or more often if not. Your band isn't published, so we can't work out the date."},"new":{"head":"Within 28 days of registering","sub":"A new business that cooks or prepares open food should get its first inspection within 28 days of registering, or of the council finding out it is open. Lower-risk businesses can wait up to 3 months."},"exempt":{"head":"No rating to work from","sub":"Exempt businesses are low risk and don't get a rating, so the FSA's data has no scores to work out a date from."},"pending":{"head":"You were inspected recently","sub":"A new rating is waiting to be published, so your last inspection was after {date}. Check again once the new rating appears."},"noscores":{"head":"Scores not published","sub":"The FSA's data shows an inspection on {date} but no scores, so we can't place your business in a category."},"nodate":{"head":"No inspection date","sub":"The FSA's data has no inspection date for this business, so we can't work out the next one."}}};
   var $ = function (id) { return document.getElementById(id); };
   var form = $('nv-find'), q = $('nv-q'), go = $('nv-go'), note = $('nv-note'), hits = $('nv-hits'), ans = $('nv-answer');
   var NOTE0 = note.textContent, found = [], cur = null;
@@ -800,15 +823,33 @@
              state: now < due ? 'ahead' : now - due <= R.graceDays * DAY ? 'due' : 'late' };
   }
 
-  function leaf(big, small, late) {
-    return '<div class="leaf' + (late ? ' late' : '') + '" aria-hidden="true"><div class="bar"></div><div class="m">' + big + '</div><div class="y">' + small + '</div></div>';
+  // A year planner from the inspection month to the due month: months gone are struck through, the due month is ringed,
+  // the same marks as the calendar drawing at the top of the page.
+  function cal(x) {
+    var key = function (d) { return d.getFullYear() * 12 + d.getMonth(); };
+    var now = new Date(), iK = key(x.date), dK = key(x.due), nK = key(now), late = x.state === 'late';
+    var end = Math.max(dK, nK), y1 = Math.floor(end / 12), rows = '';
+    for (var y = x.date.getFullYear(); y <= y1; y++) {
+      var cells = '', capRow = false, half = '';
+      for (var m = 0; m < 12; m++) {
+        var k = y * 12 + m, c = 'm', cap = '';
+        if (k < iK || k > end) c += ' out';
+        else if (k === iK) { c += ' insp'; cap = 'Inspected'; }
+        else if (k === dK) { c += late ? ' due late' : ' due'; cap = 'Due'; }
+        else if (k === nK) c += ' now';
+        else if (k < nK) c += k > dK ? ' gone late' : ' gone';
+        if (cap) { capRow = true; half += m < 6 ? ' c1' : ' c2'; cap = '<i class="' + (m < 2 ? 'l' : m > 9 ? 'r' : '') + '">' + cap + '</i>'; }
+        cells += '<span class="' + c + '"><b>' + MONTHS[m].slice(0, 3) + '</b><em>' + MONTHS[m].charAt(0) + '</em>' + cap + '</span>';
+      }
+      rows += '<div class="cal-row' + (capRow ? ' cap' + half : '') + '"><span class="yr">' + y + '</span>' + cells + '</div>';
+    }
+    return '<div class="cal" role="img" aria-label="Inspected in ' + mY(x.date) + ', due by ' + mY(x.due) + '">' + rows + '</div>';
   }
 
-  function fit(p) {
-    var food = R.foodChoices.filter(function (c) { return c.k === p.food; })[0].label;
-    var extra = [p.special ? R.labels.special : '', p.vulnerable ? R.labels.vulnerable : ''].filter(Boolean)
-      .map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); });
-    var line = '<p class="a-fit">Worked out for: ' + esc(food) + (extra.length ? ', ' + esc(extra.join(', ')) : '') + '. ' +
+  function fit(p, months) {
+    var food = R.foodChoices.filter(function (c) { return c.k === p.food; })[0].say;
+    var extra = [p.special ? 'does sous vide, vacuum packing, cook-chill, sushi or rare burgers' : '', p.vulnerable ? 'cooks for a care home, hospital or nursery' : ''].filter(Boolean);
+    var line = '<p class="a-fit">' + (months === 12 ? 'Every year' : 'Every ' + gap(months)) + ' for a business that ' + esc(food) + (extra.length ? ' and ' + esc(extra.join(' and ')) : '') + '. ' +
       '<button type="button" class="chg" data-open aria-expanded="' + !!cur.open + '">' + (cur.open ? 'Done' : 'Change') + '</button></p>';
     if (!cur.open) return line;
     var seg = R.foodChoices.map(function (c) {
@@ -821,8 +862,9 @@
 
   function render(first) {
     var e = cur.e, p = cur.p, x = estimate(e, p);
-    var top = '<div class="a-top">' + tile(e) + '<div><b>' + esc(e.BusinessName) + '</b><span>' + esc([e.PostCode, e.LocalAuthorityName].filter(Boolean).join(', ')) + '</span></div>' +
-      '<button type="button" class="a-again" data-again>Check another</button></div>';
+    var street = [e.AddressLine1, e.AddressLine2, e.AddressLine3].filter(function (l) { return l && l !== e.BusinessName; })[0];
+    var where = [street, e.PostCode].filter(Boolean).join(', ');
+    var who = '<p class="a-who"><b>' + esc(e.BusinessName) + '</b>' + (where ? ', ' + esc(where) : '') + '</p>';
     var body, facts = '', more = '', act = '';
     var cta = '<a class="btn" href="https://app.blueroll.app/onboarding" data-cta="nextvisit-answer">Get inspection-ready with Blueroll</a>';
     document.querySelectorAll('#nv-cats .cat').forEach(function (c) { c.classList.remove('on'); });
@@ -830,28 +872,26 @@
       var head, sub, late = x.state === 'late';
       if (x.state === 'ahead') {
         var m = Math.round((x.due - new Date()) / (DAY * 30.44));
-        head = m <= 1 ? 'Within a month' : 'In about ' + (m >= 24 && m % 12 === 0 ? (m / 12) + ' years' : m + ' months');
-        sub = '';
+        head = 'By ' + mY(x.due);
+        sub = m <= 1 ? 'Within the next month.' : 'About ' + (m >= 24 && m % 12 === 0 ? (m / 12) + ' years' : m + ' months') + ' from now.';
       } else if (x.state === 'due') {
-        head = 'Due now'; sub = 'Councils have 28 days after the due date.';
+        head = 'Due now'; sub = 'It fell due in ' + mY(x.due) + '. Councils have 28 days after the due date.';
       } else {
-        head = 'Overdue'; sub = R.backlog[x.nation];
+        head = 'Overdue'; sub = 'It was due by ' + mY(x.due) + '. ' + R.backlog[x.nation];
       }
-      var s = x.scores;
-      body = '<div class="a-body">' + leaf(MONTHS[x.due.getMonth()].slice(0, 3), x.due.getFullYear(), late) +
-        '<div><p class="a-lab">' + 'Your next food hygiene inspection' + '</p><p class="a-when' + (late ? ' late' : '') + '">' + head + '</p>' + (sub ? '<p class="a-sub">' + sub + '</p>' : '') + '</div></div>';
-      facts = '<div class="a-facts"><div><b>' + sY(x.date) + '</b>Last inspected</div><div><b>' + s.Hygiene + ', ' + s.Structural + ', ' + s.ConfidenceInManagement + '</b>Scores on your letter</div>' +
-        '<div><b>Category ' + x.cat.c + '</b>' + x.total + ' points, ' + (x.cat.months === 12 ? 'every year' : 'every ' + gap(x.cat.months)) + '</div></div>';
-      more = fit(p);
+      body = '<div class="a-main"><p class="a-when' + (late ? ' late' : '') + '">' + head + '</p>' +
+        (sub ? '<p class="a-sub">' + sub + '</p>' : '') + '</div>' + cal(x);
+      facts = '';
+      more = fit(p, x.cat.months);
       act = x.state === 'ahead' ? '<button type="button" class="btn" data-ics>Add a reminder to my calendar</button>' : cta;
       var el = document.querySelector('#nv-cats .cat[data-c="' + x.cat.c + '"]'); if (el) el.classList.add('on');
     } else {
       var T = R.text[x.kind];
-      body = '<div class="a-body' + (x.kind === 'new' ? '' : ' solo') + '">' + (x.kind === 'new' ? leaf('28', 'days', false) : '') +
-        '<div><p class="a-lab">Your next food hygiene inspection</p><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p></div></div>';
+      body = '<div class="a-main"><p class="a-when">' + T.head + '</p><p class="a-sub">' + T.sub.replace('{date}', x.date ? dMY(x.date) : '') + '</p></div>';
       if (x.kind !== 'scotland') act = cta;
     }
-    ans.innerHTML = top + body + facts + more + (act ? '<div class="a-act">' + act + '</div>' : '<div class="a-end"></div>');
+    body = body.replace('<div class="a-main">', '<div class="a-main">' + who);
+    ans.innerHTML = body + facts + more + '<div class="a-act">' + act + '<button type="button" class="btn ghost" data-again>Check another business</button></div>';
     ans.hidden = false; cur.x = x;
     if (first) {
       track('next_inspection_result', { kind: x.kind, state: x.state || '', category: x.cat ? x.cat.c : '', nation: x.nation || '', business_type: e.BusinessType || '' });
