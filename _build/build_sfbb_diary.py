@@ -116,6 +116,20 @@ def build_pdf():
     P.previews(out, STEM)
 
 
+def pic(name, alt="", extra=""):
+    return f'<img src="/uploads/sfbb-diary-2027-{name}.webp" width="1240" height="1754" alt="{alt}"{extra}>'
+
+
+FILLED_WEEK = W.sheet_html("/uploads/sfbb-diary-2027-filled.webp", 1240, 1754, "Filled-in week of the SFBB diary 2027 from a cafe, with a fridge problem, a rejected delivery and a new starter trained")
+REVIEW = W.sheet_html("/uploads/sfbb-diary-2027-review.webp", 1240, 1754, "4-weekly review from the SFBB diary 2027: problems found, what was done, and the twelve safe method checklist questions")
+
+# The cover and a pad of weeks: the pen fills the top one in, the leaf turns, the next week is filled in and stays.
+HERO = ('<div class="tp-diary"><div class="cover">' + pic("cover", "Cover of the SFBB diary 2027", ' fetchpriority="high"') + '</div><div class="pad">'
+        '<div class="leaf">' + pic("week-b", "", ' aria-hidden="true"') + '<div class="pen">' + pic("week-b-ink", "", ' aria-hidden="true"') + '</div></div>'
+        '<div class="leaf">' + pic("week-a", "A week of the SFBB diary 2027, filled in by a cafe: 4 to 10 January", ' fetchpriority="high"')
+        + '<div class="pen">' + pic("week-a-ink", "", ' aria-hidden="true"') + '</div></div></div></div>')
+
+
 CFG = {
     "file": "sfbb-diary-template.html", "url": URL, "lang": "en-GB", "hreflang": False,
     "slug": "sfbb-diary", "source": "haccp-template:sfbb-diary", "subject": "New SFBB diary download (UK)",
@@ -126,8 +140,7 @@ CFG = {
     "crumb": "SFBB diary 2027",
     "h1": "SFBB diary 2027",
     "lede": "The Safer Food, Better Business diary with every date filled in: a page for each week of 2027 and a review after every fourth week. Print it, write your name on the cover and start.",
-    "hero_media": '<div class="tp-pair">' + W.sheet_html("/uploads/sfbb-diary-2027-cover.webp", 1240, 1755, "Cover of the SFBB diary 2027 with space for the name and address of the business", True)
-                  + W.sheet_html("/uploads/sfbb-diary-2027-week.webp", 1240, 1755, "A week of the SFBB diary 2027, 4 to 10 January, with opening and closing checks, problems and a signature for each day", True) + "</div>",
+    "hero_media": HERO,
     "button": "Get the 2027 diary",
     "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
@@ -137,7 +150,7 @@ CFG = {
              "Filled-in SFBB diary week from a cafe, with a fridge problem, a rejected delivery and a new starter trained",
              "Blank SFBB 4-weekly review: problems found, what was done, and the twelve safe method checklist questions"],
     "sections": [
-        {"type": "split", "sheet": 2, "h2": "How to fill in the SFBB diary", "blocks": [
+        {"type": "split", "media": FILLED_WEEK, "shape": "tp-portrait", "h2": "How to fill in the SFBB diary", "blocks": [
             ("ol", ["Print the whole year, 67 A4 pages, or a month at a time, and keep it with your SFBB pack.",
                     "Each day, tick when the opening checks and the closing checks are done.",
                     "If anything goes wrong or changes, write what happened and what you did about it.",
@@ -153,11 +166,11 @@ CFG = {
                    ("Every 4 weeks", ["A walk round the kitchen", "A look back over four weeks of entries",
                                       "Anything serious, or the same thing three times: find out why",
                                       "Twelve checklist questions, from allergens to probe calibration"])]},
-        {"type": "split", "sheet": 3, "h2": "The 4-weekly review", "blocks": [
+        {"type": "split", "media": REVIEW, "shape": "tp-portrait", "h2": "The 4-weekly review", "blocks": [
             ("p", "Every fourth week, walk round the kitchen and watch whether the safe methods are being followed, then look back over the last four weeks of the diary. If something serious happened, or the same thing went wrong three times or more, note it, find out why and write down what you did."),
             ("p", "The review has to be filled in even when nothing went wrong. The checklist asks about allergen information after menu changes, new suppliers, the cleaning schedule, training, food complaints, probe calibration and your extra and &lsquo;prove it&rsquo; checks.")]},
         {"type": "split", "sheet": 1, "h2": "Need a week without dates?", "blocks": [
-            ("p", 'Starting part-way through a week, or a page got wet? Print <a href="/blueroll-sfbb-diary-template.pdf">the undated sheets</a>: a blank week, the filled-in example above and the 4-weekly review.')]},
+            ("p", 'Starting part-way through a week, or a page got wet? Print <a href="/blueroll-sfbb-diary-template.pdf">the undated sheets</a>: a blank week, a filled-in example and the 4-weekly review.')]},
         {"type": "cards", "cols": "tp-c4", "h2": "What an inspector looks for in the diary", "intro": [
             ("p", "A diary counts towards the confidence in management score of your food hygiene rating.")],
          "cards": [(None, "No gaps", "A signature for every day you were open, not a week filled in on Friday.", True),

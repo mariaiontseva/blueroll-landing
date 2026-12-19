@@ -6,6 +6,7 @@ band of the single sheets: a cafe prints 67 pages of this. Bank holidays: gov.uk
 Wales, read 19.12.2026. Run from the repo root:
 
     python3 _build/build_sfbb_diary_2027.py OUT.pdf ["Business name" ["Address"]]
+    python3 _build/build_sfbb_diary_2027.py --pictures      uploads/sfbb-diary-2027-*.webp for sfbb-diary-template.html
 """
 import base64
 import datetime as dt
@@ -81,7 +82,19 @@ def cover(biz, address):
             f'<div class="who">{who}{P.fields(("Manager", ""), ("Phone", ""))}</div></section>')
 
 
-def week(n, total, monday, biz):
+# The second filled-in week, for the pictures on the page only; the first one is S.FILLED.
+NEXT = [
+    (S.TICK, S.TICK, "New door seal fitted on fridge 2. It held 3&deg;C all day.", "Priya K", "S Reid"),
+    (S.TICK, S.TICK, "No problems.", "Sam R", "S Reid"),
+    (S.TICK, S.TICK, "Soup at 58&deg;C at 1pm. Reheated to 78&deg;C, hot hold turned up, 66&deg;C at 2pm.", "Tom A", "S Reid"),
+    (S.TICK, S.TICK, "Sesame added to the salad dressing. Allergen chart updated and the team told.", "Priya K", "S Reid"),
+    (S.TICK, S.TICK, "No problems.", "Sam R", "S Reid"),
+    (S.TICK, S.TICK, "Delivery 40 minutes late. Milk at 4&deg;C, accepted.", "Sam R", "S Reid"),
+    ("", "", "Closed.", "", ""),
+]
+
+
+def week(n, total, monday, biz, filled=None, extra=""):
     th = ('<tr><th style="width:17%">Day</th><th class="c v" style="width:9%">Opening checks</th>'
           '<th class="c v" style="width:9%">Closing checks</th><th class="v">Any problems or changes: what did you do?</th>'
           '<th class="v" style="width:12.5%">Name</th><th class="v" style="width:13%">Signed (manager)</th></tr>')
@@ -90,12 +103,13 @@ def week(n, total, monday, biz):
         day = monday + dt.timedelta(i)
         hol = HOLIDAYS.get(day.isoformat())
         rows += (f'<tr class="w"><td class="day"><b>{name}</b><span>{d(day)}</span><em>{hol or "&nbsp;"}</em></td>'
-                 '<td class="cell v"></td><td class="cell v"></td><td class="say v"></td><td class="v"></td><td class="v"></td></tr>')
+                 '<td class="cell v">{}</td><td class="cell v">{}</td><td class="say v">{}</td><td class="hand v">{}</td><td class="hand v">{}</td></tr>'
+                 .format(*(filled[i] if filled else [""] * 5)))
     statement = ('<p class="statement"><b>By signing each day the manager confirms:</b> our safe methods were followed '
                  'and effectively supervised today.</p>')
     return P.page(top(biz), f'<h1 class="week">{span(monday, monday + dt.timedelta(6))}</h1>',
                   P.grow(f'<table><thead>{th}</thead><tbody>{rows}</tbody></table>'), statement,
-                  P.write("Extra checks this week", 2), foot(f"Week {n} of {total}"))
+                  P.write("Extra checks this week", 2, *([extra] if extra else [])), foot(f"Week {n} of {total}"))
 
 
 def review(n, a, b, biz):
@@ -121,5 +135,36 @@ def build(out, biz="", address=""):
     return len(pages)
 
 
+def pictures():
+    """Two weeks in pen over their empty pages (the ink is a layer of its own, the page writes it in), and the review."""
+    import tempfile
+    from pdf2image import convert_from_path
+    from PIL import Image, ImageChops
+    biz, mondays = "St James's Cafe", (dt.date(2027, 1, 4), dt.date(2027, 1, 11))
+    inks = ((S.FILLED, "Deep clean behind the fryer and hood filters, Fri - Priya K. Pest check inside and out, no signs, Sat - Sam R."),
+            (NEXT, "Ice machine emptied and cleaned, Tue - Tom A. Probe in boiling water: 99.6&deg;C, Thu - Priya K."))
+    pages = [cover("", "")]
+    for i, (m, (rows, extra)) in enumerate(zip(mondays, inks), 2):
+        pen = week(i, 53, m, biz, rows, extra)
+        pages += [pen.replace('class="page', 'class="noink page', 1), pen]  # the same page without the ink: rows stay put
+    pages.append(review(1, dt.date(2026, 12, 28), dt.date(2027, 1, 24), ""))
+    with tempfile.TemporaryDirectory() as tmp:
+        pdf = Path(tmp) / "p.pdf"
+        P.render(pages, "A4", "210mm", "297mm", pdf, "pictures",
+                 extra_css=CSS + ".noink .hand, .noink .say, .noink .cell { color: transparent !important; }")
+        im = [x.convert("RGB").resize((1240, 1754), Image.LANCZOS) for x in convert_from_path(str(pdf), 200)]
+    up = Path(__file__).resolve().parent.parent / "uploads"
+    save = lambda x, name: x.save(up / f"sfbb-diary-2027-{name}.webp", quality=84, method=6)  # noqa: E731
+    save(im[0], "cover"), save(im[5], "review"), save(im[2], "filled")
+    for k, name in ((1, "week-a"), (3, "week-b")):
+        save(im[k], name)
+        gap = ImageChops.difference(im[k], im[k + 1]).getchannel("R").point(lambda v: 0 if v < 12 else min(255, int(v * 1.13)))
+        ink = Image.new("RGBA", im[k].size, (29, 58, 138, 0))
+        ink.putalpha(gap)
+        save(ink, name + "-ink")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--pictures"]:
+        sys.exit(pictures())
     print(build(*sys.argv[1:4]), "pages")
