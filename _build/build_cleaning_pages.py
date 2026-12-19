@@ -460,6 +460,8 @@ def build_head(cfg):
         alternates = (f'\n<link rel="alternate" hreflang="en-GB" href="{uk}">'
                       f'\n<link rel="alternate" hreflang="en-US" href="{us}">'
                       f'\n<link rel="alternate" hreflang="x-default" href="{uk}">')
+    # a page with a first screen of its own brings its styles and scripts (sfbb-diary-template)
+    own = (f"\n<style>{cfg['css']}</style>" if cfg.get("css") else "") + "".join(f'\n<script src="{s}" defer></script>' for s in cfg.get("scripts", []))
     return f"""<!DOCTYPE html>
 <html lang="{cfg['lang']}">
 <head>
@@ -474,18 +476,18 @@ def build_head(cfg):
 <meta property="og:url" content="{cfg['url']}">
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{img}">
+<meta property="og:image" content="{cfg.get('og', img)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{img}">
+<meta name="twitter:image" content="{cfg.get('og', img)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 {ld}
 {BASE_CSS}
 <link rel="stylesheet" href="/site-footer.css?v=20260813">
-{TEMPLATE_CSS}
+{TEMPLATE_CSS}{own}
 <link rel="stylesheet" href="/site-header-v3.css?v=20261213a">
 <script src="/site-header-v3.js?v=20261130c" defer></script>
 </head>
@@ -512,20 +514,22 @@ def build_body(cfg):
           <a href="/haccp-checklists.html" style="font-size: 12.5px; font-weight: 700;">See how, 2 min tour &rarr;</a>
         </div>
       </div>"""
+    scene = cfg.get("hero_scene")  # a picture across the whole first screen, the words on top of it
+    band, unband = (f'<div class="tp-top">\n{scene}\n', "\n</div>") if scene else ("", "")
     return f"""
 <div style="max-width: 1160px; margin: 22px auto 0; padding: 0 24px; font-size: 12.5px; color: #8a9099;"><a href="/">Blueroll</a> <span style="color: #c6cad0;">›</span> <a href="/tools.html">Free Tools</a> <span style="color: #c6cad0;">›</span> <span style="color: #5c626b; font-weight: 600;">{cfg['crumb']}</span></div>
 
 <!-- hero -->
-<div class="tp-hero">
-  <div>
+{band}<div class="tp-hero">
+  <div{' class="tp-copy"' if scene else ''}>
     <h1>{cfg['h1']}</h1>
     <p class="tp-lede">{cfg['lede']}</p>
     <div class="tp-cta">
       {gate('hero', cfg['button'], cfg['note'], offer=offer)}{bridge}
     </div>
   </div>
-  {sheet(cfg.get("hero_sheet", 1), eager=True)}
-</div>
+  {"" if scene else sheet(cfg.get("hero_sheet", 1), eager=True)}
+</div>{unband}
 {bands}
 {faq_html(cfg['faq'], white)}
 {end_html(cfg['end_h2'], gate('bottom', cfg['button'], cfg['note'], 'center', offer=offer), cfg['sources'], not white)}"""

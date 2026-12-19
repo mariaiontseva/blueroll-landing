@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """SFBB diary template (UK): the PDF, its previews and the landing page.
 
-    blueroll-sfbb-diary-template.pdf      A4: a week of the diary, a filled-in week, the 4-weekly review
+    blueroll-sfbb-diary-2027.pdf          the year the page offers: build_sfbb_diary_2027.py, dated, 67 pages
+    uploads/sfbb-diary-2027/*              the year laid out, for the first screen
+    uploads/sfbb-diary-2027-*.webp         a filled-in week and a review, for the sections
+    blueroll-sfbb-diary-template.pdf      A4, undated: a week of the diary, a filled-in week, the 4-weekly review
     uploads/sfbb-diary-uk-page-N.png       previews
     sfbb-diary-template.html               source haccp-template:sfbb-diary:<placement> (gets the drip)
 
@@ -21,6 +24,7 @@ import build_cleaning_pages as W  # noqa: E402
 E = P.E
 NAME = "SFBB diary template"
 PDF = "blueroll-sfbb-diary-template.pdf"
+YEAR_PDF = "blueroll-sfbb-diary-2027.pdf"
 STEM = "sfbb-diary-uk-page"
 URL = "https://blueroll.app/sfbb-diary-template.html"
 
@@ -113,17 +117,56 @@ def build_pdf():
     P.previews(out, STEM)
 
 
+FILLED_WEEK = W.sheet_html("/uploads/sfbb-diary-2027-filled.webp", 1240, 1754, "Filled-in week of the SFBB diary 2027 from a cafe, with a fridge problem, a rejected delivery and a new starter trained")
+REVIEW = W.sheet_html("/uploads/sfbb-diary-2027-review.webp", 1240, 1754, "4-weekly review from the SFBB diary 2027: problems found, what was done, and the twelve safe method checklist questions")
+
+# The first screen. The finished picture is shown to everybody; with motion allowed the script lays the year out
+# leaf by leaf and writes the first week in.
+HERO_CSS = """
+/* First screen: the whole year laid out in one curve (pictures and script: blueroll-engravings, gen/diary-year). */
+body:has(.tp-top) { background: #f0f7fa; }
+.tp-top { position: relative; overflow: hidden; background: #d9ecf5; }
+.tp-top .tp-hero { position: relative; display: block; margin-top: 0; padding-top: 0; padding-bottom: 0; }
+.tp-copy { position: relative; box-sizing: border-box; min-height: 744px; max-width: 480px; padding: 192px 0 72px; display: flex; flex-direction: column; justify-content: center; }
+.tp-top .tp-hero h1 { font-size: 84px; line-height: .94; letter-spacing: -.05em; margin-left: -4px; }
+.tp-top .tp-lede { max-width: 440px; color: #23272d; margin-top: 24px; }
+.tp-top .g-form div[style*="8a9099"] { color: #46525c !important; }
+.tp-top .tp-cta { width: 100%; max-width: 440px; }
+.tp-scene { position: absolute; left: 50%; top: 0; width: max(2400px, 100vw); aspect-ratio: 2400 / 760; transform: translateX(-50%); }
+.tp-scene .f, .tp-scene .g, .tp-scene canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.tp-scene.wait .f { visibility: hidden; }
+@media (min-width: 961px) and (max-width: 1199px) {
+  .tp-scene { margin-left: 60px; }
+}
+@media (max-width: 960px) {
+  .tp-copy { min-height: 0; max-width: 560px; padding: 56px 0 720px; }
+  .tp-top .tp-hero h1 { font-size: 76px; }
+  .tp-scene { top: auto; bottom: 0; width: max(640px, 100vw); aspect-ratio: 1600 / 2250; -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
+}
+@media (max-width: 600px) {
+  .tp-copy { padding: 36px 0 536px; }
+  .tp-top .tp-hero h1 { font-size: clamp(52px, 17.4vw, 72px); margin-left: -3px; }
+  .tp-top .tp-lede { font-size: 17px; line-height: 1.5; margin-top: 18px; }
+  .tp-top .tp-cta { margin-top: 24px; max-width: none; }
+  .tp-top .g-open { max-width: none !important; }
+}
+"""
+HERO_SCENE = """<div class="tp-scene"><picture><source media="(max-width: 960px)" type="image/avif" srcset="/uploads/sfbb-diary-2027/year-m.avif"><source media="(max-width: 960px)" srcset="/uploads/sfbb-diary-2027/year-m.webp"><source type="image/avif" srcset="/uploads/sfbb-diary-2027/year.avif, /uploads/sfbb-diary-2027/year@2x.avif 2x"><img class="f" src="/uploads/sfbb-diary-2027/year.webp" alt="The weeks of the SFBB diary 2027 laid out in order as one long curve of A4 pages, the first one, 4 to 10 January, filled in by hand" fetchpriority="high"></picture><script>(function(s){if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;var i=new Image();s.classList.add('wait');i.className='g';i.alt='';i.src='/uploads/sfbb-diary-2027/year-'+(matchMedia('(max-width: 960px)').matches?'m-start':devicePixelRatio>1?'start@2x':'start')+'.avif';s.appendChild(i)})(document.currentScript.parentNode)</script></div>"""
+
+
 CFG = {
     "file": "sfbb-diary-template.html", "url": URL, "lang": "en-GB", "hreflang": False,
     "slug": "sfbb-diary", "source": "haccp-template:sfbb-diary", "subject": "New SFBB diary download (UK)",
-    "pdf": PDF, "img": STEM,
-    "title": "SFBB Diary Template: Free Printable PDF | Blueroll",
-    "desc": "Free SFBB diary template: a week of the Safer Food Better Business diary on one A4 page, a filled-in example and the 4-weekly review with the FSA's checklist.",
-    "doc_name": "SFBB diary template (UK)",
-    "crumb": "SFBB diary template",
-    "h1": "SFBB diary template",
-    "lede": "A week of the Safer Food, Better Business diary on one A4 page, with a filled-in example and the 4-weekly review, ready to print.",
-    "button": "Get the free diary",
+    "pdf": YEAR_PDF, "img": STEM,
+    "title": "SFBB Diary 2027: Free Printable Template (PDF) | Blueroll",
+    "desc": "Free SFBB diary for 2027 to print: a dated A4 page for every week of the Safer Food Better Business diary and a 4-weekly review after every fourth week.",
+    "doc_name": "SFBB diary 2027 (UK)",
+    "crumb": "SFBB diary 2027",
+    "h1": "SFBB diary <br>2027",
+    "lede": "The Safer Food, Better Business diary with every date filled in: a page for each week of 2027 and a review after every fourth week. Print it, write your name on the cover and start.",
+    "hero_scene": HERO_SCENE, "css": HERO_CSS, "scripts": ["/assets/sfbb-diary-year.js"],
+    "og": "https://blueroll.app/uploads/sfbb-diary-2027/og.jpg",
+    "button": "Get the 2027 diary",
     "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,
     "chip": ("Diary signed &middot; S Reid", "22:05"),
@@ -132,8 +175,8 @@ CFG = {
              "Filled-in SFBB diary week from a cafe, with a fridge problem, a rejected delivery and a new starter trained",
              "Blank SFBB 4-weekly review: problems found, what was done, and the twelve safe method checklist questions"],
     "sections": [
-        {"type": "split", "sheet": 2, "h2": "How to fill in the SFBB diary", "blocks": [
-            ("ol", ["Print one sheet per week and keep it with your SFBB pack.",
+        {"type": "split", "media": FILLED_WEEK, "shape": "tp-portrait", "h2": "How to fill in the SFBB diary", "blocks": [
+            ("ol", ["Print the whole year, 67 A4 pages, or a month at a time, and keep it with your SFBB pack.",
                     "Each day, tick when the opening checks and the closing checks are done.",
                     "If anything goes wrong or changes, write what happened and what you did about it.",
                     "The manager signs the day: safe methods followed and effectively supervised.",
@@ -143,14 +186,16 @@ CFG = {
             ("p", "Three rhythms, all from the Food Standards Agency&rsquo;s own diary pages.")],
          "stops": [("Every day", ["Opening checks done", "Closing checks done", "Problems or changes, and what you did",
                                   "The manager&rsquo;s name and signature"]),
-                   ("Every week", ["Extra checks: deep clean, maintenance, dishwasher, probe check, pest control",
+                   ("Every week", ["Extra checks: deep clean, maintenance, dishwasher, probe check, <a href=\"pest-control-log-template.html\">pest control</a>",
                                    "Written in the diary on the day they are done"]),
                    ("Every 4 weeks", ["A walk round the kitchen", "A look back over four weeks of entries",
                                       "Anything serious, or the same thing three times: find out why",
                                       "Twelve checklist questions, from allergens to probe calibration"])]},
-        {"type": "split", "sheet": 3, "h2": "The 4-weekly review", "blocks": [
+        {"type": "split", "media": REVIEW, "shape": "tp-portrait", "h2": "The 4-weekly review", "blocks": [
             ("p", "Every fourth week, walk round the kitchen and watch whether the safe methods are being followed, then look back over the last four weeks of the diary. If something serious happened, or the same thing went wrong three times or more, note it, find out why and write down what you did."),
             ("p", "The review has to be filled in even when nothing went wrong. The checklist asks about allergen information after menu changes, new suppliers, the cleaning schedule, training, food complaints, probe calibration and your extra and &lsquo;prove it&rsquo; checks.")]},
+        {"type": "split", "sheet": 1, "h2": "Need a week without dates?", "blocks": [
+            ("p", 'Starting part-way through a week, or a page got wet? Print <a href="/blueroll-sfbb-diary-template.pdf">the undated sheets</a>: a blank week, a filled-in example and the 4-weekly review.')]},
         {"type": "cards", "cols": "tp-c4", "h2": "What an inspector looks for in the diary", "intro": [
             ("p", "A diary counts towards the confidence in management score of your food hygiene rating.")],
          "cards": [(None, "No gaps", "A signature for every day you were open, not a week filled in on Friday.", True),
@@ -170,15 +215,17 @@ CFG = {
         ("Can I keep the SFBB diary on a phone instead of paper?",
          'Yes. The FSA gives two options: keep an electronic diary, filling in the diary pages on your device and storing them electronically, or print the diary and fill it in. What matters is that each day is recorded, by whom and when. See <a href="sfbb-app.html">the SFBB app</a>.'),
         ("Where do I get SFBB diary refills?",
-         "The FSA's diary refill pages are free to download and print from its Safer Food, Better Business page, separately from the rest of the pack. This template is the same daily record on one A4 week, with the 4-weekly review on the third sheet."),
+         "The FSA's diary refill pages are free to download and print from its Safer Food, Better Business page, separately from the rest of the pack. This one is the same daily record with the 2027 dates filled in and a 4-weekly review after every fourth week."),
+        ("When does the 2027 diary start and end?",
+         "It starts on Monday 28 December 2026, so the first week of January is complete, and ends on Sunday 2 January 2028: 53 weeks and 13 reviews. The bank holidays marked are those of England and Wales."),
         ("What if the manager is not in?",
          "The manager can hand the diary to a member of staff they have trained to do the checks and sign for the day. That is covered by the training and supervision safe method in the pack."),
         ("Is this template really free?",
-         "Yes. No charge, no account and no watermark. Enter your email, the PDF downloads, and you can print a sheet for every week you need."),
+         "Yes. No charge, no account and no watermark. Enter your email, the PDF downloads, and you can print it as many times as you need."),
     ],
-    "end_h2": "Get the free SFBB diary",
+    "end_h2": "Get the free SFBB diary for 2027",
     "sources": [
-        ("Safer food, better business (SFBB)", "https://www.food.gov.uk/business-guidance/safer-food-better-business", "Food Standards Agency"),
+        ("Safer food, better business (SFBB)", "https://www.gov.uk/government/publications/safer-food-better-business-sfbb/safer-food-better-business-sfbb", "Food Standards Agency"),
         ("Safer food, better business for caterers", "https://www.gov.uk/government/publications/safer-food-better-business-for-caterers", "Food Standards Agency, GOV.UK"),
         ("SFBB diary: introduction", "https://assets.publishing.service.gov.uk/media/69c53d69b66ff902f454429b/sfbb-diary-02-introduction_4.pdf", "Food Standards Agency (PDF)"),
         ("SFBB diary and 4-weekly review", "https://assets.publishing.service.gov.uk/media/69c53f704a06660f085442ab/sfbb-diary-07-diary-and-4-weekly-review-fixed_0.pdf", "Food Standards Agency (PDF)"),
@@ -186,7 +233,7 @@ CFG = {
         ("Food hygiene rating scheme: guidance for businesses", "https://www.gov.uk/government/publications/food-hygiene-rating-scheme-fhrs-guidance-for-businesses/food-hygiene-rating-scheme-fhrs-guidance-for-businesses", "Food Standards Agency, GOV.UK"),
     ],
     "exit_h2": "Take the diary with you",
-    "exit_p": "Three printable sheets: a week of the SFBB diary, a filled-in week and the 4-weekly review, straight to your Downloads.",
+    "exit_p": "Every week of 2027 on its own page, with the 4-weekly reviews, straight to your Downloads.",
 }
 
 
