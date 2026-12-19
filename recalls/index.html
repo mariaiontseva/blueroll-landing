@@ -656,7 +656,7 @@ nav {
     <div class="hero-meta">
       <span id="weekRange">Loading…</span>
       <span class="sep"></span>
-      <span>Source: <a href="https://www.food.gov.uk/news-alerts" target="_blank" rel="noopener">food.gov.uk</a></span>
+      <span>Source: <a href="https://alerts.food.gov.uk/" target="_blank" rel="noopener">alerts.food.gov.uk</a></span>
       <span class="sep"></span>
       <span id="lastUpdated">Auto-updates daily</span>
     </div>
@@ -669,6 +669,17 @@ nav {
     </div>
     <div id="currentWeek" class="recall-list">
       <!-- RECALL_FALLBACK_START -->
+      <a class="recall-card is-allergy" href="https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-56-2026-update-1" target="_blank" rel="noopener">
+        <div class="recall-date"><span class="day">18</span><span class="month">DEC</span></div>
+        <div class="recall-body">
+          <div class="recall-row"><span class="recall-tag tag-allergy">Allergy alert</span><span class="recall-business">Update 1 - Pladis</span></div>
+          <div class="recall-product">Jacob’s Cracker Crisps Sea Salt &amp; Balsamic Vinegar</div>
+          <div class="recall-risk risk-allergy">Allergens: Milk 
+These products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.</div>
+          <div class="recall-action"><strong>What to do:</strong> Anyone with the listed allergy should not consume this product. Return for a full refund.</div>
+          <div class="recall-meta"><span>FSA · FSA-AA-56-2026-update-1</span><span class="recall-meta-cta">Read full notice →</span></div>
+        </div>
+      </a>
       <a class="recall-card is-allergy" href="https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-61-2026" target="_blank" rel="noopener">
         <div class="recall-date"><span class="day">17</span><span class="month">DEC</span></div>
         <div class="recall-body">
@@ -742,17 +753,6 @@ These products contain peanuts making them a possible health risk for anyone wit
 This product contains celery making it a possible health risk for anyone with an allergy to celery.</div>
           <div class="recall-action"><strong>What to do:</strong> Anyone with the listed allergy should not consume this product. Return for a full refund.</div>
           <div class="recall-meta"><span>FSA · FSA-AA-59-2026</span><span class="recall-meta-cta">Read full notice →</span></div>
-        </div>
-      </a>
-      <a class="recall-card is-allergy" href="https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-57-2026" target="_blank" rel="noopener">
-        <div class="recall-date"><span class="day">08</span><span class="month">DEC</span></div>
-        <div class="recall-body">
-          <div class="recall-row"><span class="recall-tag tag-allergy">Allergy alert</span><span class="recall-business">Cloudwater Brew Co</span></div>
-          <div class="recall-product">Fresh AF IPA</div>
-          <div class="recall-risk risk-allergy">Wheat (gluten)
-These products contain wheat (gluten) making it a possible health risk for anyone with an allergy or intolerance to wheat or gluten, or with coeliac disease.</div>
-          <div class="recall-action"><strong>What to do:</strong> Anyone with the listed allergy should not consume this product. Return for a full refund.</div>
-          <div class="recall-meta"><span>FSA · FSA-AA-57-2026</span><span class="recall-meta-cta">Read full notice →</span></div>
         </div>
       </a>
       <!-- RECALL_FALLBACK_END -->
@@ -941,7 +941,7 @@ function renderCard(item) {
   const business = businessName(item);
   const reason = shortReason(item);
   const pack = packBatch(item);
-  const url = item.alertURL || `https://www.food.gov.uk/news-alerts/alert/${(item.notation||'').toLowerCase()}`;
+  const url = (item.alertURL || `https://alerts.food.gov.uk/news-alerts/alert/${(item.notation||'').toLowerCase()}`).replace('//www.food.gov.uk/', '//alerts.food.gov.uk/');
 
   return `
     <a class="recall-card ${cls.cardCls}" href="${url}" target="_blank" rel="noopener">
@@ -1078,7 +1078,7 @@ async function load() {
     document.getElementById('currentWeek').innerHTML = `
       <div class="empty-state">
         <h3>Couldn't reach the FSA right now.</h3>
-        <p>Try refreshing in a moment, or check <a href="https://www.food.gov.uk/news-alerts" target="_blank" rel="noopener" style="color:var(--green);">food.gov.uk/news-alerts</a> directly.</p>
+        <p>Try refreshing in a moment, or check <a href="https://alerts.food.gov.uk/" target="_blank" rel="noopener" style="color:var(--green);">alerts.food.gov.uk</a> directly.</p>
       </div>`;
     document.getElementById('archive').innerHTML = '';
     console.error(err);

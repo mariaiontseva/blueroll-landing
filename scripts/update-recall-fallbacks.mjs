@@ -53,7 +53,7 @@ function renderUk(item) {
   const type = ukType(item);
   const business = ukBusiness(item);
   const pack = ukPack(item);
-  const url = item.alertURL || `https://www.food.gov.uk/news-alerts/alert/${String(item.notation || '').toLowerCase()}`;
+  const url = (item.alertURL || `https://alerts.food.gov.uk/news-alerts/alert/${String(item.notation || '').toLowerCase()}`).replace('//www.food.gov.uk/', '//alerts.food.gov.uk/');
   const action = type.allergy ? 'Anyone with the listed allergy should not consume this product. Return for a full refund.' : 'Stop selling. Check your stock, remove affected products, and document the action.';
   return `      <a class="recall-card ${type.card}" href="${escapeHtml(url)}" target="_blank" rel="noopener">
         <div class="recall-date"><span class="day">${date.toLocaleDateString('en-GB',{day:'2-digit'})}</span><span class="month">${date.toLocaleDateString('en-GB',{month:'short'}).toUpperCase()}</span></div>

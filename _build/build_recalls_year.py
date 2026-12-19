@@ -89,7 +89,8 @@ def build():
     assert k + sum(rest.values()) == n and 2 * k > n
     top = by.most_common(5)
     notes = {x["notation"]: x for x in items}
-    link = lambda x: E(x.get("alertURL") or f"https://www.food.gov.uk/news-alerts/alert/{x['notation'].lower()}")
+    # Notices before the FSA moved still carry www.food.gov.uk in the feed, which is now "archived"
+    link = lambda x: E((x.get("alertURL") or f"https://alerts.food.gov.uk/news-alerts/alert/{x['notation'].lower()}").replace("//www.food.gov.uk/", "//alerts.food.gov.uk/"))
 
     def card(kind, tag, head, detail, x):
         return (f'    <div class="recall-card">\n      <span class="recall-tag tag-{kind}">{tag}</span>\n      <div class="recall-content">\n'
