@@ -2,7 +2,8 @@
 """SFBB diary template (UK): the PDF, its previews and the landing page.
 
     blueroll-sfbb-diary-2027.pdf          the year the page offers: build_sfbb_diary_2027.py, dated, 67 pages
-    uploads/sfbb-diary-2027-*.webp         its cover and a week, for the first screen
+    uploads/sfbb-diary-2027/*              the year laid out, for the first screen
+    uploads/sfbb-diary-2027-*.webp         a filled-in week and a review, for the sections
     blueroll-sfbb-diary-template.pdf      A4, undated: a week of the diary, a filled-in week, the 4-weekly review
     uploads/sfbb-diary-uk-page-N.png       previews
     sfbb-diary-template.html               source haccp-template:sfbb-diary:<placement> (gets the drip)
@@ -116,18 +117,41 @@ def build_pdf():
     P.previews(out, STEM)
 
 
-def pic(name, alt="", extra=""):
-    return f'<img src="/uploads/sfbb-diary-2027-{name}.webp" width="1240" height="1754" alt="{alt}"{extra}>'
-
-
 FILLED_WEEK = W.sheet_html("/uploads/sfbb-diary-2027-filled.webp", 1240, 1754, "Filled-in week of the SFBB diary 2027 from a cafe, with a fridge problem, a rejected delivery and a new starter trained")
 REVIEW = W.sheet_html("/uploads/sfbb-diary-2027-review.webp", 1240, 1754, "4-weekly review from the SFBB diary 2027: problems found, what was done, and the twelve safe method checklist questions")
 
-# The cover and a pad of weeks: the pen fills the top one in, the leaf turns, the next week is filled in and stays.
-HERO = ('<div class="tp-diary"><div class="cover">' + pic("cover", "Cover of the SFBB diary 2027", ' fetchpriority="high"') + '</div><div class="pad">'
-        '<div class="leaf">' + pic("week-b", "", ' aria-hidden="true"') + '<div class="pen">' + pic("week-b-ink", "", ' aria-hidden="true"') + '</div></div>'
-        '<div class="leaf">' + pic("week-a", "A week of the SFBB diary 2027, filled in by a cafe: 4 to 10 January", ' fetchpriority="high"')
-        + '<div class="pen">' + pic("week-a-ink", "", ' aria-hidden="true"') + '</div></div></div></div>')
+# The first screen. The finished picture is shown to everybody; with motion allowed the script lays the year out
+# leaf by leaf and writes the first week in.
+HERO_CSS = """
+/* First screen: the whole year laid out in one curve (pictures and script: blueroll-engravings, gen/diary-year). */
+body:has(.tp-top) { background: #f0f7fa; }
+.tp-top { position: relative; overflow: hidden; background: #d9ecf5; }
+.tp-top .tp-hero { position: relative; display: block; margin-top: 0; padding-top: 0; padding-bottom: 0; }
+.tp-copy { position: relative; box-sizing: border-box; min-height: 744px; max-width: 480px; padding: 192px 0 72px; display: flex; flex-direction: column; justify-content: center; }
+.tp-top .tp-hero h1 { font-size: 84px; line-height: .94; letter-spacing: -.05em; margin-left: -4px; }
+.tp-top .tp-lede { max-width: 440px; color: #23272d; margin-top: 24px; }
+.tp-top .g-form div[style*="8a9099"] { color: #46525c !important; }
+.tp-top .tp-cta { width: 100%; max-width: 440px; }
+.tp-scene { position: absolute; left: 50%; top: 0; width: max(2400px, 100vw); aspect-ratio: 2400 / 760; transform: translateX(-50%); }
+.tp-scene .f, .tp-scene .g, .tp-scene canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.tp-scene.wait .f { visibility: hidden; }
+@media (min-width: 961px) and (max-width: 1199px) {
+  .tp-scene { margin-left: 60px; }
+}
+@media (max-width: 960px) {
+  .tp-copy { min-height: 0; max-width: 560px; padding: 56px 0 720px; }
+  .tp-top .tp-hero h1 { font-size: 76px; }
+  .tp-scene { top: auto; bottom: 0; width: max(640px, 100vw); aspect-ratio: 1600 / 2250; -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
+}
+@media (max-width: 600px) {
+  .tp-copy { padding: 36px 0 536px; }
+  .tp-top .tp-hero h1 { font-size: clamp(52px, 17.4vw, 72px); margin-left: -3px; }
+  .tp-top .tp-lede { font-size: 17px; line-height: 1.5; margin-top: 18px; }
+  .tp-top .tp-cta { margin-top: 24px; max-width: none; }
+  .tp-top .g-open { max-width: none !important; }
+}
+"""
+HERO_SCENE = """<div class="tp-scene"><picture><source media="(max-width: 960px)" type="image/avif" srcset="/uploads/sfbb-diary-2027/year-m.avif"><source media="(max-width: 960px)" srcset="/uploads/sfbb-diary-2027/year-m.webp"><source type="image/avif" srcset="/uploads/sfbb-diary-2027/year.avif, /uploads/sfbb-diary-2027/year@2x.avif 2x"><img class="f" src="/uploads/sfbb-diary-2027/year.webp" alt="The weeks of the SFBB diary 2027 laid out in order as one long curve of A4 pages, the first one, 4 to 10 January, filled in by hand" fetchpriority="high"></picture><script>(function(s){if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;var i=new Image();s.classList.add('wait');i.className='g';i.alt='';i.src='/uploads/sfbb-diary-2027/year-'+(matchMedia('(max-width: 960px)').matches?'m-start':devicePixelRatio>1?'start@2x':'start')+'.avif';s.appendChild(i)})(document.currentScript.parentNode)</script></div>"""
 
 
 CFG = {
@@ -138,9 +162,10 @@ CFG = {
     "desc": "Free SFBB diary for 2027 to print: a dated A4 page for every week of the Safer Food Better Business diary and a 4-weekly review after every fourth week.",
     "doc_name": "SFBB diary 2027 (UK)",
     "crumb": "SFBB diary 2027",
-    "h1": "SFBB diary 2027",
+    "h1": "SFBB diary <br>2027",
     "lede": "The Safer Food, Better Business diary with every date filled in: a page for each week of 2027 and a review after every fourth week. Print it, write your name on the cover and start.",
-    "hero_media": HERO,
+    "hero_scene": HERO_SCENE, "css": HERO_CSS, "scripts": ["/assets/sfbb-diary-year.js"],
+    "og": "https://blueroll.app/uploads/sfbb-diary-2027/og.jpg",
     "button": "Get the 2027 diary",
     "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,

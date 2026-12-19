@@ -123,27 +123,6 @@ TEMPLATE_CSS = """<style>
 .tp-hero h1 { font-size: 50px; line-height: 1.06; font-weight: 800; letter-spacing: -0.035em; color: #16181d; margin: 0; text-wrap: balance; }
 .tp-lede { font-size: 18px; line-height: 1.6; color: #41464d; margin: 20px 0 0; max-width: 520px; text-wrap: pretty; }
 .tp-cta { margin-top: 32px; max-width: 460px; }
-/* First screen with the kitchen drawings behind it and a diary that fills itself in (sfbb-diary-template). */
-body:has(.tp-top) { background: #f0f8f3; }
-.tp-top { position: relative; background: #e1f0e7; overflow: hidden; }
-.tp-top::before { content: ""; position: absolute; inset: 0; background: url(/uploads/kitchen-pattern.webp) 50% 0 / 1090px 741px; -webkit-mask-image: radial-gradient(ellipse 470px 300px at calc(50% - 320px) 50%, transparent 62%, #000 100%); mask-image: radial-gradient(ellipse 470px 300px at calc(50% - 320px) 50%, transparent 62%, #000 100%); }
-.tp-top .tp-hero { position: relative; margin-top: 0; padding-top: 72px; padding-bottom: 72px; grid-template-columns: minmax(0, 1fr) minmax(0, 600px); gap: 40px; }
-.tp-top .tp-hero h1 { font-size: 60px; }
-.tp-top .tp-lede { max-width: 460px; }
-.tp-diary { position: relative; aspect-ratio: 600 / 584; perspective: 2200px; }
-.tp-diary img { display: block; width: 100%; height: auto; border-radius: 3px; }
-.tp-diary .cover { position: absolute; left: 1%; top: 2%; width: 53%; transform: rotate(-5deg); box-shadow: 0 1px 2px rgba(16,40,28,.12), 0 24px 44px -24px rgba(16,40,28,.45); }
-.tp-diary .pad { position: absolute; right: 1%; bottom: 1%; width: 62%; transform: rotate(1.5deg); transform-style: preserve-3d; border-radius: 3px; box-shadow: 2px 2px 0 #fff, 3px 3px 0 #c9d8cf, 5px 5px 0 #fff, 6px 6px 0 #c9d8cf, 8px 8px 0 #fff, 9px 9px 0 #c9d8cf, 0 34px 60px -26px rgba(16,40,28,.5); }
-.tp-diary .leaf { position: relative; background: #fff; border-radius: 3px; }
-.tp-diary .leaf + .leaf { position: absolute; inset: 0; transform-origin: 0 50%; backface-visibility: hidden; }
-.tp-diary .pen { position: absolute; inset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .tp-diary .pen { animation: tp-pen 3.6s linear .8s both; }
-  .tp-diary .leaf + .leaf { animation: tp-turn 1.1s cubic-bezier(.5,0,.4,1) 6s both; }
-  .tp-diary .leaf:first-child .pen { animation-delay: 7.2s; }
-}
-@keyframes tp-turn { from { transform: none; box-shadow: none; } 40% { box-shadow: 24px 10px 40px -10px rgba(16,40,28,.28); } to { transform: rotateY(-100deg); visibility: hidden; } }
-@keyframes tp-pen { 0% { clip-path: polygon(0 0, 100% 0, 100% 16.9%, 18% 16.9%, 18% 26.4%, 0 26.4%); } 12.5% { clip-path: polygon(0 0, 100% 0, 100% 16.9%, 100% 16.9%, 100% 26.4%, 0 26.4%); } 12.51% { clip-path: polygon(0 0, 100% 0, 100% 26.4%, 18% 26.4%, 18% 36.0%, 0 36.0%); } 25% { clip-path: polygon(0 0, 100% 0, 100% 26.4%, 100% 26.4%, 100% 36.0%, 0 36.0%); } 25.01% { clip-path: polygon(0 0, 100% 0, 100% 36.0%, 18% 36.0%, 18% 45.5%, 0 45.5%); } 37.5% { clip-path: polygon(0 0, 100% 0, 100% 36.0%, 100% 36.0%, 100% 45.5%, 0 45.5%); } 37.51% { clip-path: polygon(0 0, 100% 0, 100% 45.5%, 18% 45.5%, 18% 55.1%, 0 55.1%); } 50% { clip-path: polygon(0 0, 100% 0, 100% 45.5%, 100% 45.5%, 100% 55.1%, 0 55.1%); } 50.01% { clip-path: polygon(0 0, 100% 0, 100% 55.1%, 18% 55.1%, 18% 64.6%, 0 64.6%); } 62.5% { clip-path: polygon(0 0, 100% 0, 100% 55.1%, 100% 55.1%, 100% 64.6%, 0 64.6%); } 62.51% { clip-path: polygon(0 0, 100% 0, 100% 64.6%, 18% 64.6%, 18% 74.1%, 0 74.1%); } 75% { clip-path: polygon(0 0, 100% 0, 100% 64.6%, 100% 64.6%, 100% 74.1%, 0 74.1%); } 75.01% { clip-path: polygon(0 0, 100% 0, 100% 74.1%, 18% 74.1%, 18% 83.7%, 0 83.7%); } 87.5% { clip-path: polygon(0 0, 100% 0, 100% 74.1%, 100% 74.1%, 100% 83.7%, 0 83.7%); } 87.51% { clip-path: polygon(0 0, 100% 0, 100% 88.5%, 4% 88.5%, 4% 93.0%, 0 93.0%); } 100% { clip-path: polygon(0 0, 100% 0, 100% 88.5%, 100% 88.5%, 100% 93.0%, 0 93.0%); } }
 .tp-sheet { margin: 0; }
 .tp-sheet img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #e7e9ec; border-radius: 4px; box-shadow: 0 24px 48px -28px rgba(16,24,40,.35); }
 .tp-shot { margin: 0; border: 1px solid #e7e9ec; border-radius: 14px; overflow: hidden; background: #f6f7f8; box-shadow: 0 32px 64px -40px rgba(16,24,40,.3); }
@@ -212,10 +191,6 @@ body:has(.tp-top) { background: #f0f8f3; }
 @media (max-width: 960px) {
   .tp-hero, .tp-hero.tp-wide { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-bottom: 72px; }
   .tp-hero h1 { font-size: 40px; }
-  .tp-top .tp-hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 56px; padding-bottom: 64px; }
-  .tp-top .tp-hero h1 { font-size: 48px; }
-  .tp-top::before { -webkit-mask-image: linear-gradient(transparent 300px, #000 460px); mask-image: linear-gradient(transparent 300px, #000 460px); }
-  .tp-diary { width: 100%; max-width: 560px; }
   .tp-sheet { max-width: 520px; }
   .tp-band { padding: 72px 0; }
   .tp-split, .tp-split.tp-portrait, .tp-split.tp-portrait.tp-left { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -230,8 +205,6 @@ body:has(.tp-top) { background: #f0f8f3; }
 @media (max-width: 600px) {
   .tp-hero { margin-top: 16px; padding-bottom: 56px; }
   .tp-hero h1 { font-size: 34px; }
-  .tp-top .tp-hero { margin-top: 0; padding-top: 40px; padding-bottom: 48px; gap: 40px; }
-  .tp-top .tp-hero h1 { font-size: 42px; }
   .tp-lede { font-size: 17px; }
   .tp-cta { margin-top: 26px; }
   .tp-band { padding: 56px 0; }
@@ -487,6 +460,8 @@ def build_head(cfg):
         alternates = (f'\n<link rel="alternate" hreflang="en-GB" href="{uk}">'
                       f'\n<link rel="alternate" hreflang="en-US" href="{us}">'
                       f'\n<link rel="alternate" hreflang="x-default" href="{uk}">')
+    # a page with a first screen of its own brings its styles and scripts (sfbb-diary-template)
+    own = (f"\n<style>{cfg['css']}</style>" if cfg.get("css") else "") + "".join(f'\n<script src="{s}" defer></script>' for s in cfg.get("scripts", []))
     return f"""<!DOCTYPE html>
 <html lang="{cfg['lang']}">
 <head>
@@ -501,18 +476,18 @@ def build_head(cfg):
 <meta property="og:url" content="{cfg['url']}">
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{img}">
+<meta property="og:image" content="{cfg.get('og', img)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{img}">
+<meta name="twitter:image" content="{cfg.get('og', img)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 {ld}
 {BASE_CSS}
 <link rel="stylesheet" href="/site-footer.css?v=20260813">
-{TEMPLATE_CSS}
+{TEMPLATE_CSS}{own}
 <link rel="stylesheet" href="/site-header-v3.css?v=20261213a">
 <script src="/site-header-v3.js?v=20261130c" defer></script>
 </head>
@@ -539,20 +514,21 @@ def build_body(cfg):
           <a href="/haccp-checklists.html" style="font-size: 12.5px; font-weight: 700;">See how, 2 min tour &rarr;</a>
         </div>
       </div>"""
-    band, unband = ('<div class="tp-top">\n', "\n</div>") if cfg.get("hero_media") else ("", "")
+    scene = cfg.get("hero_scene")  # a picture across the whole first screen, the words on top of it
+    band, unband = (f'<div class="tp-top">\n{scene}\n', "\n</div>") if scene else ("", "")
     return f"""
 <div style="max-width: 1160px; margin: 22px auto 0; padding: 0 24px; font-size: 12.5px; color: #8a9099;"><a href="/">Blueroll</a> <span style="color: #c6cad0;">›</span> <a href="/tools.html">Free Tools</a> <span style="color: #c6cad0;">›</span> <span style="color: #5c626b; font-weight: 600;">{cfg['crumb']}</span></div>
 
 <!-- hero -->
 {band}<div class="tp-hero">
-  <div>
+  <div{' class="tp-copy"' if scene else ''}>
     <h1>{cfg['h1']}</h1>
     <p class="tp-lede">{cfg['lede']}</p>
     <div class="tp-cta">
       {gate('hero', cfg['button'], cfg['note'], offer=offer)}{bridge}
     </div>
   </div>
-  {cfg.get("hero_media") or sheet(cfg.get("hero_sheet", 1), eager=True)}
+  {"" if scene else sheet(cfg.get("hero_sheet", 1), eager=True)}
 </div>{unband}
 {bands}
 {faq_html(cfg['faq'], white)}
