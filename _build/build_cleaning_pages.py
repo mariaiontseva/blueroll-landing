@@ -124,6 +124,10 @@ TEMPLATE_CSS = """<style>
 .tp-lede { font-size: 18px; line-height: 1.6; color: #41464d; margin: 20px 0 0; max-width: 520px; text-wrap: pretty; }
 .tp-cta { margin-top: 32px; max-width: 460px; }
 .tp-sheet { margin: 0; }
+.tp-pair { position: relative; padding-bottom: 9%; }
+@media (min-width: 1100px) { .tp-pair { margin-left: -60px; } }
+.tp-pair .tp-sheet { width: 59%; transform: rotate(-3deg); }
+.tp-pair .tp-sheet + .tp-sheet { position: absolute; right: 0; bottom: 0; width: 59%; transform: rotate(2deg); }
 .tp-sheet img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #e7e9ec; border-radius: 4px; box-shadow: 0 24px 48px -28px rgba(16,24,40,.35); }
 .tp-shot { margin: 0; border: 1px solid #e7e9ec; border-radius: 14px; overflow: hidden; background: #f6f7f8; box-shadow: 0 32px 64px -40px rgba(16,24,40,.3); }
 .tp-shot img { display: block; width: 100%; height: auto; }
@@ -192,6 +196,7 @@ TEMPLATE_CSS = """<style>
   .tp-hero, .tp-hero.tp-wide { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-bottom: 72px; }
   .tp-hero h1 { font-size: 40px; }
   .tp-sheet { max-width: 520px; }
+  .tp-pair { max-width: 460px; }
   .tp-band { padding: 72px 0; }
   .tp-split, .tp-split.tp-portrait, .tp-split.tp-portrait.tp-left { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .tp-split.tp-left .tp-media { order: 0; }
@@ -524,7 +529,7 @@ def build_body(cfg):
       {gate('hero', cfg['button'], cfg['note'], offer=offer)}{bridge}
     </div>
   </div>
-  {sheet(cfg.get("hero_sheet", 1), eager=True)}
+  {cfg.get("hero_media") or sheet(cfg.get("hero_sheet", 1), eager=True)}
 </div>
 {bands}
 {faq_html(cfg['faq'], white)}
