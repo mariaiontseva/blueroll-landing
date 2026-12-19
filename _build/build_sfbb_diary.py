@@ -165,7 +165,6 @@ CFG = {
     "h1": "SFBB diary <br>2027",
     "lede": "The Safer Food, Better Business diary with every date filled in: a page for each week of 2027 and a review after every fourth week. Print it, write your name on the cover and start.",
     "hero_scene": HERO_SCENE, "css": HERO_CSS, "scripts": ["/assets/sfbb-diary-year.js"],
-    "og": "https://blueroll.app/uploads/sfbb-diary-2027/og.jpg",
     "button": "Get the 2027 diary",
     "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
     "offer": True,

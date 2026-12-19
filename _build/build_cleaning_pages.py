@@ -476,11 +476,11 @@ def build_head(cfg):
 <meta property="og:url" content="{cfg['url']}">
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{cfg.get('og', img)}">
+<meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{cfg.get('og', img)}">
+<meta name="twitter:image" content="{img}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
