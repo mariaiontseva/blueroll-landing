@@ -19,7 +19,7 @@ OUT = ROOT / "_build" / "haccp_pack"
 IMG = OUT / "img"
 ENGRAVINGS = Path(os.environ.get("HACCP_ENGRAVINGS") or Path.home() / "Projects" / "blueroll-engravings" / "out" / "haccp")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-EDITION = "December 2026 edition"
+EDITION = "2027 edition"
 CAFE = "St James’s Café"
 E = html.escape
 

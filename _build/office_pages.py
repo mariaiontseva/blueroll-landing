@@ -196,7 +196,7 @@ def patch_haccp():
     c = HACCP
     path = ROOT / "free-haccp-template.html"
     page = retitle(path.read_text(), c["title"], c["desc"])
-    page = page.replace("Free PDF, 22\u00a0pages, December 2026 edition", "Free 22-page PDF with Word and Excel, December 2026 edition")
+    page = page.replace("Free PDF, 22\u00a0pages, December 2026 edition", "Free 22-page PDF with Word and Excel, 2027 edition")
     page = page.replace("Free HACCP Plan Template UK (PDF + Daily Logs)", "Free HACCP plan template")
     page = re.sub(r"\n+<!-- office -->.*?<!-- /office -->\n+", "\n\n", page, flags=re.S)
     band = f"""
