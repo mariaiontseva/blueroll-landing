@@ -37,17 +37,17 @@
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "Restaurant opening checklist — 30 pre-service checks in 12 minutes",
+  "name": "Restaurant opening checklist: 30 pre-service checks in 12 minutes",
   "description": "A practical 12-minute pre-service routine for UK restaurants, cafés and takeaways. Covers temperatures, cleanliness, deliveries, allergens, staff fit-for-work and front-of-house preparation.",
   "totalTime": "PT12M",
-  "estimatedCost": {"@type": "MonetaryAmount", "currency": "GBP", "value": "24.99"},
+  "estimatedCost": {"@type": "MonetaryAmount", "currency": "GBP", "value": "0"},
   "tool": [{"@type": "HowToTool", "name": "Probe thermometer"}, {"@type": "HowToTool", "name": "Smartphone or kitchen iPad"}, {"@type": "HowToTool", "name": "Blueroll account or printed checklist"}],
   "step": [
     {"@type": "HowToStep", "name": "Temperature checks", "text": "Probe every fridge and freezer, record the reading, flag anything over 5°C (fridge) or above -18°C (freezer). Confirm hot-holding equipment is reaching 63°C.", "position": 1},
     {"@type": "HowToStep", "name": "Cleanliness sweep", "text": "Walk the kitchen, prep areas and customer toilets. Check work surfaces are disinfected, floors clear, bins emptied, handwash basins stocked with soap and paper towels.", "position": 2},
     {"@type": "HowToStep", "name": "Stock and delivery acceptance", "text": "Check overnight deliveries: temperature on arrival, packaging integrity, use-by and best-before dates, supplier paperwork. Reject anything that fails.", "position": 3},
     {"@type": "HowToStep", "name": "Allergen and menu accuracy", "text": "Verify the allergen matrix matches the live menu, especially after any recipe or supplier change. Confirm front-of-house team can access the allergen reference.", "position": 4},
-    {"@type": "HowToStep", "name": "Staff fit-for-work check", "text": "Confirm every team member is in clean uniform, free of cuts and infections, and signed in. Anyone unwell sent home before service.", "position": 5},
+    {"@type": "HowToStep", "name": "Staff fit-for-work check", "text": "Confirm every team member is in clean uniform, free of cuts and infections, and signed in. Anyone with diarrhoea or vomiting stays away from food until 48 hours after it stops.", "position": 5},
     {"@type": "HowToStep", "name": "Final sign-off", "text": "Manager signs the opening diary entry: temperatures recorded, deliveries checked, staff present, areas safe. Doors open.", "position": 6}
   ]
 }
@@ -57,11 +57,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "What temperature should a restaurant fridge be at opening?", "acceptedAnswer": {"@type": "Answer", "text": "UK food law requires food refrigerators to be at 8°C or below, but FSA best practice and SFBB target 5°C or below. Freezers should be at -18°C or below. Hot-holding equipment must reach at least 63°C before food goes in. Any fridge above 8°C is a legal failure that needs corrective action before service."}},
-    {"@type": "Question", "name": "Does the EHO check opening checklists during inspections?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Environmental Health Officers will ask to see your daily opening checks as evidence of due diligence under the Food Safety Act 1990. Missing records weigh against you in the Confidence in Management score (0–30, where lower is better), which is one of the three components of your overall hygiene rating."}},
-    {"@type": "Question", "name": "How long should opening checks take?", "acceptedAnswer": {"@type": "Answer", "text": "For a small independent restaurant or café, a well-drilled opening routine takes about 12 minutes from arrival to doors open. Larger operations or multi-zone kitchens may need 20–30 minutes. The key is that the same person does the same checks in the same order every day — consistency beats speed."}},
-    {"@type": "Question", "name": "Can a junior staff member do the opening checks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, provided they've been trained on each step and the manager signs off the diary entry. SFBB explicitly allows trained staff to complete safe methods. What you can't do is delegate the responsibility — the manager remains accountable under the Food Safety Act. Use a checklist app or paper sheet that captures who completed each check and at what time."}},
-    {"@type": "Question", "name": "What happens if a delivery arrives at the wrong temperature?", "acceptedAnswer": {"@type": "Answer", "text": "Reject it. Chilled deliveries must arrive at 8°C or below, frozen at -18°C or below. Note the reading, the rejected items, and contact the supplier. Log the incident — repeated failures from one supplier should trigger a supplier review. Accepting out-of-temp food and serving it is one of the most common reasons restaurants score badly on the Hygienic Food Handling element."}}
+    {"@type": "Question", "name": "What temperature should a restaurant fridge be at opening?", "acceptedAnswer": {"@type": "Answer", "text": "In England, Wales and Northern Ireland chilled food must be kept at 8°C or below. The FSA suggests setting the fridge to 5°C or below. Freezers: -18°C or below. Hot holding: 63°C or above before food goes in. If a fridge is above 8°C, put it right before service."}},
+    {"@type": "Question", "name": "Does the EHO check opening checklists during inspections?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Environmental Health Officers will ask to see your daily opening checks as evidence of due diligence under the Food Safety Act 1990. Missing records weigh against you in the Confidence in Management score (0 to 30, where lower is better), which is one of the three components of your overall hygiene rating."}},
+    {"@type": "Question", "name": "How long should opening checks take?", "acceptedAnswer": {"@type": "Answer", "text": "For a small independent restaurant or café, a well-drilled opening routine takes about 12 minutes from arrival to doors open. Larger operations or multi-zone kitchens may need 20 to 30 minutes. Do the same checks in the same order every day."}},
+    {"@type": "Question", "name": "Can a junior staff member do the opening checks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, provided they've been trained on each step and the manager signs off the diary entry. SFBB explicitly allows trained staff to complete safe methods. What you can't do is delegate the responsibility: that stays with the business. Use a checklist app or paper sheet that captures who completed each check and at what time."}},
+    {"@type": "Question", "name": "What happens if a delivery arrives at the wrong temperature?", "acceptedAnswer": {"@type": "Answer", "text": "Reject it. Chilled deliveries must arrive at 8°C or below, frozen at -18°C or below. Note the reading, the rejected items, and contact the supplier. Log it. If one supplier keeps doing it, look for another."}}
   ]
 }
 </script>
@@ -386,7 +386,7 @@ nav {
 <div class="stats-strip">
   <div class="ss"><div class="ss-num">12 min</div><div class="ss-text">From kitchen door to "doors open"</div></div>
   <div class="ss"><div class="ss-num">30</div><div class="ss-text">Checks across temperatures, cleanliness, staff, deliveries</div></div>
-  <div class="ss"><div class="ss-num">£0</div><div class="ss-text">Printable A4 — no email required for the download</div></div>
+  <div class="ss"><div class="ss-num">£0</div><div class="ss-text">Printable A4, no email required for the download</div></div>
 </div>
 
 <div class="content">
@@ -403,37 +403,34 @@ nav {
 
   <div class="content-section">
     <h2>Why the opening routine matters more than the closing one</h2>
-    <p>Closing checklists get most of the attention because they feel definitive — the day is over, write it down, go home. But the closing checklist mostly catches yesterday's mistakes. The opening checklist catches the things that happened <em>while nobody was in the building</em>: equipment failures overnight, deliveries that arrived warm, pests, leaks, power blips that reset hot-hold temperatures.</p>
+    <p>Closing checklists get most of the attention because they feel definitive: the day is over, write it down, go home. But the closing checklist mostly catches yesterday's mistakes. The opening checklist catches the things that happened <em>while nobody was in the building</em>: equipment failures overnight, deliveries that arrived warm, pests, leaks, power blips that reset hot-hold temperatures.</p>
     <p>Three specific reasons the opening routine is more leveraged than any other process in your week:</p>
 
     <ul class="checklist">
-      <li><strong>It's the moment of highest risk.</strong> An overnight fridge failure means every item inside has been at room temperature for hours. Catching it at 7am means you bin the contents and order replacements. Missing it means serving food that doubled its bacterial load every twenty minutes.</li>
-      <li><strong>It's the only check that EHO can verify on a Monday inspection.</strong> If an officer visits at 10am, your opening checks for that morning are the most recent record of due diligence they can scrutinise. Either they exist, completed and signed off, or they don't — and that distinction is worth one or two whole stars on the FHRS rating.</li>
+      <li><strong>It's the moment of highest risk.</strong> An overnight fridge failure means every item inside has been at room temperature for hours. Catching it at 7am means you bin the contents and order replacements. Missing it means serving food that has been warm all night.</li>
+      <li><strong>It's the freshest record an inspector can look at.</strong> If an officer visits at 10am, your opening checks for that morning are the most recent record of due diligence they can scrutinise. Either they are there, completed and signed off, or they are not.</li>
       <li><strong>It sets the tone for the team.</strong> Staff who arrive into a kitchen where the manager is already mid-routine treat the day differently. They see that food safety is not a checkbox done in a notebook at 11pm. It's the first work of the day.</li>
     </ul>
 
-    <div class="info-box info-amber">
-      <p><strong>FSA stats:</strong> in the FSA's analysis of restaurants rated 0–2, the most-cited specific failure across all three rating areas is "lack of evidence of daily checks." Not "kitchen was dirty." Not "food was unsafe." Lack of evidence. The food might have been fine — but without records, the inspector can't tell.</p>
-    </div>
   </div>
 
   <div class="content-section">
     <h2>The 30 checks, grouped by minute</h2>
     <p>Run them in this order. The order matters: temperatures first because if a fridge is failing you want to know before you walk past it, deliveries after temperatures because you compare the two, allergens last before the team brief because that's the information service relies on.</p>
 
-    <h3>Minutes 0–3 — Temperatures</h3>
+    <h3>Minutes 0 to 3: Temperatures</h3>
     <ol class="checklist">
       <li>Probe each fridge and chilled display. <strong>Target 5°C, legal max 8°C.</strong> Record the reading. <a href="https://help.blueroll.app/temperatures/fridge-above-8-degrees/">What to do if a fridge is above 8°C</a>.</li>
       <li>Probe each freezer. <strong>Target -18°C or below.</strong> Anything warmer than -15°C is a fail.</li>
       <li>Switch on hot-holding equipment if it's off. <strong>Confirm reaches 63°C</strong> before food goes in.</li>
-      <li>Check the dishwasher final-rinse gauge — should reach <strong>82°C</strong> for chemical sanitisation.</li>
-      <li>Check the cold tap at the handwash basin runs cold and the hot reaches at least <strong>40°C</strong>.</li>
+      <li>Check the dishwasher gauge against the number in its manual. Many hot-water machines rinse at <strong>82°C</strong> or hotter. <a href="dishwasher-temperature-log.html">Dishwasher temperature log</a>.</li>
+      <li>Run the taps: hot water at every sink and handwash basin.</li>
     </ol>
-    <p>If any reading fails: don't ignore it. Move the affected food to a working fridge, take it out of service if no spare capacity, log the issue with the time, and call the maintenance contact. The act of <em>logging</em> the issue is what the EHO is looking for — it shows the system noticed and reacted, which is what "due diligence" means in court.</p>
+    <p>If any reading fails: don't ignore it. Move the affected food to a working fridge, take it out of service if no spare capacity, log the issue with the time, and call the maintenance contact. The act of <em>logging</em> the issue is what the EHO is looking for. It shows that you noticed and did something about it.</p>
 
-    <h3>Minutes 3–5 — Cleanliness sweep</h3>
+    <h3>Minutes 3 to 5: Cleanliness sweep</h3>
     <ol class="checklist">
-      <li>Walk the kitchen floor — any spills, bin overflow, things on the floor that shouldn't be?</li>
+      <li>Walk the kitchen floor: any spills, bin overflow, things on the floor that shouldn't be?</li>
       <li>Work surfaces: visibly clean, no overnight residue, no chopping boards left out?</li>
       <li>Bins: emptied and the bags replaced? Lids on?</li>
       <li>Pest sweep: any droppings, smear marks, signs of disturbance to bait stations?</li>
@@ -441,59 +438,59 @@ nav {
       <li>Front-of-house: tables wiped, no dust on the bar shelving (this <em>does</em> get checked).</li>
     </ol>
 
-    <h3>Minutes 5–7 — Deliveries</h3>
+    <h3>Minutes 5 to 7: Deliveries</h3>
     <ol class="checklist">
-      <li>Check the back door — any deliveries left overnight? (Most legitimate suppliers don't, but it happens.)</li>
+      <li>Check the back door: any deliveries left overnight? (Most legitimate suppliers don't, but it happens.)</li>
       <li>For each delivery: <strong>probe temperature at point of acceptance.</strong> Chilled goods 8°C max, frozen -18°C max.</li>
-      <li>Packaging integrity — any damaged, leaking, or thawed packs go back. <a href="https://help.blueroll.app/deliveries-and-suppliers/accept-or-refuse-a-delivery/">When to refuse a delivery</a>.</li>
+      <li>Packaging integrity: any damaged, leaking, or thawed packs go back. <a href="https://help.blueroll.app/deliveries-and-suppliers/accept-or-refuse-a-delivery/">When to refuse a delivery</a>.</li>
       <li>Use-by and best-before dates: anything within 48 hours flagged for priority use today.</li>
-      <li>Supplier paperwork — kept and filed. If the EHO comes Tuesday they want to see Monday's delivery notes.</li>
+      <li>Supplier paperwork kept and filed. If the EHO comes Tuesday they want to see Monday's delivery notes.</li>
     </ol>
 
     <div class="info-box info-red">
       <p><strong><a href="delivery-temperature-record-sheet.html">Delivery temperature</a> is easy to skip, and you cannot check it later.</strong> If the supplier has a chilled van failure, you find out by serving customers food that's been at 12°C for hours. Probe everything. Reject anything out of spec.</p>
     </div>
 
-    <h3>Minutes 7–9 — Allergens and menu accuracy</h3>
+    <h3>Minutes 7 to 9: Allergens and menu accuracy</h3>
     <ol class="checklist">
-      <li>Has anything changed in the menu since the last opening — new specials, swapped suppliers, modified recipes?</li>
+      <li>Has anything changed in the menu since the last opening: new specials, swapped suppliers, modified recipes?</li>
       <li>If yes: confirm the <a href="14-allergens-uk.html">allergen matrix</a> reflects the change. New ingredient = new allergens to tag.</li>
       <li>Confirm front-of-house can pull up the allergen reference in two taps. Walk to a server's station and verify.</li>
       <li>Check the printed menu (or website, or delivery app listing) matches the kitchen reality. Any phantom dishes still listed that you ran out of yesterday?</li>
       <li>For pre-packed-for-direct-sale (PPDS) items: confirm <a href="/natashas-law-2026.html"><strong>Natasha's Law</strong> labels</a> are accurate and legible.</li>
     </ol>
 
-    <h3>Minutes 9–11 — Staff fit-for-work</h3>
+    <h3>Minutes 9 to 11: Staff fit-for-work</h3>
     <ol class="checklist">
       <li>Every team member who's arrived: clean uniform, hair tied back, no jewellery beyond a plain wedding band?</li>
-      <li>Visible cuts, burns, or skin conditions — covered with a blue waterproof plaster?</li>
-      <li>Sickness check: anyone with stomach upset, fever, sore throat, vomiting or diarrhoea in the last 48 hours? <strong>If yes, send home.</strong> This is non-negotiable — Reg (EC) 852/2004 Annex II, Chapter VIII.</li>
+      <li>Visible cuts, burns, or skin conditions: covered with a blue waterproof plaster?</li>
+      <li>Sickness check: has anyone had <strong>diarrhoea or vomiting</strong>? They stay away from open food, normally until 48 hours after the symptoms stop on their own. Stomach pain, nausea, fever, jaundice or an infection of the skin, nose or throat: they tell the manager, who decides before they touch food. <a href="https://help.blueroll.app/food-safety-law/food-handler-illness/">When staff can come back after illness</a>.</li>
       <li>New starter on shift? Confirm they've completed their food safety induction and Level 2 (if applicable).</li>
-      <li>Sign-in sheet completed — who's in the kitchen at what time?</li>
+      <li>Sign-in sheet completed: who's in the kitchen at what time?</li>
     </ol>
 
-    <h3>Minute 11–12 — Sign-off</h3>
+    <h3>Minutes 11 to 12: Sign-off</h3>
     <ol class="checklist">
       <li>Manager signs the diary entry: temperatures recorded, deliveries checked, staff present, areas clean.</li>
       <li>Any corrective actions in progress are noted with the action taken and time.</li>
-      <li>If a check failed and couldn't be resolved before service (e.g. a fridge still warming) — <strong>that section of the menu is taken off</strong>. Decide before doors open, not at table 12 when the customer is mid-order.</li>
+      <li>If a check failed and couldn't be resolved before service (e.g. a fridge still warming), <strong>that section of the menu is taken off</strong>. Decide before doors open, not at table 12 when the customer is mid-order.</li>
     </ol>
 
     <div class="info-box info-green">
-      <p><strong>Total: twelve minutes.</strong> The first time you run it, it'll take twenty. By the second week it's automatic. Most owners we work with do this start-of-shift solo for the first month, then train a deputy who does it on the manager's day off. The opening routine is the most-delegated process in a healthy restaurant — and the most catastrophic one to skip.</p>
+      <p><strong>Total: twelve minutes.</strong> The first time you run it, it'll take twenty. By the second week it's automatic. Do it yourself for the first weeks, then train a deputy who does it on your day off.</p>
     </div>
   </div>
 
   <div class="content-section">
     <h2>Why thirty checks, not five</h2>
     <p>The temptation when reading a list this long is to compress it. "Surely I can just check fridges, check deliveries, check staff. The rest is overkill."</p>
-    <p>It isn't, and the reason is one of the most basic insights from food safety research: <strong>contamination events are almost always multi-causal</strong>. A single bad fridge doesn't cause a sick customer. A bad fridge plus an out-of-temperature delivery plus a server who didn't change a chopping board plus a sick chef who didn't go home — that combination causes a sick customer. Each individual link in the chain is small. The chain is what matters.</p>
-    <p>A 30-check opening routine breaks the chain at six different points. If five checks pass and one fails, you catch it. If you only do five checks and one of <em>them</em> fails, you've still caught it — but you've also missed the other twenty-five checks that might also be failing.</p>
-    <p>This is why FSA, SFBB and HACCP frameworks all converge on the same point: <strong>structured, written, signed-off daily checks are the single highest-leverage food safety practice a small restaurant can have</strong>. More than expensive equipment. More than fancy training certificates. More than annual deep cleans. Just doing the same thirty things in the same order every morning.</p>
+    <p>It isn't, because <strong>food usually goes wrong when several small things fail on the same day</strong>. A bad fridge plus an out-of-temperature delivery plus a server who didn't change a chopping board plus a sick chef who didn't go home: that combination causes a sick customer. Each individual link in the chain is small. The chain is what matters.</p>
+    <p>A 30-check opening routine breaks the chain at six different points. If five checks pass and one fails, you catch it. If you only do five checks and one of <em>them</em> fails, you've still caught it, but you've also missed the other twenty-five checks that might also be failing.</p>
+    <p>Safer Food, Better Business, the FSA's pack for small kitchens, works the same way: <strong>opening checks every day, written down and signed</strong>.</p>
   </div>
 
   <div class="content-section">
-    <h2>Paper vs digital — what's actually different</h2>
+    <h2>Paper or digital: what's actually different</h2>
     <p>You can run this checklist on a printed sheet. That's been the norm for decades and it works. But there are three specific things a digital version does better, and they matter at the moments an inspector is in the building:</p>
 
     <table class="temp-table">
@@ -501,48 +498,48 @@ nav {
         <tr><th>Aspect</th><th>Paper</th><th>Digital (Blueroll)</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Temperature logging</strong></td><td>Hand-written, can be back-filled later</td><td>Time-stamped at the moment, can't be back-filled</td></tr>
+        <tr><td><strong>Temperature logging</strong></td><td>Hand-written, can be back-filled later</td><td>Saved with the time and the name of the person</td></tr>
         <tr><td><strong>Out-of-range alerts</strong></td><td>You have to notice yourself</td><td>Automatic flag if reading exceeds threshold</td></tr>
         <tr><td><strong>EHO retrieval</strong></td><td>Find the folder, find the date, hand it over</td><td>Filter by date, print or share screen in 5 seconds</td></tr>
         <tr><td><strong>Multi-person sign-off</strong></td><td>One signature, often illegible</td><td>Each completed check shows who and when</td></tr>
-        <tr><td><strong>Trends over time</strong></td><td>Buried in a folder</td><td>Automatic monthly summary, recurring issues flagged</td></tr>
+        <tr><td><strong>Looking back</strong></td><td>Sheet by sheet in a folder</td><td>Any check, any dates, on one screen or in a PDF</td></tr>
       </tbody>
     </table>
 
-    <p>If you're going to keep using paper, do these three things: (1) buy a thermometer that prints stickers, (2) date and sign every sheet at the time, not at the end of the week, (3) keep three months of opening sheets in a folder labelled "Daily Checks — current quarter." The EHO will want to see at least four weeks.</p>
+    <p>If you're going to keep using paper, do these three things: (1) keep one probe thermometer by the sheet, (2) date and sign every sheet at the time, not at the end of the week, (3) keep the sheets in one folder, in date order, so you can find any day when an inspector asks.</p>
 
-    <p>If you'd rather move to digital, that's exactly what <a href="/">Blueroll</a> does. The 30-check routine is one of the default templates that ships pre-built. You don't have to design anything.</p>
+    <p>If you'd rather move to digital, <a href="/">Blueroll</a> comes with opening checks, closing checks, deliveries and fridge temperatures ready to use. You can add, change or remove any line.</p>
   </div>
 
   <div class="content-section">
     <h2>Common mistakes (and how to fix them)</h2>
 
     <h3>The "tick everything at once" reflex</h3>
-    <p>Owner arrives, hasn't checked anything, signs the diary "all done" because they always do. EHO arrives Tuesday, asks for Monday's checks, sees seven days of identical signatures completed at 9:55am — which happens to be the same minute every morning. Inspector recognises the pattern and marks management down hard. Fix: do the checks <em>before</em> signing, even if it adds time.</p>
+    <p>Owner arrives, hasn't checked anything, signs the diary "all done" because they always do. EHO arrives Tuesday, asks for Monday's checks, sees seven days of identical signatures completed at 9:55am, which happens to be the same minute every morning. That tells an inspector nobody is really checking. Fix: do the checks <em>before</em> signing, even if it adds time.</p>
 
     <h3>The "delivery temperature later" delay</h3>
-    <p>Driver hands you boxes, you accept them, get distracted by the espresso machine, never probe the fish. Two hours later you remember and the temperature is fine — because by then it's warmed up to fridge temperature inside your fridge. Fix: probe at the back door, before signing for the delivery. If the driver is impatient, that's their problem.</p>
+    <p>Driver hands you boxes, you accept them, get distracted by the espresso machine, never probe the fish. Two hours later you remember and the temperature is fine, because by then it has cooled down in your fridge. You will never know how warm it arrived. Fix: probe at the back door, before signing for the delivery. If the driver is impatient, that's their problem.</p>
 
     <h3>The "staff member doing the checks doesn't know why"</h3>
-    <p>Kitchen porter does the opening checks because the manager isn't in. They tick boxes without understanding what a fail means. Fridge is at 9°C — they tick it because they don't realise that's over the legal limit. Fix: never delegate to someone who hasn't been trained on the failure thresholds. Print them on the back of the checklist if you have to.</p>
+    <p>Kitchen porter does the opening checks because the manager isn't in. They tick boxes without understanding what a fail means. Fridge is at 9°C and they tick it because they don't realise that's over the legal limit. Fix: never delegate to someone who hasn't been trained on the failure thresholds. Print them on the back of the checklist if you have to.</p>
 
     <h3>The "I'll write it up at the end of the day"</h3>
-    <p>This is the cardinal sin. Logging an opening check at 11pm from memory is worse than not logging it at all — it creates a record that looks real but isn't accurate. If an incident happens, those records become evidence in court. Fix: record as you go. A blank box is honest; a wrong-time entry is a problem.</p>
+    <p>This is the cardinal sin. Logging an opening check at 11pm from memory is worse than not logging it at all. It creates a record that looks real but isn't accurate. If an incident happens, those records become evidence in court. Fix: record as you go. A blank box is honest; a wrong-time entry is a problem.</p>
   </div>
 
   <div class="content-section">
     <h2>What about closing checks?</h2>
-    <p>Closing checks are simpler — there are fewer of them and the consequence of missing one is less severe (a closed kitchen is, by definition, safer than an open one). The typical closing routine takes 8 minutes and covers:</p>
+    <p>Closing checks are shorter. The typical closing routine covers:</p>
 
     <ul class="checklist">
       <li>All food covered, labelled with the date it was prepared, in the correct fridge zone.</li>
-      <li>Hot food cooled to 8°C within 90 minutes (the cooling window is fierce — most fridges can't do this safely so use a blast chiller if you have one).</li>
+      <li>Hot food cooled to 8°C within 90 minutes (a fridge alone is usually too slow: split it into small portions, or use a blast chiller if you have one).</li>
       <li>Work surfaces and equipment cleaned and disinfected.</li>
       <li>Floors cleaned, bins emptied, deliveries for tomorrow recorded.</li>
       <li>All equipment switched off except fridges/freezers, alarms armed.</li>
     </ul>
 
-    <p>If you do the opening routine well, your closing routine becomes much faster because there's less to clean up. The two are linked — a careful closing reduces what your opening has to catch.</p>
+    <p>If you do the opening routine well, your closing routine becomes much faster because there's less to clean up. The two are linked: a careful closing reduces what your opening has to catch.</p>
   </div>
 
   <div class="content-section" id="download" style="scroll-margin-top: 60px;">
@@ -562,23 +559,37 @@ nav {
     <ol class="checklist">
       <li>Download the PDF above and print one copy.</li>
       <li>Tomorrow morning, do the routine. Time yourself.</li>
-      <li>Note what you found that you wouldn't have caught — even one thing pays for the time spent.</li>
+      <li>Note what you found that you wouldn't have caught. Even one thing pays for the time.</li>
       <li>Do it again Tuesday. By Friday it'll feel automatic.</li>
       <li>The week after that, train your second-in-command on it so they can cover when you're not in.</li>
     </ol>
-    <p>If your team is bigger than four people and you'd rather have a digital version that captures temperature readings, flags out-of-range values automatically, and gives you a monthly summary for the EHO — <a href="/">try Blueroll free for 14 days</a>. The 30-check opening routine is one of the default templates.</p>
+    <p>If your team is bigger than four people and you'd rather have a digital version that captures temperature readings, flags a reading that is out of range and keeps every check ready to show an inspector, <a href="/">try Blueroll free for 14 days</a>. Opening and closing checks are already in it.</p>
+  </div>
+
+  <div class="content-section">
+    <h2>Questions about opening checks</h2>
+    <h3>What temperature should a restaurant fridge be at opening?</h3>
+    <p>In England, Wales and Northern Ireland chilled food must be kept at 8°C or below. The FSA suggests setting the fridge to 5°C or below. Freezers: -18°C or below. Hot holding: 63°C or above before food goes in. If a fridge is above 8°C, put it right before service.</p>
+    <h3>Does the EHO check opening checklists during inspections?</h3>
+    <p>Yes. Environmental Health Officers will ask to see your daily opening checks as evidence of due diligence under the Food Safety Act 1990. Missing records weigh against you in the Confidence in Management score (0 to 30, where lower is better), which is one of the three components of your overall hygiene rating.</p>
+    <h3>How long should opening checks take?</h3>
+    <p>For a small independent restaurant or café, a well-drilled opening routine takes about 12 minutes from arrival to doors open. Larger operations or multi-zone kitchens may need 20 to 30 minutes. Do the same checks in the same order every day.</p>
+    <h3>Can a junior staff member do the opening checks?</h3>
+    <p>Yes, provided they've been trained on each step and the manager signs off the diary entry. SFBB explicitly allows trained staff to complete safe methods. What you can't do is delegate the responsibility: that stays with the business. Use a checklist app or paper sheet that captures who completed each check and at what time.</p>
+    <h3>What happens if a delivery arrives at the wrong temperature?</h3>
+    <p>Reject it. Chilled deliveries must arrive at 8°C or below, frozen at -18°C or below. Note the reading, the rejected items, and contact the supplier. Log it. If one supplier keeps doing it, look for another.</p>
   </div>
 
   <div class="content-section">
     <h2>Related guides</h2>
     <ul class="checklist">
-      <li><a href="eho-inspection-checklist.html">EHO inspection checklist — what they actually check</a></li>
+      <li><a href="eho-inspection-checklist.html">EHO inspection checklist: what they actually check</a></li>
       <li><a href="how-to-get-a-5-food-hygiene-rating.html">How to get a 5 food hygiene rating</a></li>
-      <li><a href="sfbb-guide.html">SFBB guide — the framework behind your checks</a></li>
-      <li><a href="14-allergens-uk.html">The 14 EU allergens — complete UK guide</a></li>
-      <li><a href="restaurant-staff-onboarding-checklist.html">Staff onboarding checklist — first 14 days</a></li>
+      <li><a href="sfbb-guide.html">SFBB guide: the framework behind your checks</a></li>
+      <li><a href="14-allergens-uk.html">The 14 EU allergens: complete UK guide</a></li>
+      <li><a href="restaurant-staff-onboarding-checklist.html">Staff onboarding checklist: first 14 days</a></li>
       <li><a href="launch-new-menu-15-minutes.html">How to launch a new menu in 15 minutes</a></li>
-      <li><a href="free-haccp-template.html">Free HACCP template — download PDF</a></li>
+      <li><a href="free-haccp-template.html">Free HACCP template: download PDF</a></li>
     </ul>
   </div>
 
@@ -587,7 +598,7 @@ nav {
 <div class="cta-banner">
   <div class="cta-inner">
     <h3>Stop worrying about the morning routine</h3>
-    <p>Blueroll digitises your opening and closing checks, flags out-of-range temperatures automatically, and generates the records the EHO wants to see &mdash; for &pound;24.99 per site per month. Compliance comes baked in.</p>
+    <p>Opening and closing checks on a phone, a warning when a temperature is out of range, and every record ready for the inspector. &pound;24.99 per site per month.</p>
     <a href="/">Try Blueroll free for 14 days</a>
   </div>
 </div>
