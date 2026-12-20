@@ -135,7 +135,7 @@ UK = {
         {"type": "raw", "id": "your-fridges", "html": OWN},
         {"type": "split", "sheet": 2, "h2": "How to use the log", "blocks": [
             ("ol", ["Tape the sheet to the fridge door.",
-                    "Read every unit when you open and before you close, from the display or with a clean probe between packs of chilled food.",
+                    'Read every unit when you open and before you close, from the display or with a clean probe between packs of chilled food. See <a href="https://help.blueroll.app/food-safety-law/temperature-checks/">when to check during a shift</a>.',
                     "Write the number, the time and your initials, not a tick.",
                     'Circle a reading out of range, write down what you did, and recheck. Here is <a href="https://help.blueroll.app/temperatures/fridge-above-8-degrees/">what to do when a fridge is above 8&deg;C</a>.',
                     "Check your probe thermometer in iced water and write down the result."]),
