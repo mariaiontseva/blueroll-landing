@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Five UK record sheets: deliveries, food waste, probe calibration, pest control, staff training.
+"""UK record sheets. 13 December 2026: deliveries, food waste, probe calibration, pest control, staff training.
+20 December 2026: dishwasher, grease trap, ice machine, prep list, food safety policy.
 
 For each one: an A4 PDF (blank sheet, filled example, second sheet), its previews, an Excel file, a Word file and the
-landing page. What is on them is in log_templates.py. The look comes from build_cleaning_pdfs.py (PDF),
+landing page. What is on them is in log_templates.py and log_templates_2.py. The look comes from build_cleaning_pdfs.py (PDF),
 office_files.py (Excel, Word) and build_cleaning_pages.py (page). Run from the repo root:
 
     python3 _build/build_log_templates.py            everything
@@ -10,6 +11,8 @@ office_files.py (Excel, Word) and build_cleaning_pages.py (page). Run from the r
     python3 _build/build_log_templates.py --office   the Excel and Word files (then recalculate the .xlsx)
     python3 _build/build_log_templates.py --shots    the pictures of the Excel sheets
     python3 _build/build_log_templates.py --pages    the pages
+
+Add the keys of some sheets to build only those: python3 _build/build_log_templates.py dish ice --pages
 """
 import datetime as dt
 import re
@@ -20,8 +23,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_cleaning_pages as W  # noqa: E402
 import build_cleaning_pdfs as P  # noqa: E402
 import office_files as X  # noqa: E402
+import log_templates_2  # noqa: E402
 import office_pages as O  # noqa: E402
-from log_templates import MANAGER, TEMPLATES  # noqa: E402
+from log_templates import MANAGER  # noqa: E402
+from log_templates import TEMPLATES as FIRST_SET  # noqa: E402
 from openpyxl import Workbook  # noqa: E402
 from openpyxl.chart import BarChart, Reference  # noqa: E402
 from openpyxl.chart.label import DataLabelList  # noqa: E402
@@ -31,6 +36,12 @@ from openpyxl.worksheet.datavalidation import DataValidation  # noqa: E402
 
 E = P.E
 SITE = "https://blueroll.app/"
+TEMPLATES = FIRST_SET + log_templates_2.TEMPLATES
+FILLS = {"red": X.RED, "amber": X.AMBER, "ok": X.OK}
+
+
+def centre(kind, width):
+    return kind in ("c", "n", "n2", "g", "q") or (kind.startswith("pick") and width <= 12)
 
 
 def is_sec(r):
@@ -40,6 +51,11 @@ def is_sec(r):
 def form(sheet):
     """A sheet whose first column is printed: topics, reasons or a week of checks."""
     return bool(sheet.get("fixed") or sheet.get("labels") or sheet.get("grid"))
+
+
+def lock(sheet):
+    """How many columns at the front are part of the form: not written by hand."""
+    return sheet.get("lock", 1) if form(sheet) else 0
 
 
 def form_rows(sheet, example):
@@ -83,7 +99,7 @@ def pdf_table(sheet, rows, filled):
     cols = sheet["cols"]
     tot = sum(c[1] for c in cols)
     grp = "<colgroup>" + "".join(f'<col style="width:{w / tot * 100:.2f}%">' for _, w, _ in cols) + "</colgroup>"
-    centred = [k in ("c", "n", "n2", "g") or (k.startswith("pick") and w <= 12) for _, w, k in cols]
+    centred = [centre(k, w) for _, w, k in cols]
     th = "".join(f'<th class="{"v" if i else ""}{" c" if centred[i] else ""}">{E(h)}</th>' for i, (h, _, _) in enumerate(cols))
     printed = form(sheet)  # the first column is part of the form
     out = []
@@ -101,7 +117,7 @@ def pdf_table(sheet, rows, filled):
             cls = ["v"] if i else []
             if i == 0 and printed or is_total and i == 0:
                 cls.append("item")
-            elif v:
+            elif v and i >= lock(sheet):
                 cls.append("say")
             if centred[i]:
                 cls.append("c")
@@ -131,7 +147,8 @@ def pdf_page(t, sheet, example):
     meta = list(zip(sheet["meta"], sheet["ex_meta"] if example else [""] * len(sheet["meta"])))
     parts = [P.head(E(sheet["title"]), E(sheet["ex_lead"] if example else sheet["lead"])), P.fields(*meta), P.grow(pdf_table(sheet, rows, example))] + ([P.write(*sheet["write"], sheet.get("ex_write", "") if example else "")] if sheet.get("write") else []) + [pdf_notes(sheet["notes"])]
     if sheet.get("sign"):
-        parts.append(P.fields(("Checked by (manager)", MANAGER if example else ""), ("Date", sheet.get("ex_signed", "") if example else "")))
+        signs = sheet.get("signs") or [("Checked by (manager)", MANAGER), ("Date", sheet.get("ex_signed", ""))]
+        parts.append(P.fields(*[(a, b if example else "") for a, b in signs]))
     return P.page(*parts, P.foot(t["page"]["crumb"].lower().replace("haccp", "HACCP")))
 
 
@@ -150,6 +167,10 @@ def xl_value(v, kind, date=None):
         return None
     if kind == "g":  # a week grid: temperatures are numbers, ticks and initials are text
         return float(v) if re.fullmatch(r"-?[\d.]+", v) else v
+    if kind == "d":  # a real date, so that Excel can tell when it has passed
+        return dt.datetime.strptime(v, "%d %b %Y").date()
+    if kind == "q":
+        return float(v) if "." in v else int(v)
     return float(v) if kind in ("n", "n2") else v
 
 
@@ -167,6 +188,17 @@ def xl_rules(t, ws, first, last, ncols):
                 ws.cell(row=r, column=i).number_format = "0.0"
             elif kind == "n2":
                 ws.cell(row=r, column=i).number_format = "0.00"
+            elif kind == "d":
+                ws.cell(row=r, column=i).number_format = "d mmm yyyy"
+    for rule_ in sheet.get("colour", ()):
+        if len(rule_) == 4 and ws.title == "Filled example":
+            continue
+        a, b = rule_[0].split(":")
+        where = {"f": first, "l": last, "r": first}
+        ws.conditional_formatting.add(f"{a}{first}:{b}{last}", FormulaRule(formula=[rule_[1].format(**where)], fill=FILLS[rule_[2]]))
+    for col, f in sheet.get("formula", {}).items():
+        for r in range(first, last + 1):
+            ws.cell(row=r, column=col, value=f.format(r=r)).font = X.F(10, True)
     row = f"A{first}:{L(ncols)}{last}"
     rule = lambda rng, f, fill: ws.conditional_formatting.add(rng, FormulaRule(formula=[f], fill=fill))  # noqa: E731
     f = first
@@ -250,6 +282,9 @@ def xl_sheet(t, wb, sheet, tab, example):
     row = X.xl_head(ws, sheet["title"] + (": filled example" if example else ""), sheet["ex_lead"] if example else sheet["xl_lead"] if sheet.get("xl_lead") else sheet["lead"], n, meta, landscape=wide)
     if example or sheet.get("xl_one"):  # xl_one: the blank sheet prints on one page too
         ws.page_setup.fitToHeight = 1
+    if "xl_number" in sheet:  # compared with the readings below
+        c = ws.cell(row=3 + sheet["xl_number"], column=2)
+        c.value, c.alignment = float(c.value) if c.value else None, X._al("left", vertical="center")
     kinds = [c[2] for c in cols]
     if form(sheet):
         src = form_rows(sheet, example)
@@ -257,7 +292,7 @@ def xl_sheet(t, wb, sheet, tab, example):
         src = list(sheet["rows"]) if example else []
         src += [()] * (0 if example else sheet.get("xl_blank", max(40, sheet["blank"])))
     rows = [[r[1]] if is_sec(r) else [xl_value(r[i], kinds[i]) if i < len(r) else None for i in range(n)] for r in src]
-    aligns = ["center" if k in ("c", "n", "n2", "g") or (k.startswith("pick") and w <= 12) else None for _, w, k in cols]
+    aligns = ["center" if centre(k, w) else "left" if k == "d" else None for _, w, k in cols]
     printed = form(sheet)
     widths = [round(c[1] * sheet.get("xl_scale", 1.3), 1) for c in cols]
     widths[0] = max(widths[0], max(len(m) for m in sheet["meta"]) * 1.1 + 3)  # the labels above the table sit in column A
@@ -265,7 +300,7 @@ def xl_sheet(t, wb, sheet, tab, example):
         for r in rows:
             if r[0]:
                 r[0] = dt.date(2026, 11, int(r[0].split()[1]))
-    first, last = X.xl_table(ws, row, [c[0] for c in cols], widths, rows, aligns, hand_from=2 if printed else 1, height=sheet.get("xl_height", 20), hand=True)
+    first, last = X.xl_table(ws, row, [c[0] for c in cols], widths, rows, aligns, hand_from=lock(sheet) + 1, height=sheet.get("xl_height", 20), hand=True)
     for k, r in enumerate(src):
         if is_sec(r):
             ws.merge_cells(start_row=first + k, start_column=1, end_row=first + k, end_column=n)
@@ -297,7 +332,14 @@ def xl_sheet(t, wb, sheet, tab, example):
             ws.cell(row=r, column=1).alignment = X._al(vertical="center")
             for c in range(1, 6):
                 ws.cell(row=r, column=c).border = X.Border(bottom=X.Side(style="thin", color="C9D1CC"))
-    X.xl_notes(ws, end, sheet["notes"], n)
+    for a, b in sheet.get("signs", ()):
+        ws.cell(row=end, column=1, value=a).font = X.F(10, True)
+        ws.cell(row=end, column=1).alignment = X._al(vertical="center")
+        ws.cell(row=end, column=2, value=b if example else None).font = X.F(10, color=X.HAND)
+        ws.cell(row=end, column=2).border = X.Border(bottom=X.Side(style="thin", color="9AA19D"))
+        ws.row_dimensions[end].height = 22
+        end += 1
+    X.xl_notes(ws, end + (1 if sheet.get("signs") else 0), sheet["notes"], n)
     return ws, first, last
 
 
@@ -345,8 +387,8 @@ def docx_sheets(d, pairs, new_page=False):
             if sheet.get("total"):
                 src.append(total(sheet) if example else ("Total",))
         rows = [[r[1]] + [""] * (n - 1) if is_sec(r) else [neg(r[i]) if i < len(r) else "" for i in range(n)] for r in src]
-        aligns = ["center" if c[2] in ("c", "n", "n2", "g") or (c[2].startswith("pick") and c[1] <= 12) else None for c in cols]
-        tb = X.dx_table(d, [c[0] for c in cols], [c[1] for c in cols], rows, size=8 if n > 8 else 8.5, height=sheet.get("dx_height", 10.5), hand_from=1 if printed else 0, aligns=aligns, head_height=9)
+        aligns = ["center" if centre(c[2], c[1]) else None for c in cols]
+        tb = X.dx_table(d, [c[0] for c in cols], [c[1] for c in cols], rows, size=8 if n > 8 else 8.5, height=sheet.get("dx_height", 10.5), hand_from=lock(sheet), aligns=aligns, head_height=9)
         for i, r in enumerate(src, start=1):
             if is_sec(r):
                 cells = tb.rows[i].cells
@@ -367,6 +409,12 @@ def docx_sheets(d, pairs, new_page=False):
                         X._shade(tb.rows[i].cells[c]._tc.get_or_add_tcPr(), "FBE3DF")
         if sheet.get("write"):
             X.dx_lines(d, sheet["write"][0], sheet.get("ex_write", "").replace("<br>", " ") if example else "", lines=sheet["write"][1])
+        if sheet.get("signs"):
+            d.add_paragraph().paragraph_format.line_spacing = 0.5
+            p = d.add_paragraph()
+            for a, b in sheet["signs"]:
+                X._run(p, a + ":  ", 10, True)
+                X._run(p, (b if example else "_" * 16) + "      ", 10, color=X.HAND if example else "9AA19D")
         X.dx_notes(d, sheet["notes"], size=8.5)
 
 
@@ -389,7 +437,7 @@ def config(t):
         "subject": f'New {p["crumb"].lower()} download (UK)', "pdf": f'{t["stem"]}.pdf', "img": t["img"], "files": t["stem"],
         "title": p["title"], "desc": p["desc"], "doc_name": f'{p["crumb"]} (UK)', "crumb": p["crumb"], "h1": p["h1"], "lede": p["lede"], "button": p["button"],
         "note": "The PDF downloads straight away. We also email you our full 22-page HACCP pack, then two short follow-ups. Unsubscribe anytime.",
-        "offer": True, "date": "2026-12-13", "chip": p["chip"], "bridge": "This same record saves itself in Blueroll", "alts": p["alts"],
+        "offer": True, "date": t.get("date", "2026-12-13"), "chip": p["chip"], "bridge": "This same record saves itself in Blueroll", "alts": p["alts"],
         "sections": [
             {"type": "split", "sheet": 2, "h2": p["use_h2"], "blocks": [("ol", p["use"]), ("p", p["use_p"])]},
             {"type": "scale", "h2": h2, "intro": [("p", intro)], "stops": stops},
@@ -404,22 +452,22 @@ def config(t):
 
 
 def main():
-    want = set(sys.argv[1:])
+    args = set(sys.argv[1:])
+    want = {a for a in args if a.startswith("--")}
+    chosen = [t for t in TEMPLATES if not args - want or t["key"] in args]
     everything = not want
     for t in TEMPLATES:
         O.SHOTS[t["stem"]] = ("Filled example", t["xl_alt"])
-    if everything or "--pdf" in want:
-        for t in TEMPLATES:
+    for t in chosen:
+        if everything or "--pdf" in want:
             build_pdf(t)
-    if everything or "--office" in want:
-        for t in TEMPLATES:
+        if everything or "--office" in want:
             build_xlsx(t)
             build_docx(t)
-    if "--shots" in want or everything:
-        for t in TEMPLATES:
+        if everything or "--shots" in want:
             O.shot(t["stem"], "Filled example")
     if everything or "--pages" in want:
-        W.build([config(t) for t in TEMPLATES])
+        W.build([config(t) for t in chosen])
 
 
 if __name__ == "__main__":

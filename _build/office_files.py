@@ -125,7 +125,7 @@ def xl_table(ws, row, heads, widths, rows, aligns=None, hand_from=None, height=2
 def xl_notes(ws, row, notes, ncols):
     for label, text in notes:
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=ncols)
-        ws.cell(row=row, column=1, value=f"{label}: {text}" if label else text).font = F(9.5, color=MUTED)
+        ws.cell(row=row, column=1, value=f"{label}{'' if label.endswith('?') else ':'} {text}" if label else text).font = F(9.5, color=MUTED)
         ws.cell(row=row, column=1).alignment = Alignment(wrap_text=True, vertical="top", horizontal="left", indent=1)
         total = sum(ws.column_dimensions[L(c)].width for c in range(1, ncols + 1))
         ws.row_dimensions[row].height = 14 * max(1, -(-int(len(label + text) * 1.0) // int(total))) + 4
@@ -321,7 +321,7 @@ def dx_notes(d, notes, size=9):
         p = d.add_paragraph()
         p.paragraph_format.space_after = Pt(3)
         if label:
-            _run(p, label + ". ", size, True)
+            _run(p, label + (" " if label.endswith("?") else ". "), size, True)
         _run(p, text[:1].upper() + text[1:], size)
 
 
