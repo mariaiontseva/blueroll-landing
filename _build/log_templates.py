@@ -147,7 +147,7 @@ WASTE = {
                 "Two weeks are usually enough to see a pattern. After that, one week every few months keeps you honest."],
         "use_p": 'Food often goes to waste because of how it was stored. The <a href="fridge-temperature-log.html">fridge temperature log</a> and the <a href="delivery-temperature-record-sheet.html">delivery temperature record</a> show you where.',
         "facts": ("What each reason tells you", "Six reasons are printed on the sheet. Each one points to a different fix.",
-                  [("Bought or made too much", ["Past its use-by date: order less, more often, older packs at the front", "Not sold: smaller batches, and a second one only when it is needed"]),
+                  [("Bought or made too much", ["Past its use-by date: order less, more often, older packs at the front", 'Not sold: smaller batches, worked out on a <a href="kitchen-prep-list-template.html">prep list</a>']),
                    ("Handled wrong", ["Out of the fridge too long: after 4 hours it has to go, so bring out less at a time", "Overcooked or dropped: the same dish every week means a training problem"]),
                    ("Served or prepared", ["Left on the plate: offer a smaller portion", "Preparation: peelings can go into stock, and the rest is your minimum"])]),
         "law_h2": "Food waste rules for businesses",

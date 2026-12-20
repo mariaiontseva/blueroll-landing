@@ -9,13 +9,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = [("free-haccp-template.html", "HACCP plan template"), ("haccp-template-butchers.html", "HACCP plan for butchers"),
              ("haccp-template-catering.html", "HACCP plan for catering"), ("allergen-matrix.html#template", "Allergen matrix template"),
-             ("sfbb-diary-template.html", "SFBB diary"), ("sfbb-guide.html", "Safer Food, Better Business guide"), ("14-allergens-uk.html", "The 14 allergens"),
+             ("food-safety-policy-template.html", "Food safety policy"), ("sfbb-diary-template.html", "SFBB diary"), ("sfbb-guide.html", "Safer Food, Better Business guide"), ("14-allergens-uk.html", "The 14 allergens"),
              ("natashas-law-2026.html", "Natasha's Law 2027"), ("natashas-law-label-maker.html", "Natasha's Law label maker")]
 SHEETS = [("opening-closing-checks-template.html", "Opening and closing checks"), ("kitchen-cleaning-schedule-template.html", "Kitchen cleaning schedule"),
           ("fridge-temperature-log.html", "Fridge temperature log"), ("delivery-temperature-record-sheet.html", "Delivery record"),
           ("hot-holding-temperature-record-sheet.html", "Hot holding record"), ("cooling-log-template.html", "Cooling log"),
           ("probe-calibration-log-template.html", "Probe calibration record"), ("food-waste-log-template.html", "Food waste log"),
-          ("pest-control-log-template.html", "Pest control log"), ("staff-training-record-template.html", "Staff training record")]
+          ("pest-control-log-template.html", "Pest control log"), ("staff-training-record-template.html", "Staff training record"),
+          ("dishwasher-temperature-log.html", "Dishwasher temperature log"), ("grease-trap-cleaning-log.html", "Grease trap cleaning log"),
+          ("ice-machine-cleaning-log.html", "Ice machine cleaning log"), ("kitchen-prep-list-template.html", "Kitchen prep list")]
 
 
 def col(head, links):
