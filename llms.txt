@@ -19,7 +19,7 @@
 - [Incidents](https://blueroll.app/incidents.html): complaint & incident log
 - [Team Management](https://blueroll.app/team-management.html)
 - [HACCP Pack](https://blueroll.app/haccp-pack.html)
-- [Blueroll by kind of kitchen](https://blueroll.app/kitchens.html): restaurants, cafés, pubs, takeaways, caterers, hotels, food trucks, bakeries
+- [Blueroll by kind of kitchen](https://blueroll.app/kitchens.html): restaurants, cafés, pubs, takeaways, caterers, hotels, food trucks, bakeries, care homes, sushi bars
 - [Food safety app for restaurants](https://blueroll.app/food-safety-app-for-restaurants.html): fridge rounds, cooking, cooling and reheating checks, deliveries, allergens, SFBB pack
 - [Food safety app for cafés](https://blueroll.app/food-safety-app-for-cafes.html): Natasha's Law labels, milk and allergen answers, opening checks
 - [Food safety app for pubs](https://blueroll.app/food-safety-app-for-pubs.html): roast cooling, carvery hot holding, shared tablet with a PIN
@@ -28,6 +28,8 @@
 - [Food safety app for hotels](https://blueroll.app/food-safety-app-for-hotels.html): breakfast, restaurant, banqueting and room service
 - [Food safety app for food trucks](https://blueroll.app/food-safety-app-for-food-trucks.html): van fridges, certificates ready for event organisers
 - [Food safety app for bakeries](https://blueroll.app/food-safety-app-for-bakeries.html): labels, allergens from recipes, cooling and fillings
+- [Food safety app for care homes](https://blueroll.app/food-safety-app-for-care-homes.html): fridges at 5 °C on every floor, mini-kitchens, food brought in by visitors, what the FSA's supplement for small residential care homes adds
+- [Food safety app for sushi bars](https://blueroll.app/food-safety-app-for-sushi-bars.html): freezing raw fish to −20 °C for 24 hours or −35 °C for 15 hours, which farmed fish are exempt, sushi rice in a HACCP plan, allergens in rolls
 - [For independents](https://blueroll.app/independent-restaurant-food-safety.html)
 - [For franchises](https://blueroll.app/franchise-food-safety.html)
 - [Trail alternative](https://blueroll.app/trail-alternative.html): comparison with Trail

@@ -81,13 +81,23 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
       }).join('') + '</span>'],
     'who:/food-safety-app-for-food-trucks.html': [3.2,
       '<span class="wal"><b class="h">Papers for the market</b>' + [['HACCP plan', 'Ready', 'g'], ['Public liability', 'Valid', 'g'], ['Gas safety', '19 days left', 'am'], ['Food hygiene, level 2', 'Valid', 'g']].map(function (o, k) {
-        return '<span class="wc" style="--d:' + (.25 + k * .35).toFixed(2) + 's;top:' + (32 + k * 52) + 'px">' + ic(k === 0 ? 'pack' : k === 1 ? 'audit' : k === 2 ? 'incidents' : 'team') + '<b class="h">' + o[0] + '</b>' + pill((.6 + k * .35).toFixed(2), o[1], o[2]) + '</span>';
+        return '<span class="wc" style="--d:' + (.25 + k * .35).toFixed(2) + 's;--k:' + k + '">' + ic(k === 0 ? 'pack' : k === 1 ? 'audit' : k === 2 ? 'incidents' : 'team') + '<b class="h">' + o[0] + '</b>' + pill((.6 + k * .35).toFixed(2), o[1], o[2]) + '</span>';
       }).join('') + '</span>'],
     'who:/food-safety-app-for-bakeries.html': [3.4,
       '<span class="sh full"><span class="hd"><span><b class="h">Walnut loaf</b><span class="mut">Allergens from the recipe</span></span></span><span class="mapp">' +
       '<svg viewBox="0 0 240 160" preserveAspectRatio="none">' + [0, 1, 2, 3].map(function (k) { var y = 20 + k * 40, z = 20 + [1, 0, 3, 2][k] * 40; return '<path pathLength="100" style="--d:' + (.7 + k * .3).toFixed(1) + 's" d="M92 ' + y + ' C130 ' + y + ' 122 ' + z + ' 160 ' + z + '"/>'; }).join('') + '</svg>' +
       '<span class="ml">' + ['Strong flour', 'Butter', 'Walnuts', 'Egg wash'].map(function (n, k) { return a(.2 + k * .1, n, 'mi1'); }).join('') + '</span>' +
       '<span class="mr2">' + [['Milk', 1.45], ['Wheat', 1.15], ['Eggs', 2.05], ['Walnuts', 1.75]].map(function (o) { return pill(o[1], o[0], 'g'); }).join('') + '</span></span></span>'],
+
+    'who:/food-safety-app-for-care-homes.html': [3.4,
+      '<span class="hse"><svg class="roof" viewBox="0 0 268 46" preserveAspectRatio="none"><path d="M6 45 L126 4 Q134 1 142 4 L262 45 Z"/></svg><b class="h rt">Fridges, 08:20</b>' +
+      [['Second floor', 4, 1.9], ['First floor', 3, 1.25], ['Main kitchen', 2, .6]].map(function (o) {
+        return '<span class="fl" style="--d:' + o[2] + 's"><span class="win"><i></i><i></i></span><span class="n">' + o[0] + '</span>' + cnt(o[2], 12, o[1], '°C') + tk(o[2] + .9) + '</span>';
+      }).join('') + '</span>'],
+    'who:/food-safety-app-for-sushi-bars.html': [3.8,
+      '<span class="sh full frz"><span class="hd"><span><b class="h">Mackerel for sashimi</b><span class="mut">Frozen before it is served raw</span></span></span>' +
+      '<span class="clk"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" pathLength="240" transform="rotate(-90 60 60)"/></svg><svg class="fg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" pathLength="240" transform="rotate(-90 60 60)"/></svg><span class="tmp">' + cnt(.35, 4, -20, '°C') + '<em>24 hours</em></span></span>' +
+      a(2.7, tk(2.85) + '<span class="n">Safe to serve raw</span><span class="v">Ken, 10:05</span>', 'r done') + '</span>'],
 
     'features:/multi-site-food-safety.html': [2.8,
       '<span class="kpi">' + a(.1, '<i>Checks today</i>' + cnt(.3, 0, 96, '%'), 'k kg') + a(.25, '<i>Sites on track</i>' + cnt(.45, 0, 7, '/8'), 'k ks') +
@@ -171,11 +181,11 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
         return '<b class="pin t ' + p[3] + '" style="--d:' + (.2 + k * .22).toFixed(2) + 's;left:' + p[0] + '%;top:' + p[1] + '%"><span>' + p[2] + '</span></b>';
       }).join('') + '</span>'],
     'who:/kitchens.html': [2.8,
-      '<span class="all">' + ['restaurants', 'cafes', 'pubs', 'takeaways', 'caterers', 'hotels', 'food-trucks', 'bakeries', 'groups'].map(function (k, i) { return a((.1 + i * .11).toFixed(2), ic(k), 'sh ai'); }).join('') + '</span>'],
+      '<span class="all">' + ['restaurants', 'cafes', 'pubs', 'takeaways', 'caterers', 'hotels', 'food-trucks', 'bakeries', 'care-homes', 'sushi-bars', 'one', 'groups'].map(function (k, i) { return a((.1 + i * .09).toFixed(2), ic(k), 'sh ai'); }).join('') + '</span>'],
     'features:/wifi-temperature-logger.html': [4.2,
-      '<span class="sh full log"><span class="hd"><span><b class="h"><i class="dot g live"></i>Walk-in fridge</b><span class="mut">Wi-Fi logger, limit 5°C</span></span>' + a(.2, '3.4°C', 'now') + '</span>' +
-      '<span class="plot"><svg viewBox="0 0 240 120" preserveAspectRatio="none"><defs><linearGradient id="br-lg" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="54"><stop stop-color="#c4362f"/><stop offset="1" stop-color="#1f9d63"/></linearGradient></defs><path class="lim" d="M0 52 H240"/><path class="tr" style="stroke:url(#br-lg)" pathLength="100" d="M0 78 C12 70 20 86 32 78 S52 70 64 80 S84 72 96 76 C112 80 118 20 136 16 S160 24 168 58 S188 84 200 78 S226 72 240 78"/></svg>' +
-      '<b class="p rdp t" style="--d:1.9s">7.8°C, alert sent</b></span>' + a(3, tk(3.2) + '<span class="n">Door shut, back in range</span><span class="v">23:05</span>', 'r done') + '</span>'],
+      '<span class="lgr"><span class="ph"><img src="/assets/loggers/fridge-door-logger-menu.webp" alt="" width="600" height="316" decoding="sync"></span>' +
+      '<span class="sh low"><span class="hd"><b class="h"><i class="dot g live"></i>Walk-in fridge</b><b class="p rdp t" style="--d:1.9s">7.8°C, alert sent</b></span>' +
+      '<span class="plot"><svg viewBox="0 0 240 120" preserveAspectRatio="none"><defs><linearGradient id="br-lg" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="54"><stop stop-color="#c4362f"/><stop offset="1" stop-color="#1f9d63"/></linearGradient></defs><path class="lim" d="M0 52 H240"/><path class="tr" style="stroke:url(#br-lg)" pathLength="100" d="M0 78 C12 70 20 86 32 78 S52 70 64 80 S84 72 96 76 C112 80 118 20 136 16 S160 24 168 58 S188 84 200 78 S226 72 240 78"/></svg></span></span></span>'],
     'tools:/tools.html': [3,
       '<span class="wal"><b class="h">Free to print</b>' + [['Fridge temperature log', 'template'], ['Cleaning schedule', 'template'], ['Allergen matrix', 'allergens'], ['Opening and closing checks', 'checklists'], ['SFBB diary 2027', 'pack']].map(function (o, k) {
         return '<span class="wc" style="--d:' + (.2 + k * .28).toFixed(2) + 's;top:' + (30 + k * 43) + 'px">' + ic(o[1]) + '<b class="h">' + o[0] + '</b></span>';
@@ -192,7 +202,7 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
     var inner = document.createElement('span'); inner.className = 'ps-in'; stage.appendChild(inner);
     card.classList.add('ps-card'); card.textContent = ''; card.appendChild(stage);
     card.setAttribute('tabindex', '-1'); card.setAttribute('aria-hidden', 'true');
-    var cur = null, timer = null, open = false;
+    var cur = null, timer = null, open = false, photo = null;
     function play() {
       clearTimeout(timer); stage.classList.remove('run'); void stage.offsetWidth; stage.classList.add('run');
       if (open && !reduce) timer = setTimeout(function () { stage.classList.add('swap'); timer = setTimeout(function () { stage.classList.remove('swap'); play(); }, 260); }, S[cur][0] * 1000 + 2000);
@@ -208,7 +218,7 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
       timer = setTimeout(function () { inner.innerHTML = S[key][1]; stage.classList.remove('swap'); play(); }, 160);
     }
     items.forEach(function (x) { x.addEventListener('mouseenter', function () { show(x); }); x.addEventListener('focus', function () { show(x); }); });
-    function enter() { if (open) return; open = true; if (!cur) show(items[0]); else play(); }
+    function enter() { if (open) return; open = true; if (panel === 'features' && !photo) { photo = new Image(); photo.src = '/assets/loggers/fridge-door-logger-menu.webp'; } if (!cur) show(items[0]); else play(); }
     function leave() { open = false; clearTimeout(timer); }
     dd.addEventListener('mouseenter', enter); dd.addEventListener('focusin', enter);
     dd.addEventListener('mouseleave', leave); dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) leave(); });

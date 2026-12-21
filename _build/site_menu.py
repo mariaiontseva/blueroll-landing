@@ -10,11 +10,11 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "20261221h"
+V = "20261221k"
 APP = "https://app.blueroll.app"
 GPT = "https://chatgpt.com/g/g-6a0c75c897108191956d8c9f3223abb4-blueroll-uk-food-safety-coach"
 
-# id: (soft fill, lines). 24 x 24. Shapes from Lucide, the set the Blueroll app itself uses; the fills and the food truck are ours.
+# id: (soft fill, lines). 24 x 24. Shapes from Lucide, the set the Blueroll app itself uses; the fills, the food truck and the sushi are ours.
 CHECK = "m9 14 2 2 4-4"
 FILE = "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
 ICONS = {
@@ -37,6 +37,10 @@ ICONS = {
     "bakeries": ("M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676z",
                  ["M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487", "M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132", "M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42",
                   "M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14", "M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676"]),
+    "care-homes": ("M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a1 1 0 0 1-1.507 0z",
+                   ["M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a1 1 0 0 1-1.507 0z", "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"]),
+    "sushi-bars": ("M2.5 12.6C2.5 8.4 6.7 6 12 6s9.5 2.4 9.5 6.6a1.3 1.3 0 0 1-1.7 1.25C17.6 13.2 15 12.9 12 12.9s-5.6.3-7.8.95A1.3 1.3 0 0 1 2.5 12.6Z",
+                   ["M2.5 12.6C2.5 8.4 6.7 6 12 6s9.5 2.4 9.5 6.6a1.3 1.3 0 0 1-1.7 1.25C17.6 13.2 15 12.9 12 12.9s-5.6.3-7.8.95A1.3 1.3 0 0 1 2.5 12.6Z", "M5 13.7V16a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 16v-2.3", "M8.6 6.6 7 9.9", "M12.8 6 11.2 9.6", "M17 7.2 15.4 10.2"]),
     # how many sites
     "one": ("M7 2h10a2 2 0 0 1 1.653.873l2.895 4.192A2.5 2.5 0 0 1 19.5 11h-15a2.5 2.5 0 0 1-2.048-3.935l2.889-4.184A2 2 0 0 1 7 2z",
             ["M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5", "M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244", "M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"]),
@@ -77,7 +81,8 @@ ICONS = {
 
 NEW = ' <span class="tag-new">NEW</span>'
 KINDS = [("restaurants", "Restaurants"), ("cafes", "Cafés"), ("pubs", "Pubs"), ("takeaways", "Takeaways"),
-         ("caterers", "Caterers"), ("hotels", "Hotels"), ("food-trucks", "Food trucks"), ("bakeries", "Bakeries")]
+         ("caterers", "Caterers"), ("hotels", "Hotels"), ("food-trucks", "Food trucks"), ("bakeries", "Bakeries"),
+         ("care-homes", "Care homes"), ("sushi-bars", "Sushi bars")]
 KINDS = [(i, f"/food-safety-app-for-{i}.html", n) for i, n in KINDS]
 SIZES = [("one", "/independent-restaurant-food-safety.html", "Independents"), ("groups", "/multi-site-food-safety.html", "Restaurant groups"),
          ("franchises", "/franchise-food-safety.html", "Franchises")]
@@ -96,7 +101,7 @@ SHORT = {"Compliance reports": "Reports", "Team management": "Team", "Temperatur
 
 
 def sprite():
-    out = ['<svg xmlns="http://www.w3.org/2000/svg">', "<!-- Shapes from Lucide (lucide.dev, ISC License, Copyright (c) Lucide Contributors); soft fills and the food truck by Blueroll -->"]
+    out = ['<svg xmlns="http://www.w3.org/2000/svg">', "<!-- Shapes from Lucide (lucide.dev, ISC License, Copyright (c) Lucide Contributors); soft fills, the food truck and the sushi by Blueroll -->"]
     for k, (fill, lines) in ICONS.items():
         out.append(f'<symbol id="{k}" viewBox="0 0 24 24"><path d="{fill}" style="fill:var(--mi-fill,#d3eadd)"/><path d="{"".join(p if p[0] == "M" else "M0 0" + p for p in lines)}" fill="none" stroke="currentColor" style="stroke-width:var(--mi-w,1.5)" stroke-linecap="round" stroke-linejoin="round"/></symbol>')
     return "\n".join(out + ["</svg>\n"])
