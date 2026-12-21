@@ -521,8 +521,60 @@ body:has(#br-crumbs) .container > .back-link { display: none !important; }
 #br-site-header.br-v3 .ps .cr .rate .score { width: 48px; height: 48px; border-radius: 50%; font-size: 25px; }
 #br-site-header.br-v3 .ps .map { height: calc(100% + 32px); }
 
+/* the kitchens panel is taller than the other two: its scenes fill it */
+#br-site-header.br-v3 .ps .trip { top: 50%; transform: translateY(-50%); }
+#br-site-header.br-v3 .ps .wc[style*="--k"] { top: calc(30px + (100% - 76px) * var(--k) / 3); }
+#br-site-header.br-v3 .ps .wc[style*="--k"]:not(:last-child) { height: 80px; padding-bottom: 14px; }
+#br-site-header.br-v3 .ps .prn .lb { gap: 15px; padding: 32px 20px 24px; }
+#br-site-header.br-v3 .ps .prn .h { font-size: 16px; }
+#br-site-header.br-v3 .ps .prn .ing { font-size: 14px; line-height: 1.6; }
+#br-site-header.br-v3 .ps .prn .feed { width: 248px; }
+
+/* care homes: the round goes up the house, a floor at a time */
+#br-site-header.br-v3 .ps .hse { display: flex; flex-direction: column; height: 100%; gap: 0; position: relative; }
+#br-site-header.br-v3 .ps .hse .roof { flex: 0 0 52px; width: 100%; height: 52px; }
+#br-site-header.br-v3 .ps .hse .roof path { fill: #17704b; }
+#br-site-header.br-v3 .ps .hse .rt { position: absolute; top: 25px; left: 0; right: 0; justify-content: center; color: #fff; font-size: 12.5px; }
+#br-site-header.br-v3 .ps .hse .fl { flex: 1 1 0; display: flex; align-items: center; gap: 9px; margin: 0 10px; padding: 0 12px; background: #fff; border-top: 1px solid #e6e9ec; font-size: 13px; }
+#br-site-header.br-v3 .ps .hse .fl:last-child { border-radius: 0 0 10px 10px; box-shadow: 0 16px 24px -18px rgba(16,24,40,.4); }
+#br-site-header.br-v3 .ps .hse .fl .n { flex: 1; font-weight: 600; letter-spacing: -.012em; white-space: nowrap; }
+#br-site-header.br-v3 .ps .hse .fl .cnt { font-size: 15px; font-weight: 700; letter-spacing: -.03em; color: #17704b; }
+#br-site-header.br-v3 .ps .hse .win { display: flex; gap: 4px; }
+#br-site-header.br-v3 .ps .hse .win i { width: 17px; height: 22px; border-radius: 2px; border: 1.5px solid #17704b;
+  background: linear-gradient(#17704b, #17704b) 50% 50% / 1.5px 100% no-repeat, linear-gradient(#17704b, #17704b) 50% 50% / 100% 1.5px no-repeat, #ffe29a; }
+#br-site-header.br-v3 .ps.run .hse .win i { animation: br-ps-lamp .5s ease var(--d) both; }
+#br-site-header.br-v3 .ps.run .hse .win i:nth-child(2) { animation-delay: calc(var(--d) + .14s); } #br-site-header.br-v3 .ps.run .hse .win i:nth-child(3) { animation-delay: calc(var(--d) + .28s); }
+@keyframes br-ps-lamp { from { background-color: #fff; } }
+#br-site-header.br-v3 .ps.run .hse .fl .cnt { animation: br-ps-in .3s ease var(--d) both; }
+@keyframes br-ps-in { from { opacity: 0; } }
+
+/* sushi bars: a day round the clock while the fish gets down to -20 */
+#br-site-header.br-v3 .ps .frz .clk { position: relative; display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; }
+#br-site-header.br-v3 .ps .frz .clk svg { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1; transform: translateX(-50%); }
+#br-site-header.br-v3 .ps .frz .clk circle { fill: none; stroke: #e6eaee; stroke-width: 9; stroke-dasharray: 4.2 5.8; }
+#br-site-header.br-v3 .ps .frz .clk .fg circle { stroke: #17704b; }
+#br-site-header.br-v3 .ps .frz .clk .fg { -webkit-mask: conic-gradient(#000 var(--br-a), transparent 0); mask: conic-gradient(#000 var(--br-a), transparent 0); }
+#br-site-header.br-v3 .ps.run .frz .clk .fg { animation: br-ps-day 2.3s cubic-bezier(.4,.1,.4,1) .35s both; }
+@property --br-a { syntax: "<angle>"; inherits: true; initial-value: 360deg; }
+@keyframes br-ps-day { from { --br-a: 0deg; } to { --br-a: 360deg; } }
+#br-site-header.br-v3 .ps .frz .tmp { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+#br-site-header.br-v3 .ps .frz .tmp .cnt { font-size: 25px; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+@counter-style br-minus { system: extends decimal; negative: "\2212"; }
+#br-site-header.br-v3 .ps .frz .cnt::after { content: counter(n, br-minus) attr(data-u); }
+#br-site-header.br-v3 .ps.run .frz .cnt::after { animation-duration: 2.3s; animation-timing-function: cubic-bezier(.3,.3,.4,1); }
+#br-site-header.br-v3 .ps .frz .tmp em { font-size: 11px; color: #5c626b; }
+#br-site-header.br-v3 .ps .sh.frz > .r { flex: 0 0 38px; }
+
+/* the logger itself, on the fridge door, and what it saw overnight */
+#br-site-header.br-v3 .ps .lgr { display: flex; flex-direction: column; height: calc(100% + 32px); margin: -16px; }
+#br-site-header.br-v3 .ps .lgr .ph { position: relative; display: block; flex: 0 0 158px; overflow: hidden; }
+#br-site-header.br-v3 .ps .lgr .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#br-site-header.br-v3 .ps.run .lgr .ph img { animation: br-ps-near 3.6s cubic-bezier(.2,.6,.3,1) both; }
+@keyframes br-ps-near { from { transform: scale(1.12); } }
+#br-site-header.br-v3 .ps .lgr .low { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin: -16px 12px 12px; }
+
 @media (prefers-reduced-motion: reduce) {
-  #br-site-header.br-v3 .ps .cnt, #br-site-header.br-v3 .ps .cnt::after, #br-site-header.br-v3 .ps .fill, #br-site-header.br-v3 .ps .slot i, #br-site-header.br-v3 .ps .lb, #br-site-header.br-v3 .ps .cb, #br-site-header.br-v3 .ps .rf, #br-site-header.br-v3 .ps .van, #br-site-header.br-v3 .ps .wc, #br-site-header.br-v3 .ps .mapp path, #br-site-header.br-v3 .ps .rail i, #br-site-header.br-v3 .ps .live, #br-site-header.br-v3 .ps .plot svg, #br-site-header.br-v3 .ps .a4 .sheet, #br-site-header.br-v3 .ps .scale b, #br-site-header.br-v3 .ps .ring.lg .fg { animation: none !important; }
+  #br-site-header.br-v3 .ps .cnt, #br-site-header.br-v3 .ps .cnt::after, #br-site-header.br-v3 .ps .fill, #br-site-header.br-v3 .ps .slot i, #br-site-header.br-v3 .ps .lb, #br-site-header.br-v3 .ps .cb, #br-site-header.br-v3 .ps .rf, #br-site-header.br-v3 .ps .van, #br-site-header.br-v3 .ps .wc, #br-site-header.br-v3 .ps .mapp path, #br-site-header.br-v3 .ps .rail i, #br-site-header.br-v3 .ps .live, #br-site-header.br-v3 .ps .plot svg, #br-site-header.br-v3 .ps .a4 .sheet, #br-site-header.br-v3 .ps .scale b, #br-site-header.br-v3 .ps .ring.lg .fg, #br-site-header.br-v3 .ps .win i, #br-site-header.br-v3 .ps .hse .fl .cnt, #br-site-header.br-v3 .ps .clk .fg, #br-site-header.br-v3 .ps .ph img { animation: none !important; }
 }
 
 /* Site footer v2 (Maria, 29.11.2026): one footer on every page, built from one source. Links the pages the header

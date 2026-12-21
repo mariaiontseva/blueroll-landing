@@ -31,6 +31,8 @@ body { background: #fff; }
 /* where the reading sits, so it never hides the probe, the pans or the windscreen */
 .k-h-caterers .k-read, .k-h-hotels .k-read { top: auto; bottom: -36px; }
 .k-h-food-trucks .k-hero-art, .k-h-pubs .k-hero-art { padding-top: 84px; }
+.k-h-care-homes .k-hero-art { padding-top: 132px; }
+.k-h-sushi-bars .k-hero-art { padding-top: 176px; }
 
 /* the day, as a page of the record */
 .k-day { padding: 40px 0 112px; }
@@ -112,7 +114,7 @@ body { background: #fff; }
 .k-free li { border-bottom: 1px solid var(--line); } .k-free li:first-child { border-top: 1px solid var(--line); }
 .k-free a { display: block; padding: 18px 0; font-size: 19px; font-weight: 600; color: var(--green); }
 .k-others { padding-bottom: 120px; }
-.k-kinds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; margin-top: 44px; }
+.k-kinds { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
 .k-kinds a { color: var(--ink); font-weight: 600; font-size: 15px; line-height: 1.25; display: grid; gap: 14px; align-content: start; }
 .k-kinds img { width: 100%; height: 104px; object-fit: contain; object-position: left bottom; transition: transform .25s ease; }
 .k-kinds a:hover img, .k-tile:hover img { transform: translateY(-4px); }
@@ -121,10 +123,10 @@ body { background: #fff; }
 .k-hub { padding-top: 56px; padding-bottom: 112px; }
 .k-hub h1 { font-size: clamp(46px, 6.4vw, 92px); line-height: .96; font-weight: 800; letter-spacing: -.052em; max-width: 900px; }
 .k-hub > p { font-size: 20px; line-height: 1.5; color: var(--soft); margin-top: 26px; max-width: 620px; }
-.k-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 64px 32px; margin-top: 72px; }
+.k-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 64px 28px; margin-top: 72px; }
 .k-tile { color: var(--ink); display: grid; align-content: start; }
 .k-tile img { width: 100%; height: 190px; object-fit: contain; object-position: left bottom; transition: transform .25s ease; }
-.k-tile b { font-size: 24px; letter-spacing: -.03em; line-height: 1.12; margin-top: 24px; }
+.k-tile b { font-size: 21px; letter-spacing: -.03em; line-height: 1.12; margin-top: 24px; }
 .k-tile span, .k-groups span { color: var(--soft); font-size: 16px; line-height: 1.45; margin-top: 8px; }
 .k-groups { padding-bottom: 120px; }
 .k-groups > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
@@ -140,7 +142,7 @@ body { background: #fff; }
   .k-hero-text p, .k-hub > p { font-size: 18px; margin-top: 20px; }
   .k-ctas { margin-top: 26px; }
   .k-page .k-hero-art { padding-top: 76px; }
-  .k-page .k-h-pubs .k-hero-art, .k-page .k-h-food-trucks .k-hero-art { padding-top: 124px; }
+  .k-page .k-h-pubs .k-hero-art, .k-page .k-h-food-trucks .k-hero-art, .k-page .k-h-care-homes .k-hero-art, .k-page .k-h-sushi-bars .k-hero-art { padding-top: 124px; }
   .k-page .k-h-caterers .k-hero-art, .k-page .k-h-hotels .k-hero-art { padding: 0 0 84px; }
   .k-h-caterers .k-read, .k-h-hotels .k-read { bottom: 0; }
   .k-words { width: 78%; padding: 16px 18px; }

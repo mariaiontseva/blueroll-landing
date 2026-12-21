@@ -198,6 +198,36 @@ MOCK = {
         ("From the recipe", ["Gluten: wheat", "Milk", "Eggs"], "nuts"),
         ("After the new topping", ["Gluten: wheat", "Milk", "Eggs", "Sesame"], "nuts"),
     ]), "Recipe changed today"),
+    "floors": card("Fridge round", rows([
+        ("Main kitchen, walk-in", "Limit 5 °C", "3 °C", "ok"),
+        ("First floor, mini-kitchen", "Limit 5 °C", "4 °C", "ok"),
+        ("Garden lounge", "Limit 5 °C", "8 °C", "bad", "Door shut, open yoghurts thrown away. 4 °C at 16:10. Signed Dawn."),
+    ]), "Afternoon round"),
+    "gift": card("Food from a visitor", steps([
+        ("Resident's name on the lid", "done", "Photo saved"),
+        ("Date and time written on it", "done", "Wed 14:10"),
+        ("In the gift food fridge", "done", "4 °C"),
+        ("Use-by checked", "next", "Thrown away if it has passed"),
+    ]), "First floor"),
+    "pin_care": card("Who is doing this check?", pins(
+        [("Dawn", False), ("Leo", True), ("Grace", False), ("Sam", False)],
+        "Mini-kitchen checks, 6 of 6"), ""),
+    "freeze": card("Fish for raw service", rows([
+        ("Mackerel", "Cold right through from Thu 09:50 to Fri 10:05", "−21 °C", "ok"),
+        ("Tuna loin", "Frozen by the supplier, papers on file", "On file", "ok"),
+        ("Squid", "18 hours, not cold enough", "−16 °C", "bad", "Freezer turned down. The 24 hours start again. Signed Ken."),
+    ]), "Freezer 2"),
+    "rice": card("Sushi rice, batch 1", steps([
+        ("Rice cooked", "done", "10:50"),
+        ("Vinegar weighed and mixed in", "done", "From the recipe"),
+        ("Test strip within the limit", "done", "Photo saved, 11:20"),
+        ("Batch finished or thrown away", "next", "At the time in your plan"),
+    ]), "Friday"),
+    "allergen_sushi": card("Allergens", dishes([
+        ("California roll", ["Gluten: wheat", "Fish", "Eggs", "Soya", "Sesame"], "crustaceans"),
+        ("Prawn tempura roll", ["Crustaceans", "Gluten: wheat", "Sesame"], ""),
+        ("Salmon nigiri, wasabi", ["Fish", "Mustard"], ""),
+    ]), "Guest menu"),
     "fridge": card("Fridge round", rows([
         ("Cream fridge", "Cream cakes, custard", "3 °C", "ok"),
         ("Display fridge", "Tarts, cheesecakes", "9 °C", "bad", "Door left open. Tarts moved to the cream fridge. Signed Mia."),
@@ -222,7 +252,7 @@ def hero(k):
     name, alt, (x, y), num, what, who = HERO[k["slug"]]
     if num:
         n, unit = num.split(" ")
-        read = (f'<div class="k-read"><div class="k-num"><span data-to="{n}">{n}</span><i>{unit}</i></div>'
+        read = (f'<div class="k-read"><div class="k-num"><span data-to="{n.replace("−", "-")}">{n}</span><i>{unit}</i></div>'
                 f'<div class="k-what">{what}</div><div class="k-who">Saved by {who}</div></div>')
     else:
         t, ing, foot = WORDS[k["slug"]]
@@ -258,11 +288,12 @@ def records(k):
         name, why, feat = R[key]
         label_, href = F[feat]
         li.append(f'<tr><td class="k-ric">{art(RART[key], small=True)}</td><th scope="row">{name}</th><td>{why}</td><td class="k-rl"><a href="{href}">{label_}</a></td></tr>')
-    (a, ua), (b, ub), (c, uc) = SOURCES
+    src = [f'<a href="{u}">{n}</a>' for n, u in SOURCES + k.get("sources", [])]
+    lead = k.get("records_lead", "Written safe methods based on HACCP, usually a Safer Food, Better Business pack, and records that show your team follows them.")
     return f'''<section class="k-wrap k-records" id="records"><h2>What records does a {k["noun"]} need to keep?</h2>
-<p class="k-lead">Written safe methods based on HACCP, usually a Safer Food, Better Business pack, and records that show your team follows them.</p>
+<p class="k-lead">{lead}</p>
 <table><thead class="k-sr"><tr><th></th><th scope="col">Record</th><th scope="col">What it shows</th><th scope="col">In Blueroll</th></tr></thead><tbody>{"".join(li)}</tbody></table>
-<p class="k-src">Checked on {CHECKED} against <a href="{ua}">{a}</a>, <a href="{ub}">{b}</a> and <a href="{uc}">{c}</a>.</p></section>'''
+<p class="k-src">Checked on {CHECKED} against {", ".join(src[:-1])} and {src[-1]}.</p></section>'''
 
 
 def price(k):
@@ -277,9 +308,12 @@ def faq(k):
     return f'''<section class="k-wrap k-faq" id="faq"><h2>Questions {k["name"].lower()} ask</h2><div>{ds}</div></section>'''
 
 
+SHORT = {"cafes": "Cafés", "takeaways": "Takeaways", "food-trucks": "Food trucks"}
+
+
 def others(k):
     free = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in k["related"])
-    kinds = "".join(f'<a href="/{o["file"]}">{art(HERO[o["slug"]][0], small=True)}<span>{o["name"]}</span></a>' for o in KINDS if o is not k)
+    kinds = "".join(f'<a href="/{o["file"]}">{art(HERO[o["slug"]][0], small=True)}<span>{SHORT.get(o["slug"], o["name"])}</span></a>' for o in KINDS if o is not k)
     return f'''<section class="k-wrap k-free"><h2>Free for your {k["noun"]}</h2><ul>{free}</ul></section>
 <section class="k-wrap k-others"><h2>Other kitchens</h2><div class="k-kinds">{kinds}</div></section>'''
 
@@ -291,8 +325,8 @@ CSS = (Path(__file__).parent / "kitchen_pages.css").read_text(encoding="utf8")
 SCRIPT = """
 <script>
 (function(){var e=document.querySelector('.k-num span');if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var to=+e.dataset.to,from=to>20?21:18,t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1600);p=1-Math.pow(1-p,4);
-e.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})();
+var to=+e.dataset.to,from=to<0?3:to>20?21:18,t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1600);p=1-Math.pow(1-p,4);
+e.textContent=String(Math.round(from+(to-from)*p)).replace('-','\u2212');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})();
 </script>"""
 
 
@@ -342,12 +376,12 @@ def build_kind(k):
 
 def build_hub():
     title = "Food Safety App for UK Kitchens: Pick Your Kind of Kitchen"
-    desc = "Restaurants, cafés, pubs, takeaways, caterers, hotels, food trucks and bakeries: what each one has to record, and how Blueroll keeps it on your team's phones."
-    tiles = "".join(f'<a class="k-tile" href="/{k["file"]}">{art(HERO[k["slug"]][0], "", "", i < 4)}<b>{k["name"]}</b><span>{k["card"]}</span></a>'
+    desc = "Restaurants, cafés, pubs, takeaways, caterers, hotels, food trucks, bakeries, care homes and sushi bars: what each one has to record, on your team's phones."
+    tiles = "".join(f'<a class="k-tile" href="/{k["file"]}">{art(HERO[k["slug"]][0], "", "", i < 5)}<b>{k["name"]}</b><span>{k["card"]}</span></a>'
                     for i, k in enumerate(KINDS))
     groups = "".join(f'<a href="{u}"><b>{n}</b><span>{p}</span></a>' for n, u, p in GROUPS)
     main = f'''<section class="k-wrap k-hub"><h1>Food safety for your kind of kitchen</h1>
-<p>A café labels sandwiches before eight. A pub keeps the carvery hot. A food truck needs papers for the next market. Pick yours.</p>
+<p>A café labels sandwiches before eight. A care home checks a fridge on every floor. A sushi bar proves its fish was frozen. Pick yours.</p>
 <div class="k-tiles">{tiles}</div></section>
 <section class="k-wrap k-groups"><h2>One site or many</h2><div>{groups}</div></section>'''
     url = BASE + "kitchens.html"
