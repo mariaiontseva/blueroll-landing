@@ -90,12 +90,12 @@ KINDS = [(i, f"/food-safety-app-for-{i}.html", n) for i, n in KINDS]
 SIZES = [("one", "/independent-restaurant-food-safety.html", "Independents"), ("groups", "/multi-site-food-safety.html", "Restaurant groups"),
          ("franchises", "/franchise-food-safety.html", "Franchises")]
 FEATURES = [("multisite", "/multi-site-food-safety.html", "Multisite"), ("checklists", "/haccp-checklists.html", "HACCP checklists"),
-            ("whatsapp", "/whatsapp-checklists.html", "WhatsApp checklists"), ("languages", "/multilingual-checklists.html", "Any language"),
             ("allergens", "/allergen-matrix.html", "Allergen matrix"), ("import", "/ai-recipe-import.html", "AI recipe import"),
             ("reports", "/compliance-reports.html", "Compliance reports"), ("team", "/team-management.html", "Team management"),
             ("deliveries", "/deliveries.html", "Deliveries"), ("documents", "/document-management.html", "Documents"),
             ("pack", "/haccp-pack.html", "HACCP pack"), ("incidents", "/incidents.html", "Incidents"),
-            ("loggers", "/wifi-temperature-logger.html", "Temperature loggers")]
+            ("loggers", "/wifi-temperature-logger.html", "Temperature loggers"),
+            ("languages", "/multilingual-checklists.html", "Any language"), ("whatsapp", "/whatsapp-checklists.html", "WhatsApp checklists")]
 TOOLS = [("template", "/free-haccp-template.html", "Free HACCP template"), ("labels", "/natashas-law-label-maker.html", "Natasha's Law label maker"),
          ("audit", "/audit/", "Free self-audit"), ("rating", "/check-food-hygiene-rating.html", "Check a hygiene rating"),
          ("coach", GPT, "GPT food safety coach"), ("maps", "/london-food-hygiene-map.html", "Hygiene rating maps")]
