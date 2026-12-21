@@ -43,6 +43,40 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
         return a(.2 + k * .1, '<b class="h">' + n + '</b>' + pill(1.4 + k * .3, 'Synced', 'g'), 'sh site');
       }).join('') + '</span></span>'],
 
+    // kinds of kitchen: one thing from the day of each
+    'who:/food-safety-app-for-restaurants.html': [3.2,
+      '<span class="sh full"><span class="hd"><span><b class="h">Cooking</b><span class="mut">Dinner service</span></span></span>' +
+      row(.3, 'Roast chicken', '82°C', 1) + row(.7, 'Beef burger', '78°C', 1) + row(1.1, 'Lasagne', '80°C', 1) + row(1.5, 'Moussaka', '79°C', 1) + a(2.1, tk(2.3) + '<span class="n">Signed off by Sam</span><span class="v">19:40</span>', 'r done') + '</span>'],
+    'who:/food-safety-app-for-cafes.html': [3,
+      '<span class="sh full lbl"><span class="hd"><span><b class="h">' + ty(.2, 22, 'Ham &amp; cheddar sandwich') + '</b><span class="mut">Packed today, use by tomorrow</span></span></span>' +
+      a(.9, '<span class="n">Malted bread (<b>wheat</b>, <b>barley</b>)</span>', 'r') + a(1.15, '<span class="n">Cheddar (<b>milk</b>)</span>', 'r') + a(1.4, '<span class="n">Ham (pork, salt)</span>', 'r') +
+      a(1.65, '<span class="n">Mayonnaise (<b>egg</b>, <b>mustard</b>)</span>', 'r') + '<span class="foot">' + pill(2.2, 'Label from the recipe', 'g') + '</span></span>'],
+    'who:/food-safety-app-for-pubs.html': [3.2,
+      '<span class="sh full"><span class="hd"><span><b class="h">Sunday carvery</b><span class="mut">Hot holding, 13:00</span></span></span>' +
+      row(.3, 'Roast beef', '68°C', 1) + row(.7, 'Roast potatoes', '71°C', 1) + row(1.1, 'Gravy', '76°C', 1) + row(1.5, 'Cauliflower cheese', '70°C', 1) + row(1.9, 'Carrots', '69°C', 1) + '</span>'],
+    'who:/food-safety-app-for-takeaways.html': [3.2,
+      '<span class="chat">' + a(.2, 'Is there peanut in the satay?', 'q') + a(.9, '<i></i><i></i><i></i>', 'dots') +
+      a(1.8, '<span>Yes. Our chicken satay contains <b>peanuts</b>, <b>soya</b> and <b>wheat</b>. The salt and pepper chicken has no peanuts in the recipe.</span>', 'ans') + '</span>'],
+    'who:/food-safety-app-for-caterers.html': [3.4,
+      '<span class="sh full"><span class="hd"><span><b class="h">Wedding, 120 guests</b><span class="mut">Van leaves 11:20</span></span></span>' +
+      row(.3, 'Cold box', '4°C', 1) + row(.7, 'Hot box', '74°C', 1) + row(1.1, 'Arrived 12:05, hot box', '71°C', 1) + row(1.5, 'Allergen list sent', '', 1) + a(1.9, '<span class="n">No nuts, no dairy</span>' + pill(2.1, '9 guests', 'sl'), 'r') + '</span>'],
+    'who:/food-safety-app-for-hotels.html': [3,
+      '<span class="sh full"><span class="hd"><b class="h">Kitchens</b><span class="mut">Today</span></span>' +
+      bar(.2, 100, 'Breakfast', '8/8', 'g') + bar(.5, 100, 'Restaurant', '9/9', 'g') + bar(.8, 75, 'Room service', '3/4', 'am') + bar(1.1, 100, 'Banqueting', '6/6', 'g') + bar(1.4, 100, 'Bar', '5/5', 'g') + '</span>'],
+    'who:/food-safety-app-for-food-trucks.html': [3.2,
+      '<span class="sh full"><span class="hd"><span><b class="h">Before opening</b><span class="mut">Saturday market</span></span>' + ring(.3, '4/4') + '</span>' +
+      row(.4, 'Fridge', '3°C', 1) + row(.8, 'Hand wash water', 'Hot', 1) + row(1.2, 'Gas and extinguisher', '', 1) + row(1.6, 'Certificates on the phone', '', 1) + '</span>'],
+    'who:/food-safety-app-for-bakeries.html': [3.2, (function () {
+      var h = '<span class="sh full mx"><span class="mr mh"><span class="n"></span>' + ['GLU', 'MLK', 'EGG', 'NUT', 'SES'].map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</span>';
+      [['Croissant', [1, 1, 1, 0, 0]], ['Banana bread', [1, 1, 1, 1, 0]], ['Seeded loaf', [1, 0, 0, 2, 1]], ['Meringue', [0, 0, 1, 2, 0]], ['Brownie', [1, 1, 1, 1, 0]]].forEach(function (r, i) {
+        h += a(.15 + i * .12, '<span class="n">' + r[0] + '</span>' + r[1].map(function (v, j) {
+          var d = (.5 + i * .25 + j * .06).toFixed(2);
+          return '<i>' + (v === 1 ? tk(d) : v === 2 ? '<b class="m t" style="--d:' + d + 's">M</b>' : '<s></s>') + '</i>';
+        }).join(''), 'mr');
+      });
+      return h + '</span>';
+    })()],
+
     'features:/multi-site-food-safety.html': [2.6,
       '<span class="kpi">' + a(.1, '<i>Checks today</i><b>96%</b>', 'k kg') + a(.3, '<i>Sites on track</i><b>7/8</b>', 'k ks') +
       a(.5, '<i>Open incidents</i><b>2</b>', 'k kr') + a(.7, '<i>Overdue</i><b>1</b>', 'k kd') + '</span>'],
@@ -52,7 +86,7 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
       row(1.1, 'Freezer', '−19°C', 0, pill(1.4, 'Pass', 'g')) + a(1.9, tk(2.1) + '<span class="n">Signed off by Sam</span><span class="v">09:02</span>', 'r done') + '</span>'],
     'features:/allergen-matrix.html': [3.2, (function () {
       var codes = ['GLU', 'MLK', 'EGG', 'FSH', 'SES'];
-      var rows = [['Burrata &amp; tomato', [0, 1, 0, 0, 0]], ['Battered haddock', [1, 0, 0, 1, 0]], ['Chips', [2, 0, 0, 0, 0]],
+      var rows = [['Burrata', [0, 1, 0, 0, 0]], ['Fried haddock', [1, 0, 0, 1, 0]], ['Chips', [2, 0, 0, 0, 0]],
         ['Parfait &amp; toast', [1, 1, 1, 0, 0]], ['Salmon on rye', [1, 0, 0, 1, 1]]];
       var h = '<span class="sh full mx"><span class="mr mh"><span class="n"></span>' + codes.map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</span>';
       rows.forEach(function (r, i) {

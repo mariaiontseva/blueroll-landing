@@ -19,6 +19,15 @@
 - [Incidents](https://blueroll.app/incidents.html): complaint & incident log
 - [Team Management](https://blueroll.app/team-management.html)
 - [HACCP Pack](https://blueroll.app/haccp-pack.html)
+- [Blueroll by kind of kitchen](https://blueroll.app/kitchens.html): restaurants, cafés, pubs, takeaways, caterers, hotels, food trucks, bakeries
+- [Food safety app for restaurants](https://blueroll.app/food-safety-app-for-restaurants.html): fridge rounds, cooking, cooling and reheating checks, deliveries, allergens, SFBB pack
+- [Food safety app for cafés](https://blueroll.app/food-safety-app-for-cafes.html): Natasha's Law labels, milk and allergen answers, opening checks
+- [Food safety app for pubs](https://blueroll.app/food-safety-app-for-pubs.html): roast cooling, carvery hot holding, shared tablet with a PIN
+- [Food safety app for takeaways and dark kitchens](https://blueroll.app/food-safety-app-for-takeaways.html): hot holding, allergens for delivery menus, several brands from one kitchen
+- [Food safety app for caterers](https://blueroll.app/food-safety-app-for-caterers.html): transport temperatures, allergen sheets for events
+- [Food safety app for hotels](https://blueroll.app/food-safety-app-for-hotels.html): breakfast, restaurant, banqueting and room service
+- [Food safety app for food trucks](https://blueroll.app/food-safety-app-for-food-trucks.html): van fridges, certificates ready for event organisers
+- [Food safety app for bakeries](https://blueroll.app/food-safety-app-for-bakeries.html): labels, allergens from recipes, cooling and fillings
 - [For independents](https://blueroll.app/independent-restaurant-food-safety.html)
 - [For franchises](https://blueroll.app/franchise-food-safety.html)
 - [Trail alternative](https://blueroll.app/trail-alternative.html): comparison with Trail

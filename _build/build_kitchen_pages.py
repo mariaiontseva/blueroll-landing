@@ -9,6 +9,7 @@ carry the live site chrome. Content lives in kitchen_pages_config.py. Run from t
 import html
 import json
 import re
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -361,6 +362,39 @@ def build_hub():
     return shell("kitchens.html", title, desc, [("Blueroll", "/"), "Kitchens"], main, ld)
 
 
+TEMPLATES = {"haccp-template-cafe.html": "cafes", "haccp-template-bakery.html": "bakeries", "haccp-template-takeaway.html": "takeaways",
+             "haccp-template-food-truck.html": "food-trucks", "haccp-template-catering.html": "caterers"}
+
+
+def link_from_templates():
+    """one link from each free template to the page for that kind of kitchen, inside the sentence about the app"""
+    for file, slug in TEMPLATES.items():
+        s = (ROOT / file).read_text(encoding="utf8")
+        url = f"/food-safety-app-for-{slug}.html"
+        name = next(k["name"] for k in KINDS if k["slug"] == slug).lower()
+        text = f'See <a href="{url}">Blueroll for {name}</a>.'
+        if f'href="{url}">Blueroll for' in s:
+            continue
+        for old in ("&pound;24.99 a month.</p>", 'See <a href="haccp-checklists.html">how the checklists work</a>.</p>'):
+            if s.count(old) == 1:
+                s = s.replace(old, old[:-4] + " " + text.replace('<a ', '<a style="color: inherit; text-decoration: underline; text-underline-offset: 3px;" ' if "pound" in old else "<a ") + "</p>")
+                break
+        else:
+            raise SystemExit(f"no sentence about the app in {file}")
+        (ROOT / file).write_text(s, encoding="utf8")
+
+
+def sitemap():
+    """the pages in the sitemap, after the franchise page"""
+    f = ROOT / "sitemap.xml"
+    s = f.read_text(encoding="utf8")
+    for file in ["kitchens.html"] + [k["file"] for k in KINDS]:
+        if f"{BASE}{file}<" not in s:
+            line = f"  <url><loc>{BASE}{file}</loc><lastmod>{date.today()}</lastmod><priority>0.9</priority></url>\n"
+            s = re.sub(r"(  <url><loc>[^<]*independent-restaurant-food-safety\.html.*\n)", lambda m: line + m[1], s, count=1)
+    f.write_text(s, encoding="utf8")
+
+
 def main():
     out = {k["file"]: build_kind(k) for k in KINDS}
     out["kitchens.html"] = build_hub()
@@ -372,6 +406,8 @@ def main():
         title = re.search(r"<title>(.*?)</title>", s).group(1)
         d = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
         print(f"{file}: title {len(html.unescape(title))}, desc {len(d)}")
+    link_from_templates()
+    sitemap()
 
 
 if __name__ == "__main__":
