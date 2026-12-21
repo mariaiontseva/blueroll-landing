@@ -622,3 +622,25 @@ body:has(#br-crumbs) .container > .back-link { display: none !important; }
 #mobile-menu#mobile-menu .mm-items .mm-list .mm-all { padding-left: 37px; color: #1f7a52; }
 @media (max-width: 374px) { #mobile-menu#mobile-menu .mm-items .mm-list .mm-link { font-size: 14px; gap: 9px; } }
 
+
+/* preview: a check filled in on WhatsApp */
+#br-site-header.br-v3 .ps .wapp { display: flex; flex-direction: column; justify-content: center; gap: 8px; height: 100%; font-size: 12.5px; }
+#br-site-header.br-v3 .ps .wapp .wm { align-self: flex-start; flex-direction: column; max-width: 84%; padding: 9px 12px 0; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(16,24,40,.06), 0 8px 18px -14px rgba(16,24,40,.3); }
+#br-site-header.br-v3 .ps .wapp .wm em { margin: 8px -12px 0; padding: 7px 0; border-top: 1px solid #eef0f2; text-align: center; font-style: normal; font-weight: 600; color: #1f7a52; }
+#br-site-header.br-v3 .ps .wapp .wm.me { align-self: flex-end; padding: 8px 12px; background: #dcf6e4; box-shadow: none; }
+#br-site-header.br-v3 .ps .wapp .wform { align-self: stretch; flex-direction: column; gap: 6px; margin: 0 0 0 26px; padding: 10px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(16,24,40,.06), 0 14px 28px -18px rgba(16,24,40,.35); }
+#br-site-header.br-v3 .ps .wapp .wf { display: flex; align-items: center; justify-content: space-between; height: 27px; padding: 0 10px; border: 1px solid #dfe3e6; border-radius: 8px; }
+#br-site-header.br-v3 .ps .wapp .wf i { font-style: normal; color: #7c828b; }
+#br-site-header.br-v3 .ps .wapp .wv { font-weight: 650; font-variant-numeric: tabular-nums; }
+#br-site-header.br-v3 .ps .wapp .ws { display: block; text-align: center; padding: 6px; border-radius: 8px; background: #1f9d63; color: #fff; font-weight: 600; }
+#br-site-header.br-v3 .ps .wapp .wd { display: flex; align-items: center; gap: 8px; padding: 9px 12px; }
+#br-site-header.br-v3 .ps .wapp .wd .n { flex: 1; font-weight: 600; color: #1f7a52; }
+#br-site-header.br-v3 .ps .wapp .wd .v { color: #5c626b; }
+#br-site-header.br-v3 .ps .wapp { gap: 7px; }
+#br-site-header.br-v3 .ps .wapp .wm { padding-top: 7px; }
+#br-site-header.br-v3 .ps .wapp .wm em { margin-top: 6px; padding: 5px 0; }
+#br-site-header.br-v3 .ps .wapp .wm.me { padding: 6px 11px; }
+#br-site-header.br-v3 .ps .wapp .wform { gap: 5px; padding: 8px; }
+#br-site-header.br-v3 .ps .wapp .wf { height: 24px; }
+#br-site-header.br-v3 .ps .wapp .ws { padding: 4px; }
+#br-site-header.br-v3 .ps .wapp .wd { padding: 7px 11px; }
