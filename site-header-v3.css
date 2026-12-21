@@ -395,3 +395,15 @@ body:has(#br-crumbs) .container > .back-link { display: none !important; }
   #br-site-footer.br-foot .bf-act { width: 100%; }
   #br-site-footer.br-foot .bf-trial { width: 100%; justify-content: center; height: 50px; }
 }
+
+/* kinds of kitchen in "Who it's for" */
+#br-site-header.br-v3 .dd-kinds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; border-top: 1px solid #e7e9ec; margin: 8px 16px 0; padding-top: 14px; }
+#br-site-header.br-v3 .dd-kinds a { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; align-items: center; margin-left: -8px; padding: 8px; border-radius: 10px; color: #16181d; font-size: 14px; font-weight: 600; text-decoration: none; }
+#br-site-header.br-v3 .dd-kinds a:hover { background: #f3f5f6; }
+#br-site-header.br-v3 .dd-kinds img { width: 62px; height: 44px; object-fit: contain; }
+.mm-kinds { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+@media (max-width: 1180px) {
+  #br-site-header.br-v3 .dd-kinds { margin-right: 0; }
+  #br-site-header.br-v3 .dd-kinds a { grid-template-columns: 46px minmax(0, 1fr); gap: 9px; }
+  #br-site-header.br-v3 .dd-kinds img { width: 46px; height: 36px; }
+}
