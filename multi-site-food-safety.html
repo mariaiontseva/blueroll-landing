@@ -112,7 +112,7 @@
       "@type": "FAQPage",
       "@id": "https://blueroll.app/multi-site-food-safety.html#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "How much does Blueroll cost for multiple sites?", "acceptedAnswer": {"@type": "Answer", "text": "£24.99 per site per month. Three sites are £74.97, five are £124.95 and ten are £249.90. Every site has every feature and unlimited team members, setup is free and there is no contract. Sites you archive are not charged."}},
+        {"@type": "Question", "name": "How much does Blueroll cost for multiple sites?", "acceptedAnswer": {"@type": "Answer", "text": "£24.99 a month for one site, £49.99 for two and £74.99 for three. From four sites it is £24.99 a site, so five are £124.95 and ten are £249.90. Every site has every feature and unlimited team members, setup is free and there is no contract. Sites you archive are not charged."}},
         {"@type": "Question", "name": "Do all kitchens keep the same temperature, delivery and cleaning records?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every site starts with the same standard checklists for temperatures, cleaning, opening and closing, and logs deliveries in the same form. Each record keeps the site, the time and the person who signed it, and you can report on one site or all of them."}},
         {"@type": "Question", "name": "What can head office see compared with a site manager?", "acceptedAnswer": {"@type": "Answer", "text": "Head office sees every site on one dashboard and in one report. A site manager sees only their own kitchen. Roles are built from 16 permissions, so you choose who can edit recipes, invite staff or change checklists."}},
         {"@type": "Question", "name": "Does it work for pubs, hotels and dark kitchens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each kitchen is a site with its own checks, team, records and HACCP pack. Seasonal and part-time staff can sign checks on a shared kitchen tablet with a personal PIN, without an email address."}},
@@ -658,7 +658,7 @@ body.mm-lock { overflow: hidden; }
   function show() {
     var n = parseInt(input.value, 10);
     if (!(n >= 1 && n <= 500)) return;
-    put('us', money(n * 24.99));
+    put('us', money(n === 2 ? 49.99 : n === 3 ? 74.99 : n * 24.99));
     put('trail', money(n * 38) + ' to ' + money(n * 82.5));
     put('fd', 'From ' + money(n * (n < 2 ? 119 : n < 4 ? 89 : n < 10 ? 69 : 59)) + ' plus VAT');
     put('sfbb', money(25.95 + (n - 1) * 12.95));
@@ -862,7 +862,7 @@ body.mm-lock { overflow: hidden; }
   <div class="ms-faq-list">
     <details class="ms-faq">
       <summary>How much does Blueroll cost for multiple sites?</summary>
-      <p>£24.99 per site per month. Three sites are £74.97, five are £124.95 and ten are £249.90. Every site has every feature and unlimited team members, setup is free and there is no contract. Sites you archive are not charged.</p>
+      <p>£24.99 a month for one site, £49.99 for two and £74.99 for three. From four sites it is £24.99 a site, so five are £124.95 and ten are £249.90. Every site has every feature and unlimited team members, setup is free and there is no contract. Sites you archive are not charged.</p>
     </details>
     <details class="ms-faq">
       <summary>Do all kitchens keep the same temperature, delivery and cleaning records?</summary>
