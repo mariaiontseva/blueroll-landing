@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "20261221k"
+V = "20261221m"
 APP = "https://app.blueroll.app"
 GPT = "https://chatgpt.com/g/g-6a0c75c897108191956d8c9f3223abb4-blueroll-uk-food-safety-coach"
 
@@ -66,6 +66,9 @@ ICONS = {
              ["M12 21V7", "m16 12 2 2 4-4", "M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"]),
     "incidents": ("m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3", ["m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3", "M12 9v4", "M12 17h.01"]),
     "loggers": ("M14 10v4.54a4 4 0 1 1-4 0V10z", ["M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z", "M18 5h2", "M18 9h2", "M18 13h2"]),
+    "whatsapp": ("M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+                 ["M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z", "m9 11 2 2 4-4"]),
+    "languages": ("m17 12 5 10H12z", ["m5 8 6 6", "m4 14 6-6 2-3", "M2 5h12", "M7 2h1", "m22 22-5-10-5 10", "M14 18h6"]),
     # free tools
     "template": (FILE, [FILE, "M14 2v5a1 1 0 0 0 1 1h5", "M12 18v-6", "m9 15 3 3 3-3"]),
     "labels": ("M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z",
@@ -91,13 +94,14 @@ FEATURES = [("multisite", "/multi-site-food-safety.html", "Multisite"), ("checkl
             ("reports", "/compliance-reports.html", "Compliance reports"), ("team", "/team-management.html", "Team management"),
             ("deliveries", "/deliveries.html", "Deliveries"), ("documents", "/document-management.html", "Documents"),
             ("pack", "/haccp-pack.html", "HACCP pack"), ("incidents", "/incidents.html", "Incidents"),
-            ("loggers", "/wifi-temperature-logger.html", "Temperature loggers")]
+            ("loggers", "/wifi-temperature-logger.html", "Temperature loggers"),
+            ("languages", "/multilingual-checklists.html", "Any language"), ("whatsapp", "/whatsapp-checklists.html", "WhatsApp checklists")]
 TOOLS = [("template", "/free-haccp-template.html", "Free HACCP template"), ("labels", "/natashas-law-label-maker.html", "Natasha's Law label maker"),
          ("audit", "/audit/", "Free self-audit"), ("rating", "/check-food-hygiene-rating.html", "Check a hygiene rating"),
          ("coach", GPT, "GPT food safety coach"), ("maps", "/london-food-hygiene-map.html", "Hygiene rating maps")]
 
 # two in a row on a phone: these three names are cut to one line
-SHORT = {"Compliance reports": "Reports", "Team management": "Team", "Temperature loggers": "Loggers"}
+SHORT = {"Compliance reports": "Reports", "Team management": "Team", "Temperature loggers": "Loggers", "WhatsApp checklists": "WhatsApp"}
 
 
 def sprite():

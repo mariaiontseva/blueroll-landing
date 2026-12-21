@@ -106,6 +106,13 @@ document.querySelectorAll('#mobile-menu .mm-group').forEach(function (g) {
       '<span class="sh full"><span class="hd"><span><b class="h">Fridges and freezers</b><span class="mut">Morning round</span></span>' + ring(.3, '4/4') + '</span>' +
       row(.3, 'Walk-in fridge', '3.1°C', 0, pill(.55, 'Pass', 'g')) + row(.65, 'Prep fridge', '4.2°C', 0, pill(.9, 'Pass', 'g')) + row(1, 'Display fridge', '4.8°C', 0, pill(1.25, 'Pass', 'g')) +
       row(1.35, 'Freezer', '−19°C', 0, pill(1.6, 'Pass', 'g')) + a(2, tk(2.2) + '<span class="n">Signed off by Sam</span><span class="v">09:02</span>', 'r done') + '</span>'],
+    'features:/whatsapp-checklists.html': [4.6,
+      '<span class="wapp">' + a(.2, '<span class="n">Fridge temperatures, due 10:30</span><em>Fill in</em>', 'wm') +
+      a(1.1, [['Fridge 1', '3.2°C', 1.5], ['Fridge 2', '4.1°C', 1.95], ['Freezer', '−19°C', 2.4]].map(function (r) { return '<span class="wf"><i>' + r[0] + '</i>' + a(r[2], r[1], 'wv') + '</span>'; }).join('') + '<b class="ws">Submit</b>', 'wform') +
+      a(3.2, 'Response sent', 'wm me') + a(3.9, tk(4.1) + '<span class="n">Saved in Blueroll</span><span class="v">Leo, 10:14</span>', 'sh wd') + '</span>'],
+    'features:/multilingual-checklists.html': [3.4,
+      '<span class="sh full"><span class="hd"><span><b class="h">Opening checks</b><span class="mut">In the words your team uses</span></span></span>' +
+      [['开店检查', '中文'], ['Kontrola przed otwarciem', 'Polski'], ['খোলার আগের চেক', 'বাংলা'], ['Control de apertura', 'Español'], ['Açılış kontrolleri', 'Türkçe']].map(function (r, k) { return row(.25 + k * .42, r[0], r[1], 1); }).join('') + '</span>'],
     'features:/allergen-matrix.html': [3.2, (function () {
       var codes = ['GLU', 'MLK', 'EGG', 'FSH', 'SES'];
       var rows = [['Burrata', [0, 1, 0, 0, 0]], ['Fried haddock', [1, 0, 0, 1, 0]], ['Chips', [2, 0, 0, 0, 0]],
