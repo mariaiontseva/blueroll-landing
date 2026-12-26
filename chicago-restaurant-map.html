@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
+<meta name="br-hotjar" content="on">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chicago Restaurant Inspection Map — Live Results | Blueroll</title>
-<meta name="description" content="Interactive map of Chicago restaurant health inspection results. See which restaurants near you Pass, Fail, or Pass with Conditions. Live data from Chicago Open Data.">
+<title>Chicago Restaurant Inspection Map: Live Results | Blueroll</title>
+<meta name="description" content="Interactive map of Chicago restaurant inspection results: see which restaurants near you Pass, Fail or Pass with Conditions. Live Chicago Open Data.">
 <meta name="keywords" content="Chicago restaurant map, restaurant health inspection map, Chicago inspection map, restaurant inspections near me, food safety map Chicago">
 <link rel="canonical" href="https://blueroll.app/chicago-restaurant-map.html">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blueroll.app/chicago-restaurant-map.html">
-<meta property="og:title" content="Chicago Restaurant Inspection Map — Live Results">
+<meta property="og:title" content="Chicago Restaurant Inspection Map: Live Results">
 <meta property="og:description" content="Interactive map of every Chicago restaurant with their health inspection result. Live data.">
 <meta property="og:image" content="https://blueroll.app/og-image.png">
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFY0GPZYYQ"></script>
+<script src="/cookies.js?v=4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZFY0GPZYYQ');</script>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -28,6 +29,7 @@
   --bg: #FAFAF7; --ink: #111; --mid: #555; --light: #999; --border: #E8E5DF;
 }
 body { font-family: -apple-system, 'SF Pro Display', system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* Nav */
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; background: rgba(250,250,247,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.06); }
@@ -39,11 +41,12 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
 .nav-btn { background: var(--green) !important; color: white !important; padding: 8px 18px !important; border-radius: 8px !important; font-weight: 700 !important; }
 
 /* Map container */
-#map { position: fixed; top: 56px; left: 0; right: 0; bottom: 0; z-index: 1; }
+#map { position: fixed; top: 68px; left: 0; right: 0; bottom: 0; z-index: 1; }
+#map .leaflet-tile-pane { filter: grayscale(1) brightness(1.04) contrast(.92); }
 
 /* Controls overlay */
 .controls {
-  position: fixed; top: 68px; left: 12px; z-index: 900;
+  position: fixed; top: 133px; left: 12px; z-index: 900;
   display: flex; flex-direction: column; gap: 8px;
 }
 
@@ -136,19 +139,255 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px
   .stats-bar .blueroll-link { display: none; }
 }
 </style>
+<link rel="stylesheet" href="site-chrome.css?v=20260720-solutions-v1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blueroll",
+      "item": "https://blueroll.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Tools",
+      "item": "https://blueroll.app/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Chicago Inspection Map",
+      "item": "https://blueroll.app/chicago-restaurant-map.html"
+    }
+  ]
+}
+</script>
+<script src="/geo-analytics.js" defer></script>
+<link rel="stylesheet" href="/site-chrome-v2.css?v=20260812">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site-footer.css?v=20260813">
+<style id="br-mobile-fix">
+@media (max-width: 960px) {
+  div[style*="grid-template-columns:"] { grid-template-columns: 1fr !important; }
+  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+  div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
+  div[style*="grid-template-columns: repeat(4, 1fr)"][style*="font-size"] { grid-template-columns: repeat(2, 1fr) !important; }
+  div[style*="grid-template-columns: 1fr 1.05fr"], div[style*="grid-template-columns: 1.05fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1.1fr"], div[style*="grid-template-columns: 1.1fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1.2fr"], div[style*="grid-template-columns: 1.35fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1fr;"] { grid-template-columns: 1fr !important; gap: 28px !important; }
+  div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; row-gap: 24px; }
+  div[style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
+  div[style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; gap: 24px !important; }
+  div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
+  div[style*="max-width: 780px"] > span[style*="position: absolute"] { display: none !important; }
+  span[style*="white-space: nowrap"], div[style*="white-space: nowrap"] { white-space: normal !important; }
+  div[style*="justify-content: center"][style*="gap: 12px"] > a.btn-green { flex-basis: 100%; justify-content: center; text-align: center; }
+  div[style*="justify-content: center"][style*="gap: 12px"] > span[style*="width: 1px"] { display: none; }
+  div[style*="padding: 64px 56px"] { padding: 44px 22px !important; }
+  div[style*="padding: 56px;"] { padding: 40px 22px !important; }
+  div[style*="padding: 48px 52px"] { padding: 28px 20px !important; }
+  div[style*="border-radius: 20px; padding: 40px"] { padding: 22px !important; }
+  div[style*="border-radius: 20px; padding: 44px"] { padding: 22px !important; }
+  div[style*="max-width: 250px"][style*="margin-left: auto"] { margin: 0 auto !important; }
+  html, body { overflow-x: clip; }
+  a[href="#hero-demo"], a[href="/#hero-demo"] { display: none !important; }
+  input, select, textarea { font-size: 16px !important; }
+  /* тап-таргеты: ссылки футера, крошек и текстовые CTA */
+  .foot-link { display: inline-block; padding: 8px 0; }
+  a[href$="trail-alternative.html"], a[href$="tools.html"], a[href="/audit/"] { display: inline-block; padding: 8px 2px; }
+  .text-cta { padding: 8px 0; }
+  div[style*="margin: 22px auto 0"] a { display: inline-block; padding: 8px 2px; }
+  div[style*="background: #14161b"] a { display: inline-block; padding: 6px 0; }
+  div[style*="grid-template-columns"] > div:has(h2) { order: -1; }
+  div[style*="grid-template-columns"] > div:has(h1) { order: -1; }
+  table, table.compare { display: block !important; max-width: 100% !important; width: 100%; overflow-x: auto; }
+  h1 { font-size: 38px !important; }
+  h2 { font-size: 28px !important; }
+  /* кейс-стади: низ */
+  .case-grid > div:last-child { padding: 26px 20px 30px !important; }
+  .case-photo { min-height: 260px !important; }
+  .case-grid div[style*="font-size: 23px"] { font-size: 19px !important; }
+  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] { grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; }
+  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] > div { padding: 16px 4px 0 !important; border-left: none !important; text-align: center; }
+  div[style*="grid-template-columns: 1fr 1fr 1fr"][style*="border-top"] > div > div { white-space: normal !important; }
+}
+</style>
+<style id="br-map-fix">
+/* полноэкранные карты: наша шапка фиксированная, карта под ней, футер и крошки скрыты */
+div[style*="position: sticky"][style*="z-index: 50"] { position: fixed !important; left: 0; right: 0; top: 0; z-index: 1200; }
+#map { top: 110px !important; }
+@media (max-width: 960px) { #map { top: 106px !important; } }
+#loading { top: 110px !important; }
+@media (max-width: 960px) { #loading { top: 106px !important; } }
+.mobile-menu { z-index: 1250 !important; }
+div[style*="margin: 22px auto 0"] { display: none !important; }
+div[style*="background: #14161b"] { display: none !important; }
+</style>
+<link rel="stylesheet" href="/site-header-v3.css?v=20261221m">
+<script src="/site-header-v3.js?v=20261221m" defer></script>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-left">
-    <img src="blueroll-logo.svg" alt="Blueroll">
-    <span>Blueroll</span>
-  </a>
-  <div class="nav-right">
-    <a href="chicago-restaurant-inspection.html">Chicago Guide</a>
-    <a href="index.html" class="nav-btn">Try Blueroll</a>
+<h1 class="sr-only">Chicago Restaurant Inspection Map</h1>
+<!-- ============ NAV ============ -->
+<header id="br-site-header" class="br-site-chrome br-v3">
+  <div class="br-bar">
+    <a href="/" class="br-logo" aria-label="Blueroll home"><img src="/assets/blueroll-wordmark.svg" alt="Blueroll" width="101" height="20"></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <div class="dd dd-who">
+        <a href="/kitchens.html" class="navlink">Who it's for</a>
+        <div class="dd-menu">
+          <div class="dd-inner">
+            <div class="dd-list">
+              <div class="dd-grid">
+              <a href="/food-safety-app-for-restaurants.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#restaurants"></use></svg><span class="dd-title">Restaurants</span></a>
+              <a href="/food-safety-app-for-cafes.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#cafes"></use></svg><span class="dd-title">Cafés</span></a>
+              <a href="/food-safety-app-for-pubs.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#pubs"></use></svg><span class="dd-title">Pubs</span></a>
+              <a href="/food-safety-app-for-takeaways.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#takeaways"></use></svg><span class="dd-title">Takeaways</span></a>
+              <a href="/food-safety-app-for-caterers.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#caterers"></use></svg><span class="dd-title">Caterers</span></a>
+              <a href="/food-safety-app-for-hotels.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#hotels"></use></svg><span class="dd-title">Hotels</span></a>
+              <a href="/food-safety-app-for-food-trucks.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#food-trucks"></use></svg><span class="dd-title">Food trucks</span></a>
+              <a href="/food-safety-app-for-bakeries.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#bakeries"></use></svg><span class="dd-title">Bakeries</span></a>
+              <a href="/food-safety-app-for-care-homes.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#care-homes"></use></svg><span class="dd-title">Care homes</span></a>
+              <a href="/food-safety-app-for-sushi-bars.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#sushi-bars"></use></svg><span class="dd-title">Sushi bars</span></a>
+              </div>
+              <div class="dd-grid dd-rest">
+              <a href="/independent-restaurant-food-safety.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#one"></use></svg><span class="dd-title">Independents</span></a>
+              <a href="/multi-site-food-safety.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#groups"></use></svg><span class="dd-title">Restaurant groups</span></a>
+              <a href="/franchise-food-safety.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#franchises"></use></svg><span class="dd-title">Franchises</span></a>
+              <a class="dd-all" href="/kitchens.html">All kitchens</a>
+              </div>
+            </div>
+            <a class="dd-card" href="https://app.blueroll.app/onboarding"><span class="dd-card-img"><img src="/uploads/eho-checklists.webp" alt="" loading="lazy" style="object-position: top;"></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dd dd-features">
+        <a href="/#features" class="navlink">Features</a>
+        <div class="dd-menu">
+          <div class="dd-inner">
+            <div class="dd-list">
+              <div class="dd-grid">
+              <a href="/multi-site-food-safety.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#multisite"></use></svg><span class="dd-title">Multisite</span></a>
+              <a href="/haccp-checklists.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#checklists"></use></svg><span class="dd-title">HACCP checklists</span></a>
+              <a href="/allergen-matrix.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#allergens"></use></svg><span class="dd-title">Allergen matrix</span></a>
+              <a href="/ai-recipe-import.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#import"></use></svg><span class="dd-title">AI recipe import</span></a>
+              <a href="/compliance-reports.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#reports"></use></svg><span class="dd-title">Compliance reports</span></a>
+              <a href="/team-management.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#team"></use></svg><span class="dd-title">Team management</span></a>
+              <a href="/deliveries.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#deliveries"></use></svg><span class="dd-title">Deliveries</span></a>
+              <a href="/document-management.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#documents"></use></svg><span class="dd-title">Documents</span></a>
+              <a href="/haccp-pack.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#pack"></use></svg><span class="dd-title">HACCP pack</span></a>
+              <a href="/incidents.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#incidents"></use></svg><span class="dd-title">Incidents</span></a>
+              <a href="/wifi-temperature-logger.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#loggers"></use></svg><span class="dd-title">Temperature loggers</span></a>
+              <a href="/multilingual-checklists.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#languages"></use></svg><span class="dd-title">Any language</span></a>
+              <a href="/whatsapp-checklists.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#whatsapp"></use></svg><span class="dd-title">WhatsApp checklists</span></a>
+              </div>
+            </div>
+            <a class="dd-card" href="/allergen-matrix.html"><span class="dd-card-img"><img src="/uploads/am-matrix.webp" alt="" loading="lazy" style="object-position: left top;"></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dd dd-tools">
+        <a href="/tools.html" class="navlink">Free tools</a>
+        <div class="dd-menu">
+          <div class="dd-inner">
+            <div class="dd-list">
+              <div class="dd-grid">
+              <a href="/free-haccp-template.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#template"></use></svg><span class="dd-title">Free HACCP template</span></a>
+              <a href="/natashas-law-label-maker.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#labels"></use></svg><span class="dd-title">Natasha's Law label maker</span></a>
+              <a href="/audit/" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#audit"></use></svg><span class="dd-title">Free self-audit</span></a>
+              <a href="/check-food-hygiene-rating.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#rating"></use></svg><span class="dd-title">Check a hygiene rating</span></a>
+              <a href="https://chatgpt.com/g/g-6a0c75c897108191956d8c9f3223abb4-blueroll-uk-food-safety-coach" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#coach"></use></svg><span class="dd-title">GPT food safety coach</span></a>
+              <a href="/london-food-hygiene-map.html" class="dd-item"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#maps"></use></svg><span class="dd-title">Hygiene rating maps</span></a>
+              <a class="dd-all" href="/tools.html">See all free tools</a>
+              </div>
+            </div>
+            <a class="dd-card" href="/allergen-matrix.html#template"><span class="dd-card-img"><img src="/uploads/allergen-matrix-template-2.webp" alt="" loading="lazy" style="object-position: center 62%;"></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/#pricing" class="navlink">Pricing</a>
+      <a href="/#faq" class="navlink">FAQ</a>
+    </nav>
+    <div class="br-actions">
+      <a href="https://app.blueroll.app/login" class="nav-signin">Sign in</a>
+      <a href="https://app.blueroll.app/onboarding" class="br-cta" data-cta-location="header">Start for free</a>
+      <button class="nav-burger" id="nav-burger" type="button" aria-controls="mobile-menu" aria-label="Menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    </div>
   </div>
-</nav>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mm-group">
+    <div class="mm-label">Who it's for</div>
+    <div class="mm-list">
+      <a class="mm-link" href="/food-safety-app-for-restaurants.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#restaurants"></use></svg><span>Restaurants</span></a>
+      <a class="mm-link" href="/food-safety-app-for-cafes.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#cafes"></use></svg><span>Cafés</span></a>
+      <a class="mm-link" href="/food-safety-app-for-pubs.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#pubs"></use></svg><span>Pubs</span></a>
+      <a class="mm-link" href="/food-safety-app-for-takeaways.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#takeaways"></use></svg><span>Takeaways</span></a>
+      <a class="mm-link" href="/food-safety-app-for-caterers.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#caterers"></use></svg><span>Caterers</span></a>
+      <a class="mm-link" href="/food-safety-app-for-hotels.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#hotels"></use></svg><span>Hotels</span></a>
+      <a class="mm-link" href="/food-safety-app-for-food-trucks.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#food-trucks"></use></svg><span>Food trucks</span></a>
+      <a class="mm-link" href="/food-safety-app-for-bakeries.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#bakeries"></use></svg><span>Bakeries</span></a>
+      <a class="mm-link" href="/food-safety-app-for-care-homes.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#care-homes"></use></svg><span>Care homes</span></a>
+      <a class="mm-link" href="/food-safety-app-for-sushi-bars.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#sushi-bars"></use></svg><span>Sushi bars</span></a>
+    </div>
+    <div class="mm-list mm-rest">
+      <a class="mm-link" href="/independent-restaurant-food-safety.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#one"></use></svg><span>Independents</span></a>
+      <a class="mm-link" href="/multi-site-food-safety.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#groups"></use></svg><span>Restaurant groups</span></a>
+      <a class="mm-link" href="/franchise-food-safety.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#franchises"></use></svg><span>Franchises</span></a>
+      <a class="mm-link mm-all" href="/kitchens.html">All kitchens</a>
+    </div>
+  </div>
+  <div class="mm-group">
+    <div class="mm-label">Features</div>
+    <div class="mm-list">
+      <a class="mm-link" href="/multi-site-food-safety.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#multisite"></use></svg><span>Multisite</span></a>
+      <a class="mm-link" href="/haccp-checklists.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#checklists"></use></svg><span>HACCP checklists</span></a>
+      <a class="mm-link" href="/allergen-matrix.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#allergens"></use></svg><span>Allergen matrix</span></a>
+      <a class="mm-link" href="/ai-recipe-import.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#import"></use></svg><span>AI recipe import</span></a>
+      <a class="mm-link" href="/compliance-reports.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#reports"></use></svg><span>Reports</span></a>
+      <a class="mm-link" href="/team-management.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#team"></use></svg><span>Team</span></a>
+      <a class="mm-link" href="/deliveries.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#deliveries"></use></svg><span>Deliveries</span></a>
+      <a class="mm-link" href="/document-management.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#documents"></use></svg><span>Documents</span></a>
+      <a class="mm-link" href="/haccp-pack.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#pack"></use></svg><span>HACCP pack</span></a>
+      <a class="mm-link" href="/incidents.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#incidents"></use></svg><span>Incidents</span></a>
+      <a class="mm-link" href="/wifi-temperature-logger.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#loggers"></use></svg><span>Loggers</span></a>
+      <a class="mm-link" href="/multilingual-checklists.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#languages"></use></svg><span>Any language</span></a>
+      <a class="mm-link" href="/whatsapp-checklists.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#whatsapp"></use></svg><span>WhatsApp</span></a>
+    </div>
+  </div>
+  <div class="mm-group">
+    <div class="mm-label">Free tools</div>
+    <div class="mm-list mm-one">
+      <a class="mm-link" href="/free-haccp-template.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#template"></use></svg><span>Free HACCP template</span></a>
+      <a class="mm-link" href="/natashas-law-label-maker.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#labels"></use></svg><span>Natasha's Law label maker</span></a>
+      <a class="mm-link" href="/audit/"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#audit"></use></svg><span>Free self-audit</span></a>
+      <a class="mm-link" href="/check-food-hygiene-rating.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#rating"></use></svg><span>Check a hygiene rating</span></a>
+      <a class="mm-link" href="https://chatgpt.com/g/g-6a0c75c897108191956d8c9f3223abb4-blueroll-uk-food-safety-coach"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#coach"></use></svg><span>GPT food safety coach</span></a>
+      <a class="mm-link" href="/london-food-hygiene-map.html"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/menu-icons.svg?v=20261221m#maps"></use></svg><span>Hygiene rating maps</span></a>
+      <a class="mm-link mm-all" href="/tools.html">See all free tools</a>
+    </div>
+  </div>
+  <div class="mm-group" style="border-bottom: none;">
+    <a class="mm-link" href="/#pricing">Pricing</a>
+    <a class="mm-link" href="/#faq">FAQ</a>
+    <a class="mm-link" href="https://app.blueroll.app/login">Sign in</a>
+  </div>
+  <a href="https://app.blueroll.app/onboarding" class="btn-green mm-cta">Start for free</a>
+</div>
+<div id="br-crumbs" class="br-crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Blueroll</a></li><li aria-current="page">Chicago Restaurant Inspection Map</li></ol></div>
+
+
+
+
+
 
 <div id="map"></div>
 
@@ -185,8 +424,8 @@ const map = L.map('map', {
 
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom: 19
 }).addTo(map);
 
@@ -217,6 +456,7 @@ const CanvasOverlay = L.Layer.extend({
     canvas.height = size.y * (window.devicePixelRatio || 1);
     canvas.style.width = size.x + 'px';
     canvas.style.height = size.y + 'px';
+    canvas.style.pointerEvents = 'none';
     this._canvas = canvas;
     this._ctx = canvas.getContext('2d');
     map.getPanes().overlayPane.appendChild(canvas);
@@ -226,19 +466,14 @@ const CanvasOverlay = L.Layer.extend({
     };
     map.on('moveend zoomend resize', this._redraw, this);
     map.on('move zoom', this._throttledRedraw, this);
-    canvas.addEventListener('click', (e) => this._onTap(e));
-    canvas.addEventListener('touchend', (e) => {
-      if (e.changedTouches.length === 1) {
-        const t = e.changedTouches[0];
-        this._onTap({ clientX: t.clientX, clientY: t.clientY });
-      }
-    });
+    map.on('click', this._onMapClick, this);
     this._redraw();
   },
   onRemove(map) {
     L.DomUtil.remove(this._canvas);
     map.off('moveend zoomend resize', this._redraw, this);
     map.off('move zoom', this._throttledRedraw, this);
+    map.off('click', this._onMapClick, this);
   },
   _redraw() {
     const map = this._map;
@@ -296,13 +531,12 @@ const CanvasOverlay = L.Layer.extend({
       }
     }
   },
-  _onTap(e) {
+  _onMapClick(e) {
     const map = this._map;
-    const rect = this._canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = e.containerPoint.x;
+    const y = e.containerPoint.y;
     const zoom = map.getZoom();
-    const hitR = 'ontouchstart' in window ? 18 : (zoom >= 15 ? 10 : 8);
+    const hitR = 'ontouchstart' in window ? 22 : (zoom >= 15 ? 14 : 12);
 
     let best = null, bestDist = Infinity;
     for (const d of filtered) {
@@ -400,5 +634,25 @@ document.getElementById('searchInput').addEventListener('input', () => {
 loadData();
 </script>
 
+
+
+
+<!-- ============ FOOTER ============ -->
+
+
+
+<script>
+(function () {
+  var btn = document.getElementById('nav-burger'), menu = document.getElementById('mobile-menu');
+  if (!btn || !menu) return;
+  var set = function (open) {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('mm-lock', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+})();
+</script>
 </body>
 </html>
