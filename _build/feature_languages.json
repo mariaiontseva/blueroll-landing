@@ -1,0 +1,134 @@
+{
+ "order": [
+  [
+   "zh",
+   "中文",
+   "Chinese"
+  ],
+  [
+   "pl",
+   "Polski",
+   "Polish"
+  ],
+  [
+   "ro",
+   "Română",
+   "Romanian"
+  ],
+  [
+   "es",
+   "Español",
+   "Spanish"
+  ],
+  [
+   "it",
+   "Italiano",
+   "Italian"
+  ],
+  [
+   "tr",
+   "Türkçe",
+   "Turkish"
+  ],
+  [
+   "pt",
+   "Português",
+   "Portuguese"
+  ],
+  [
+   "bn",
+   "বাংলা",
+   "Bengali"
+  ]
+ ],
+ "data": {
+  "zh": {
+   "t": "开店检查 Opening checks",
+   "i": [
+    "员工身体健康，可以上班 Staff fit for work",
+    "洗手池用品齐全 Hand wash basins stocked",
+    "操作台面干净 Surfaces clean",
+    "探针温度计干净且正常 Probe cleaned and working",
+    "没有虫鼠迹象 No signs of pests",
+    "食品在保质期内 Food in date"
+   ]
+  },
+  "pl": {
+   "t": "Kontrola przed otwarciem / Opening checks",
+   "i": [
+    "Pracownicy zdrowi i zdolni do pracy / Staff fit for work",
+    "Umywalki do rąk z mydłem i ręcznikami / Hand wash basins stocked",
+    "Powierzchnie czyste / Surfaces clean",
+    "Termometr z sondą czysty i sprawny / Probe cleaned and working",
+    "Brak śladów szkodników / No signs of pests",
+    "Żywność w terminie ważności / Food in date"
+   ]
+  },
+  "ro": {
+   "t": "Verificări la deschidere / Opening checks",
+   "i": [
+    "Personal apt de muncă / Staff fit for work",
+    "Săpun și prosoape la chiuvetele pentru mâini / Hand wash basins stocked",
+    "Suprafețe curate / Surfaces clean",
+    "Termometru cu sondă curat și funcțional / Probe cleaned and working",
+    "Fără semne de dăunători / No signs of pests",
+    "Alimente în termen / Food in date"
+   ]
+  },
+  "es": {
+   "t": "Control de apertura / Opening checks",
+   "i": [
+    "Personal apto para trabajar / Staff fit for work",
+    "Lavamanos con jabón y toallas / Hand wash basins stocked",
+    "Superficies limpias / Surfaces clean",
+    "Sonda limpia y en buen estado / Probe cleaned and working",
+    "Sin señales de plagas / No signs of pests",
+    "Alimentos sin caducar / Food in date"
+   ]
+  },
+  "it": {
+   "t": "Controlli di apertura / Opening checks",
+   "i": [
+    "Personale idoneo al lavoro / Staff fit for work",
+    "Lavamani riforniti / Hand wash basins stocked",
+    "Superfici pulite / Surfaces clean",
+    "Sonda pulita e funzionante / Probe cleaned and working",
+    "Nessun segno di infestanti / No signs of pests",
+    "Alimenti non scaduti / Food in date"
+   ]
+  },
+  "tr": {
+   "t": "Açılış kontrolleri / Opening checks",
+   "i": [
+    "Personel çalışmaya uygun / Staff fit for work",
+    "El yıkama lavabolarında sabun ve havlu var / Hand wash basins stocked",
+    "Yüzeyler temiz / Surfaces clean",
+    "Prob termometre temiz ve çalışıyor / Probe cleaned and working",
+    "Haşere veya kemirgen izi yok / No signs of pests",
+    "Gıdaların tarihi geçmemiş / Food in date"
+   ]
+  },
+  "pt": {
+   "t": "Verificações de abertura / Opening checks",
+   "i": [
+    "Pessoal apto para trabalhar / Staff fit for work",
+    "Lavatórios abastecidos / Hand wash basins stocked",
+    "Superfícies limpas / Surfaces clean",
+    "Sonda limpa e a funcionar / Probe cleaned and working",
+    "Sem sinais de pragas / No signs of pests",
+    "Alimentos dentro do prazo / Food in date"
+   ]
+  },
+  "bn": {
+   "t": "খোলার আগের চেক Opening checks",
+   "i": [
+    "কর্মীরা কাজ করার মতো সুস্থ Staff fit for work",
+    "হাত ধোয়ার বেসিনে সাবান ও তোয়ালে আছে Hand wash basins stocked",
+    "কাজের জায়গা পরিষ্কার Surfaces clean",
+    "প্রোব পরিষ্কার ও ঠিকমতো কাজ করছে Probe cleaned and working",
+    "পোকামাকড় বা ইঁদুরের কোনো চিহ্ন নেই No signs of pests",
+    "খাবারের মেয়াদ আছে Food in date"
+   ]
+  }
+ }
+}
